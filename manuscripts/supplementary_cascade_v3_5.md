@@ -108,6 +108,20 @@ The implementation samples clusters with replacement but retains the original gr
 
 For the B2B Track 2a contrast, the saved output stores B1 minus A1, with mean $-0.02665$. Its 95% interval is $[-0.05021,-0.00550]$. Thus 997/1,000 A1-minus-B1 draws are positive. This is a conditional resampling proportion, not a Bayesian or frequentist probability of prospective success.
 
+**Table S4. Standalone refitted standard cluster-bootstrap contrasts (200 draws, seed 20261202).** To address both model-refitting uncertainty and repeated-copy group merging in Table S3, `scripts/run_cascade_refitted_cluster_bootstrap.py` samples whole clusters with replacement, assigns distinct synthetic cluster IDs `0..G-1` to drawn copies, and refits out-of-original-cluster preprocessing, B1, and A1 models in every draw (zero degenerate draws and zero excluded folds across all three datasets). Including refitting uncertainty widens the Bits to Binders `A1 - B1` interval so that it includes zero (`[-0.00481, 0.03824]`, 89.5% positive), while `A2 - A1` continues to include zero on all three benchmarks; complete values are in `manuscripts/v3_5_tables/table4_refitted_cluster_bootstrap.csv`.
+
+| Dataset | Contrast | Point contrast | Refitted mean | 95% interval | Positive draws |
+|---|---|---:|---:|---:|---:|
+| Garcia | `A2 - A1` | 0.0698 | 0.1267 | [-0.0657, 0.3425] | 85.0% |
+| Garcia | `A1 - B1` | 0.0000 | -0.0303 | [-0.2354, 0.1090] | 31.5% |
+| Garcia | `A2 - B1` | 0.0698 | 0.0963 | [-0.1273, 0.3156] | 84.0% |
+| Overath | `A2 - A1` | 0.0891 | 0.0954 | [-0.0449, 0.2335] | 89.0% |
+| Overath | `A1 - B1` | 0.0000 | 0.0000 | [0.0000, 0.0000] | 1.0% |
+| Overath | `A2 - B1` | 0.0891 | 0.0955 | [-0.0449, 0.2335] | 89.0% |
+| Bits to Binders | `A2 - A1` | 0.0078 | 0.0178 | [-0.0215, 0.0642] | 79.0% |
+| Bits to Binders | `A1 - B1` | 0.0278 | 0.0162 | [-0.0048, 0.0382] | 89.5% |
+| Bits to Binders | `A2 - B1` | 0.0356 | 0.0339 | [0.0010, 0.0703] | 97.5% |
+
 The Overath 15-target influence range for A2 minus A1 is $[0.05037,0.13196]$. For each target, the model scores are left unchanged and both selection rules and budget are recomputed on the remaining rows. The subsets overlap; no new model is trained. Garcia instead has one sign reversal when Dou_2018 is omitted ($0.0698\to-0.0380$).
 
 The group-shuffle null permutes the cluster labels used by the percentile map, not the model scores or outcomes. On Overath the observed difference is 0.0891, the permuted mean is 0.00048, and the 2.5–97.5% permuted range is $[-0.0091,0.0109]$. On Garcia the observed difference is 0.0349 versus permuted mean $-0.0535$ (range $[-0.0933,-0.0116]$), and on Bits to Binders the observed difference is negative ($-0.0239$) versus permuted mean $-0.0503$ (range $[-0.0523,-0.0484]$). In each of the three tables, 0/200 permuted statistics reached the observed statistic. A plus-one convention would give $1/201=0.00498$ for this narrow randomization diagnostic. It does not test A2 superiority, certify risk, or identify a causal calibration mechanism.
