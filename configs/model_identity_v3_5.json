@@ -1,0 +1,34 @@
+{
+  "protocol_version": "3.5.0",
+  "status": "UNPINNED",
+  "updated_at": "2026-12-01",
+  "policy": "Fail closed. A confirmatory real-model gate may pass only when this registry contains reviewed SHA256 pins for the exact input manifest, model manifest, container/SIF image and registered checkpoints. Until official source, license, preprocessing, adapter and golden-output tests are reviewed, entries remain UNPINNED and the gates return BLOCKED.",
+  "gates": {
+    "wellsafe_cell/gate_1_frozen_model_confirmation_v3_5": {
+      "status": "UNPINNED",
+      "required_pins": [
+        "input_manifest_sha256",
+        "model_manifest_sha256",
+        "container_image_sha256"
+      ],
+      "input_manifest_sha256": null,
+      "model_manifest_sha256": null,
+      "container_image_sha256": null,
+      "models": {}
+    },
+    "cascade_crc/gate_1b_real_solublempnn_v3_5": {
+      "status": "UNPINNED",
+      "required_pins": [
+        "input_manifest_sha256",
+        "model_manifest_sha256",
+        "container_image_sha256",
+        "backbone_manifest_sha256"
+      ],
+      "input_manifest_sha256": null,
+      "model_manifest_sha256": null,
+      "container_image_sha256": null,
+      "backbone_manifest_sha256": null,
+      "models": {}
+    }
+  }
+}

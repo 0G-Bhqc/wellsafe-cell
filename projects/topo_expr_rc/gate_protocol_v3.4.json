@@ -1,0 +1,34 @@
+{
+  "protocol_version": "3.4.0",
+  "supersedes_for_active_execution": "3.2.0 (preserving gate_protocol_v3.2.json and outputs/cascade_gate1*.json intact for audit)",
+  "updated_at": "2026-11-30",
+  "project_id": "cascade_crc",
+  "legacy_folder_alias": "topo_expr_rc",
+  "target_venue": "Nature Computational Science / Molecular Systems Biology / ICLR 2028",
+  "execution_mode": "100% Offline Public Static CSV/Parquet Re-Ranking, Pareto Calibration & Logged-Table Likelihood Audit (0 Wet-Lab, 0 Gene Synthesis)",
+  "v3_4_structural_decoupling_rationale": [
+    "WP2-2c (`docs/archive/13`) proved arithmetically that fixed 15% equal per-cluster quotas cap maximum reachable recall R_max below 1.25 * R_A1 on 3 of 4 legs (`INFEASIBLE_AT_15PCT_FOR_EQUAL_RATE`).",
+    "WP2-2b (`docs/archive/11`) proved that at nominal alpha = 0.15, unanchored static features have minimum prefix false-positive rates of 0.435 (Garcia), 0.736 (Overath), and 0.923 (B2B), so exact LTT must abstain (coverage = 0) rather than issue false certificates.",
+    "V3.4 cleanly separates Track 2B-Budget (fixed-budget cross-cluster scale calibration & Pareto diversity frontier) from Track 2B-Cert (adaptive-coverage risk certificates with zero false-certificate guarantee), and adds a 5-GPUh SCNet stop-loss gate for WP2-3 SolubleMPNN LoRA/DPO alignment."
+  ],
+  "gates": {
+    "gate_1a_v3_4": {
+      "budget_gpu_hours": 10,
+      "anti_strawman_pass_criteria": {
+        "same_feature_logistic_regression_b1_must_be_explicit_baseline": true,
+        "garcia_15pct_equal_quota_precision_gain_over_b1_min_relative": 0.12,
+        "overath_15pct_equal_quota_precision_gain_over_b1_min_relative": 0.35,
+        "garcia_pareto_diversity_phi_0_20_beta_recall_gain_over_a2_min_relative": 1.00,
+        "within_cluster_iid_ltt_empirical_fdr_max_at_alpha_0_30": 0.10,
+        "unanchored_holdout_false_certificate_rate_at_alpha_0_15_max": 0.00
+      }
+    },
+    "gate_1b_v3_4_gpu_smoke": {
+      "budget_gpu_hours": 5,
+      "stop_loss_rule": "Run SolubleMPNN cascade-reward LoRA/DPO on SCNet (1x 64GB DCU, <=5 GPUh). If held-out intra-cluster high-score decoy per-residue loglik win-rate gain < +0.08, freeze Cascade-CRC as pure discriminative funnel calibration (drop generative alignment claim); if >= +0.08, scale to full 25 GPUh.",
+      "pass_criteria": {
+        "solublempnn_lora_decoy_winrate_gain_min": 0.08
+      }
+    }
+  }
+}

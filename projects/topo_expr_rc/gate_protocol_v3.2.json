@@ -1,0 +1,35 @@
+{
+  "protocol_version": "3.2.0",
+  "updated_at": "2026-11-28",
+  "project_id": "cascade_crc",
+  "legacy_folder_alias": "topo_expr_rc",
+  "target_venue": "ICLR 2028 (Optional July 2027 Early Fallback: AAAI 2028)",
+  "target_deadline": "2027-09 (Late September AoE)",
+  "execution_mode": "100% Offline Public Static CSV/Parquet Re-Ranking & Logged-Table Likelihood Audit (0 Wet-Lab, 0 Gene Synthesis)",
+  "mandatory_data_hygiene": [
+    "Garcia et al. (2026, PRO-35-e70453-s002.csv): Strictly exclude the 44 designs with solved NMR structures in RCSB PDB, evaluating confidence models on the 570 PDB-unseen monomer benchmark subset under leave-one-study-out.",
+    "Overath et al. (2025, Zenodo 15722219): Load pre-computed >200-feature static CSV directly (0 PyRosetta dependency) under leave-target-cluster-out (<30% target sequence identity).",
+    "Kosonocky et al. (2026, Mol. Syst. Biol., Zenodo 22015801): Evaluate 12,000 CD20 minibinders under leave-team/generator-out cross-validation across stages (DNA detected -> NGS recovered -> CAR-T enriched).",
+    "Generative Policy Audit: Evaluate aligned SolubleMPNN / ESM3-open-1.4B strictly via exact conditional log-likelihood log pi_theta(s|x) win-rate on logged positive vs decoy rows and SNIS on MGnify/Tsuboyama tables (zero unvalidated de novo sampling claims)."
+  ],
+  "theorem_verification_targets": [
+    "Theorem 2A: Serial log-cascade sum_m log sigma(v_m) strictly outperforming same-feature Additive Logistic Regression (B1) and BoltzGen worst-rank (B2) under equal coverage, eliminating K+E alpha-helix decoy leakage.",
+    "Theorem 2B: External MGnify/Tsuboyama dG anchor achieving exact epsilon_n = 0 exchangeability, strictly beating HG-CRC global-eq at equal 15% participation while verifying that unlabeled quantile-matching (A2) degrades calibrated precision."
+  ],
+  "gates": {
+    "gate_0": {
+      "budget_gpu_hours": 10,
+      "objective": "Download static CSVs (Garcia 147 KB, Overath Zenodo 15722219, Bits to Binders Zenodo 22015801 573 MB, MGnify Zenodo 19411306 2.2 GB); verify stage-wise failure bottlenecks, topology calibration gap Delta_cal != 0, and unlabeled quantile-matching degradation."
+    },
+    "gate_1": {
+      "budget_gpu_hours": 45,
+      "anti_strawman_pass_criteria": {
+        "same_feature_logistic_regression_b1_must_be_explicit_baseline": true,
+        "equal_coverage_15pct_precision_gain_over_b1_and_global_eq_min_relative": 0.12,
+        "beta_barrel_and_non_helical_recall_gain_over_global_eq_min_relative": 0.25,
+        "held_out_group_selective_fdr_violation_rate_max_at_delta_0_10": 0.10,
+        "logged_table_pairwise_loglik_winrate_gain_over_base_mpnn_min": 0.15
+      }
+    }
+  }
+}

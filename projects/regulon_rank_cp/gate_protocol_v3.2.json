@@ -1,0 +1,38 @@
+{
+  "protocol_version": "3.2.0",
+  "updated_at": "2026-11-28",
+  "project_id": "wellsafe_cell",
+  "legacy_folder_alias": "regulon_rank_cp",
+  "target_venue": "NeurIPS 2027 Main Track (Theory / General)",
+  "target_deadline": "2027-05 (Early May AoE)",
+  "execution_mode": "100% Offline Public Static Table Retrospective Evaluation (0 Wet-Lab, 0 Synthesis, 0 Cell Culture)",
+  "backbone_and_operator_constraints": {
+    "frozen_feature_extractors": ["SE-600M", "scGPT", "PCA-HVG-Baseline"],
+    "learnable_transport_scalar_params_max": 30,
+    "mandatory_data_hygiene": [
+      "Tahoe-100M: group strictly by physical well (sample=smp_XXXX), exclude corrupted plate13, use treated-well reference + plate-matched DMSO_TF, and slice off index-0 CLS marker token (-2) via genes[1:], expressions[1:].",
+      "X-Atlas/Orion: filter pass_guide_filter == 1, use gene_target == Non-Targeting per GEM batch, and hold out entire target cell line + unseen gene pathway clusters (cosine distance > 0.5)."
+    ]
+  },
+  "theorem_verification_targets": [
+    "Theorem 1A: Empirical vs closed-form Super-Ceiling drop under Same-Well vs Well-Disjoint evaluation (both Random-Effects and Centered-ANOVA regimes).",
+    "Theorem 1B: Singular value spectrum recovery vs rank-1 collapse and separate accounting of zero-param floor projection (A1) vs target/pathway gates (A2/A3) on downregulated and upregulated DEGs.",
+    "Theorem 1C: Strict-open selector {s > lambda} on [-inf, +inf] with B(lambda)=1{lambda < +inf} beating Unweighted LTT, ConfPert, and empirical-risk monotonized gCRC (Prinster et al., 2026) under perturbation shift."
+  ],
+  "gates": {
+    "gate_0": {
+      "budget_gpu_hours": 15,
+      "objective": "Stream Tahoe-100M well-level pseudobulk (<5 GB local disk) and X-Atlas/Orion/Replogle static matrices; verify Theorem 1A closed-form variance prediction (R^2 >= 0.85 across drugs) and reproduce unweighted LTT / gCRC violation under distance shift."
+    },
+    "gate_1": {
+      "budget_gpu_hours": 65,
+      "anti_strawman_pass_criteria": {
+        "a1_naive_floor_clip_must_be_explicit_baseline": true,
+        "upregulated_deg_residual_slope_gain_over_a1_min_relative": 0.25,
+        "downregulated_silent_gene_false_deg_reduction_min_relative": 0.80,
+        "far_perturbation_empirical_fdp_max_at_alpha_0_10": 0.12,
+        "cell_eval2_jaccard_relative_gain_over_se_st_min": 0.35
+      }
+    }
+  }
+}

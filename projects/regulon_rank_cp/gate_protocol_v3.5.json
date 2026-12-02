@@ -1,0 +1,85 @@
+{
+  "protocol_version": "3.5.0",
+  "updated_at": "2026-12-01",
+  "project_id": "wellsafe_cell",
+  "legacy_folder_alias": "regulon_rank_cp",
+  "status": "ACTIVE_CONTAINER_EXECUTION_WITH_EVIDENCE_TIERS",
+  "supersedes_for_active_execution": "3.4.0; frozen V3.4 outputs remain audit evidence, not confirmatory submission clearance",
+  "evidence_policy": "Smoke, semi-synthetic and surrogate experiments are diagnostic only. A confirmatory GO requires the declared public tables and the declared model object to have been measured, with immutable input/model hashes. Missing prerequisites yield BLOCKED, never a silent proxy fallback.",
+  "gates": {
+    "gate_1_real_replogle_baseline_v3_5": {
+      "kind": "real_data_descriptive_baseline",
+      "budget_gpu_hours": 2,
+      "decision_semantics": "GO means that the real-data seen-target cross-lineage baseline, target-level split audit and evidence hashes are complete. It does not mean that neural virtual-cell models, cell-eval2, unseen-target generalization or physical-floor validity passed.",
+      "preconditions": [
+        {"path": "real_replogle_bidirectional_evaluated", "op": "==", "value": true},
+        {"path": "evidence_tier", "op": "==", "value": "real_data_descriptive_baseline"},
+        {"path": "observed_contexts", "op": "contains_all", "value": ["K562", "RPE1"]},
+        {"path": "input_manifest_sha256", "op": "valid_input_manifest", "value": "input_files"},
+        {"path": "code_sha256", "op": "sha256", "value": true},
+        {"path": "code_sha256", "op": "valid_code_manifest", "value": "code_files"},
+        {"path": "seed", "op": ">=", "value": 0},
+        {"path": "task", "op": "==", "value": "seen_target_cross_lineage_transfer"},
+        {"path": "perturbation_grouping_unit", "op": "==", "value": "canonical_target_ensembl"},
+        {"path": "all_directions_target_level_split", "op": "==", "value": true},
+        {"path": "all_directions_test_targets_disjoint_from_fit", "op": "==", "value": true},
+        {"path": "all_directions_target_test_truth_excluded_from_fit", "op": "==", "value": true},
+        {"path": "all_directions_source_target_ids_paired", "op": "==", "value": true}
+      ],
+      "pass_criteria": {
+        "min_heldout_targets_per_direction_min": {"path": "min_heldout_targets_per_direction", "op": ">=", "value": 100},
+        "min_fit_targets_per_direction_min": {"path": "min_fit_targets_per_direction", "op": ">=", "value": 100},
+        "model_family": {"path": "model_family", "op": "==", "value": "descriptive_linear_baselines"},
+        "target_gene_identity_used_as_model_feature": {"path": "target_gene_identity_used_as_model_feature", "op": "==", "value": false},
+        "target_gene_identity_used_by_gate": {"path": "target_gene_identity_used_by_gate", "op": "==", "value": false},
+        "full_multilineage_measured": {"path": "full_multilineage_measured", "op": "==", "value": false},
+        "cell_eval2_claimed": {"path": "cell_eval2_claimed", "op": "==", "value": false},
+        "neural_model_claimed": {"path": "neural_model_claimed", "op": "==", "value": false}
+      },
+      "descriptive_metrics": [
+        "directions.K562_to_RPE1.metrics.B0_target_mean",
+        "directions.K562_to_RPE1.metrics.B1_source_direct",
+        "directions.K562_to_RPE1.metrics.B2_gene_affine",
+        "directions.K562_to_RPE1.metrics.B3_pca_ridge",
+        "directions.RPE1_to_K562.metrics.B0_target_mean",
+        "directions.RPE1_to_K562.metrics.B1_source_direct",
+        "directions.RPE1_to_K562.metrics.B2_gene_affine",
+        "directions.RPE1_to_K562.metrics.B3_pca_ridge",
+        "directions.*.n_fit_targets",
+        "directions.*.n_calibration_targets",
+        "directions.*.n_test_targets",
+        "directions.*.split_manifest_sha256",
+        "real_data_qc"
+      ],
+      "interpretation_limits": "This is seen-target cross-lineage transfer: the same canonical target is measured in both contexts, but held-out target truth is excluded from fit, calibration and hyper-parameter selection. It is not unseen-target generalization. Pearson, RMSE and Top-50 overlap use observed normalized expression delta, not independent DEG truth. B3 is a fixed-rank linear model, not a neural model. No physical-floor, DEG-FDR, cell-eval2 or submission claim follows."
+    },
+    "gate_1_frozen_model_confirmation_v3_5": {
+      "kind": "confirmatory_real_model_experiment",
+      "budget_gpu_hours": 65,
+      "identity_registry": "configs/model_identity_v3_5.json",
+      "preconditions": [
+        {"path": "full_multilineage_measured", "op": "==", "value": true},
+        {"path": "real_arc_vcc_cell_eval2_measured", "op": "==", "value": true},
+        {"path": "real_xatlas_line_transfer_measured", "op": "==", "value": true},
+        {"path": "observed_replogle_contexts", "op": "contains_all", "value": ["K562", "RPE1"]},
+        {"path": "measured_backbones", "op": "contains_all", "value": ["pca_hvg", "scgpt", "se600m"]},
+        {"path": "input_manifest_sha256", "op": "valid_input_manifest", "value": "input_files"},
+        {"path": "model_manifest_sha256", "op": "valid_model_manifest", "value": "model_files"},
+        {"path": "code_sha256", "op": "valid_code_manifest", "value": "code_files"},
+        {"path": "container_image_sha256", "op": "sha256", "value": true},
+        {"path": "slurm_job_id", "op": "!=", "value": "local"},
+        {"path": "gpu_hours_used", "op": ">", "value": 0.0},
+        {"path": "wall_seconds", "op": ">=", "value": 1.0}
+      ],
+      "pass_criteria": {
+        "a1_naive_floor_clip_must_be_explicit_baseline": true,
+        "upregulated_deg_residual_slope_gain_over_a1_min_relative": 0.25,
+        "downregulated_silent_gene_false_deg_reduction_min_relative": 0.80,
+        "far_perturbation_empirical_fdp_max_at_alpha_0_10": {"path": "mean_per_perturbation_fdp_max", "op": "<=", "value": 0.12},
+        "far_perturbation_pooled_fdp_max_at_alpha_0_10": {"path": "pooled_fdp_max", "op": "<=", "value": 0.12},
+        "far_perturbation_abstention_rate_max": {"path": "abstention_rate_max", "op": "<=", "value": 0.85},
+        "cell_eval2_jaccard_relative_gain_over_se_st_min": 0.35
+      }
+    }
+  }
+}

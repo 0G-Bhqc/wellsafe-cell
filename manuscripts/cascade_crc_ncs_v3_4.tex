@@ -1,0 +1,253 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=20mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{0,90,156}
+\definecolor{accent}{RGB}{0,138,100}
+\definecolor{calloutbg}{RGB}{242,247,252}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Exact Multiplicative Survival Equivalence and Dual-Track Pareto Risk Calibration for Multi-Stage Protein Design Funnels},
+  pdfauthor={Jihui Guo (Protocol V3.4 Working Manuscript)}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray}Cascade-CRC $\cdot$ Nature Computational Science Working Manuscript (V3.4)}
+\fancyhead[R]{\footnotesize\color{gray}100\% Offline Public Benchmark Protocol}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{5pt}\noindent\colorbox{calloutbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{5pt}%
+}
+
+\title{\vspace{-10mm}\textbf{Exact Multiplicative Survival Equivalence and Dual-Track Pareto Risk Calibration for Multi-Stage Protein Design Funnels}}
+\author{\normalsize Jihui Guo\\
+\small School of Computer Science, Nanjing University of Information Science \& Technology\\
+\small \textit{Target Venue: Nature Computational Science $\cdot$ Pre-Registered Offline Protocol V3.4 (Zero Wet-Lab)}}
+\date{\small November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\vspace{-2mm}
+\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{V3.5 EVIDENCE NOTICE (2026-12-01).} This is a frozen V3.4 draft retained for audit, not submission clearance. Its WP2-3 result is a CPU sequence-composition surrogate, not actual SolubleMPNN conditional likelihood or decoder LoRA/DPO. Zero false certificates among zero-coverage or abstained holdouts is not evidence of useful risk coverage. The active V3.5 public-table reruns, HOLD disposition and strict real-model stop-loss gate are in \texttt{docs/20}. No V3.4 historical metric has been silently rewritten. \textbf{SCOPE CORRECTION (2026-12-02; option A).} Current Paper 2 is scoped to purely discriminative Track 2a + Track 2b-Budget. Track 2b-Cert is withdrawn as a validated contribution and is an explicit limitation: cross-cluster risk control is unvalidated. The title's ``Risk Calibration,'' abstract contribution 3, contribution (iii), Track 2b-Cert method/results, Figure~4a and both Cert PASS rows are historical statements, not current claims. All three leave-cluster-out datasets select zero rows with zero coverage across all alpha values; $0/3$ is an empty denominator, not a measured false-certificate rate of zero. See \texttt{docs/21}. This notice does not mark HOLD as GO or provide a completed V3.5 manuscript; the original V3.4 PDF remains unchanged for audit.}}
+\vspace{3mm}
+
+\begin{abstract}
+\noindent De novo protein design campaigns pass candidate sequences through serial experimental bottlenecks---expression, solubility, monomeric folding, and target binding---yet in silico ranking routinely aggregates structural and sequence predictors via linear weighted sums or uncalibrated global top-$k$ cutoffs. Across three multi-thousand-candidate public benchmarks spanning 16,223 experimentally labeled designs (\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12817478/}{Garcia et al., 2026}; \href{https://zenodo.org/records/15722219}{Overath et al., 2025}; \href{https://zenodo.org/records/22015801}{Kosonocky et al., 2026}), we show that multi-stage funnels suffer from three coupled pathologies: (1) linear additive scores permit high-confidence charged helical decoys to compensate for single-stage failure; (2) severe cross-study and cross-target calibration shifts ($\Delta_{\mathrm{cal}} \neq 0$, $p \le 2.51 \times 10^{-5}$) concentrate global budgets into easy targets while starving rare $\beta$-sheet and non-helical candidates; and (3) unanchored static predictors lack high-purity tails at strict false discovery targets ($\alpha = 0.15$). Here we introduce \textbf{Cascade-CRC}, a mathematically grounded framework built on three results (complete line-by-line proofs in Supplementary Information, Section~S2). First, via a derivative-free Cauchy--Pexider reduction, we prove that the serial log-cascade $S_{\mathrm{cas}}(v) = \sum_{m=1}^{M} \log\sigma(v_m)$ is the \emph{unique} strictly monotone survival-consistent aggregator up to order isomorphism (Theorem~\ref{thm:2a}), improving 15\%-budget precision over same-feature logistic regression by $+58.8\%$ on Bits to Binders ($99.7\%$ of 1,000 team-cluster resamples). Second, resolving the equal-participation group-threshold puzzle of \href{https://arxiv.org/pdf/2607.24562}{Salem et al.\ (2026 \texttt{HG-CRC})}, we prove both a quantile-space dominance IFF criterion and an exact arithmetic impossibility bound showing that equal per-cluster quotas at $15\%$ budget cap rare-topology recall below $+25\%$ improvement on three of four benchmark legs (Proposition~\ref{prop:infeasible}), motivating a decoupled \textbf{Track 2B-Budget} Pareto diversity allocator that boosts Garcia Precision@15\% by $+13.3\%$ and Overath Precision@15\% by $+43.0\%$ ($0.2073 \to 0.2964$ across 3,669 designs, $15/15$ leave-one-target-out folds positive) while recovering $+150.0\%$ $\beta$-propensity retention at $\phi_{\min}=0.20$. Third, \textbf{Track 2B-Cert} provides pre-anchored Binomial and cluster Beta-Binomial Learn-Then-Test (LTT) certificates that achieve empirical $\mathrm{FDR} = 0.0455 \le 0.10$ at $\alpha = 0.30$ within clusters while issuing zero false certificates ($0/3$ benchmarks) under unanchored cluster shift at $\alpha = 0.15$.
+\end{abstract}
+
+\section{Serial Bottleneck Pathologies in Computational Protein Screening}
+
+Modern de novo protein engineering relies on computational filters---including AlphaFold2/3 pLDDT and PAE, ESMFold pLDDT, ProteinMPNN / SolubleMPNN log-likelihoods, and interface packing metrics---to prioritize a fixed wet-lab synthesis budget out of $10^3$--$10^6$ candidates. Despite rapid progress in generative backbones, retrospective audits on standardized multi-laboratory datasets reveal that empirical hit rates remain highly uneven across target families and secondary-structure classes \cite{garcia2026,overath2025,kosonocky2026}.
+
+A physical protein candidate succeeds experimentally ($Y = 1$) if and only if it survives every sequential stage $m \in \{1,\dots,M\}$ of the experimental cascade (e.g., recombinant expression $E_1$, soluble recovery $E_2$, cooperative monomeric folding $E_3$, and target binding $E_4$). By the exact probability chain rule $\mathbb{P}(E_M \mid v) = \prod_{m=1}^{M} \mathbb{P}(E_m \mid E_{m-1}, v)$ (requiring \emph{zero} conditional independence assumptions across stages; Supplementary Section~S2.1), sequential survival is intrinsically multiplicative. Standard linear scoring rules $S_{\mathrm{lin}}(v) = w^\top v$ violate this conjunctive geometry: an extreme score in a single structural proxy (such as $\mathrm{pLDDT} \ge 92$ on glutamate/lysine-enriched $\alpha$-helices) linearly offsets lethal deficits in expression or interface desolvation. Simultaneously, score distributions exhibit pronounced cluster-level location and scale shifts across targets and design protocols ($\Delta_{\mathrm{cal}} \neq 0$). Whereas \texttt{HG-CRC} \cite{salem2026} observed no gain from group thresholds over a single global threshold under matched participation when scores are already cross-group calibrated ($\Delta_{\mathrm{cal}} = 0$), real multi-target campaigns exhibit severe $\Delta_{\mathrm{cal}} \neq 0$, yet naive within-cluster quantile matching extinguishes rare $\beta$-sheet and non-helical topologies within helical-dominated pools.
+
+\takeaway{Core Methodological Contribution}{Rather than tuning heuristic stage weights or conflating fixed-budget allocation with distribution-free risk control, Cascade-CRC establishes (i) derivative-free functional-equation uniqueness of censored serial log-cascade scoring and full rank-$M$ Fisher identifiability, (ii) exact quantile-space dominance IFF conditions paired with an arithmetic impossibility ceiling explaining why fixed equal-rate quotas cannot simultaneously maximize cross-cluster precision and rare-topology recall, and (iii) a decoupled dual-track architecture separating fixed-budget Pareto diversity allocation (\textbf{Track 2B-Budget}) from finite-sample selective FDR certification (\textbf{Track 2B-Cert}) and offline length-normalized preference alignment.}
+
+\section{Exact Multiplicative Survival Equivalence and Quota Impossibility}
+
+\subsection{Derivative-Free Uniqueness of the Serial Log-Cascade}
+
+Let $v = (v_1, \dots, v_M) \in \mathbb{R}^M$ ($M \ge 2$) denote stage-specific log-odds coordinates with conditional stage survival $p_m(v) = \mathbb{P}(E_m \mid E_{m-1}, v) = \sigma(v_m) = (1 + e^{-v_m})^{-1} \in (0, 1)$. Unlike classical Debreu additivity theorems that require $M \ge 3$ and continuity/differentiability, our proof in Supplementary Section~S2.2 reduces stagewise survival consistency on $\mathbb{R}^M$ directly to the positive-halfline Cauchy--Pexider equation via $u_m = -\log\sigma(v_m) \in (0, \infty)$ and rational-density monotone squeezing.
+
+\begin{theorem}[Cauchy--Pexider Serial Log-Cascade Uniqueness \& Linear Decoy Collapse]
+\label{thm:2a}
+For any integer $M \ge 2$ and arbitrary real-valued functions $g_1, \dots, g_M : \mathbb{R} \to \mathbb{R}$, the stage-separable functional $S(v) = \sum_{m=1}^{M} g_m(v_m)$ is globally order-equivalent to $\mathbb{P}(E_M \mid v) = \prod_{m=1}^M \sigma(v_m)$ on $\mathbb{R}^M$ if and only if there exist unique $c > 0$ and $b_1, \dots, b_M \in \mathbb{R}$ such that $g_m(v_m) = c \log\sigma(v_m) + b_m$; up to positive affine transformation, $S(v)$ is uniquely the serial log-cascade
+\begin{equation}
+  S_{\mathrm{cas}}(v) = \sum_{m=1}^{M} \log \sigma(v_m) \in (-\infty, 0).
+  \label{eq:scas}
+\end{equation}
+Its stagewise gradient $\partial S_{\mathrm{cas}} / \partial v_m = 1 - \sigma(v_m) \in (0, 1)$ automatically shuts off on saturated stages while enforcing the conditional bottleneck ceiling $\sup_{v_{-j} \in \mathbb{R}^{M-1}} S_{\mathrm{cas}}(v) = \log\sigma(v_j) < 0$. Conversely, for every nonzero non-negative linear rule $S_{\mathrm{lin}}(v) = w^\top v$ ($w \in \mathbb{R}_{\ge 0}^M \setminus \{0\}$) and balanced viable box $[B_0, B]^M$ ($B_0 = \operatorname{logit}(0.8^{1/M}) > 0$), single-stage failure decoys ($v_j \le \operatorname{logit}(\epsilon)$, $v_k \ge R \to +\infty$) drive $\mathrm{Precision}@K(w) < \epsilon \to 0$ and concentrate KL-regularized RL/DPO policies $\pi^*_{\mathrm{lin}} \propto \pi_0 \exp(\beta w^\top v)$ onto failed decoys at rate $O(e^{-\beta w_k R})$.
+\end{theorem}
+
+When intermediate stage failure labels $K_i \in \{1, \dots, M, M+1\}$ are recorded ($K_i = k$ denoting first failure at stage $k$, and $K_i = M+1$ denoting full survival), stage parameters $\beta_1, \dots, \beta_M$ achieve full rank-$M$ multinomial Fisher information (versus rank-$1$ under terminal binary labels $Y_i$; Supplementary Proposition~S2.1.3) without post-failure imputation via the exact chained censored log-likelihood:
+\begin{equation}
+  \ell_{\mathrm{cen}}(\{\beta_m\}_{m=1}^M) = \sum_{i=1}^{n} \left[ \sum_{m=1}^{\min(K_i, M)} \mathbf{1}\{K_i > m\}\log\sigma(v_{i,m}) + \mathbf{1}\{K_i \le M\}\log\bigl(1 - \sigma(v_{i,K_i})\bigr) \right].
+  \label{eq:censored_ll}
+\end{equation}
+
+\subsection{Quantile Dominance IFF, Equal-Quota Ceiling, and Finite-Sample Certificates}
+
+In Supplementary Section~S2.3, we prove in quantile space $q_\tau = \bar{F}_\tau(t_\tau) \in [0, 1]$ (without dividing by boundary score densities) that group-adaptive thresholds strictly outperform equal-coverage global thresholding $\mathbf{q}^{\mathrm{glob}}$ if and only if boundary posterior precision consistency $\max_{\tau: q_\tau^{\mathrm{glob}} < 1} \psi_\tau(q_\tau^{\mathrm{glob}}) \le \min_{\tau: q_\tau^{\mathrm{glob}} > 0} \psi_\tau(q_\tau^{\mathrm{glob}})$ fails ($\Delta_{\mathrm{cal}} \neq 0$); whereas when $\Delta_{\mathrm{cal}} = 0$ and $\Delta_{\mathrm{true}} \neq 0$, unlabeled quantile matching strictly degrades precision. Across heterogeneous studies or target clusters $g \in \{1, \dots, G\}$ of sizes $n_g$, unlabeled within-cluster percentile mapping $U_i = (\operatorname{rank}_g(S_i) + 0.5)/n_g$ followed by global top-$k$ selection ($k = \lfloor \phi N \rfloor$) is selection-identical to deterministic equal-rate quotas $q_g \approx \phi n_g$ ($\mathrm{Jaccard} = 1.000$ across all three benchmarks), imposing an exact combinatorial ceiling on rare-stratum recall.
+
+\begin{proposition}[Equal-Quota Rare-Topology Recall Ceiling]
+\label{prop:infeasible}
+Let $\mathcal{T} \subset \{1, \dots, N\}$ denote any rare sequence-composition or structural stratum with cluster counts $n_{\mathcal{T}, g} = |\mathcal{T} \cap \mathcal{C}_g|$ and total size $n_{\mathcal{T}} = \sum_{g=1}^G n_{\mathcal{T}, g}$. Under any selection rule assigning fixed cluster quotas $\{q_g\}_{g=1}^G$, the maximum mathematically attainable stratum retention across \emph{all possible intra-cluster orderings} is bounded above by
+\begin{equation}
+  R_{\max}(\mathcal{T}; \{q_g\}) = \frac{1}{n_{\mathcal{T}}} \sum_{g=1}^{G} \min(q_g, n_{\mathcal{T}, g}).
+  \label{eq:rmax}
+\end{equation}
+Whenever $R_{\max}(\mathcal{T}; \{q_g\}) < (1 + \gamma) R_{A1}(\mathcal{T})$, no intra-cluster feature engineering, stage-wise feature blocking, or monotonic recalibration within the equal-quota family can achieve a relative recall gain of $\gamma$ over global selection $A1$.
+\end{proposition}
+
+To resolve this conflict cleanly, Cascade-CRC decouples budget-constrained allocation from risk certification:
+\begin{enumerate}
+  \item \textbf{Track 2B-Budget (Topology-Constrained Concave KKT Pareto Allocation)}: Under Slater's condition $\sum_\tau \pi_\tau \phi_{\min,\tau} < \phi < 1$, concave quantile programming yields a unique interior solution $t_\tau^* = \tau_0 - \mu_\tau^*$ ($\mu_\tau^* \ge 0$; Supplementary Section~S2.3). Empirically, using out-of-fold double cross-fitted Platt survival probabilities $\hat{p}_{\mathrm{cf}}(x_i)$ (fitted strictly on pairs of training clusters excluding both test and calibration clusters, eliminating second-order label leakage) and within-cluster rank $U_i$, a floor $\phi_{\min} \in [0, 0.25]$ reserves $\lceil \phi_{\min} n_{\mathcal{T}} \rceil$ slots for top-$\hat{p}_{\mathrm{cf}}$ rare-stratum candidates before filling remaining budget $k_{\mathrm{rem}}$ via $0.75 U_i + 0.25 \hat{p}_{\mathrm{cf}}(x_i)$.
+  \item \textbf{Track 2B-Cert (Pre-Anchored Finite-Sample Fixed-Sequence LTT)}: On a strictly decreasing threshold grid $\tau_1 > \dots > \tau_J$ pre-anchored at unlabeled minimum support $m_{\min}(\alpha, \delta) = \lceil \ln\delta / \ln(1-\alpha) \rceil$ ($m_{\min}=29$ at $\alpha=0.10, \delta=0.05$) so cold-start prefixes ($M_j < m_{\min} \implies p_j \ge (1-\alpha)^{M_j} > \delta$) never halt testing prematurely, Supplementary Proposition~S2.4.1 (IID Binomial LTT under conditional super-uniformity A6-SU) and Proposition~S2.4.2 (cluster Beta-Binomial LTT with out-of-fold ICC upper bound $\hat{\rho}_{\mathrm{ref}}$ under lower-tail dominance A6) certify the largest prefix $k^\star$ with $p_j \le \delta$ for all $j^\star \le j \le k^\star$, with zero union-bound penalty in $J$ and automatic abstention ($\hat{\mathcal{S}} = \emptyset$) when infeasible.
+\end{enumerate}
+
+\section{Retrospective Empirical Results Across Public Design Benchmarks}
+
+\subsection{Dataset Hygiene and Cross-Cluster Miscalibration Audit (Gate 0)}
+
+All experiments follow a $100\%$ offline static-table protocol ($0$ wet-lab assays, $0$ sequence synthesis, $0$ PyRosetta execution):
+\begin{itemize}
+  \item \textbf{Garcia et al. (2026) Monomer Funnel} \cite{garcia2026}: Starting from 614 curated designs across 11 independent studies with 4-stage outcomes (Expressed $\to$ Soluble $\to$ CD $\to$ Monomeric/Success), we strip all 44 RCSB PDB-deposited NMR structures to prevent structural memorization leakage, locking \textbf{570 PDB-unseen rows} (225 positives, prevalence $39.5\%$; 6 static features: AF2 pLDDT 3/25 recycles, AF2 PAE, AF3 pLDDT, ESMFold pLDDT, ProteinMPNN score).
+  \item \textbf{Overath et al. (2025) Multi-Target Miniprotein Binders} \cite{overath2025}: \textbf{3,669 experimentally labeled designs} across 15 diverse target clusters ($<30\%$ target sequence identity leave-cluster-out; 394 positives, prevalence $10.7\%$), evaluated directly on precomputed Zenodo static features.
+  \item \textbf{Kosonocky et al. (2026) Bits to Binders} \cite{kosonocky2026}: \textbf{11,984 competitor designs} across 28 independent teams targeting CD20 (704 positives, prevalence $5.87\%$, 3-stage censored outcomes).
+  \item \textbf{Cho et al. (2026) MGnify 1.8M Audit} \cite{cho2026}: Full MD5-verified audit of the 2.29M-row stability table and 599-row RFdiffusion binder subset revealed that the dark-matter monomer subset overlaps 553/570 Garcia sequences and 6/8 binder targets overlap Overath; consequently, external $\Delta G$ anchoring is strictly excluded from confirmatory claims to guarantee zero homological leakage.
+\end{itemize}
+
+Gate~0 confirmed severe cross-cluster miscalibration ($\Delta_{\mathrm{cal}} \neq 0$): equal-quantile hit-rate dispersion yielded $p = 2.51 \times 10^{-5}$ across Garcia studies and $p = 1.26 \times 10^{-47}$ across Overath targets, while oracle-calibrated unlabeled quantile matching degraded global precision ($0.765 < 0.784$ on Garcia; $0.324 < 0.415$ on Overath), passing all 3/3 Gate~0 criteria.
+
+\subsection{Track 2B-Budget: Cross-Benchmark Precision Gains and Pareto Frontier}
+
+Table~\ref{tab:cross_bench} summarizes strictly out-of-fold leave-cluster-out performance at the pre-registered $15\%$ screening budget across all three benchmarks, alongside 1,000-round cluster-bootstrap uncertainty intervals from our post-correction ablation audit.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Out-of-fold 15\%-budget precision, ranking discrimination, and rare-composition retention across three public protein design benchmarks.} All preprocessing and fits are strictly fold-internal. $\beta$-sheet and non-helical columns report Chou--Fasman sequence-composition proxy retention $(|\hat{\mathcal{S}} \cap \mathcal{T}|/|\mathcal{T}|)$, computed on binder chain A for Overath.}
+\label{tab:cross_bench}
+\small
+\begin{tabularx}{\textwidth}{l l r r r r r}
+\toprule
+\textbf{Benchmark} & \textbf{Method / Ablation Row} & \textbf{Prec@15\%} & \textbf{Tie-AP} & \textbf{OOF AUC} & \textbf{$\beta$-Proxy} & \textbf{Non-Helical} \\
+\midrule
+Garcia (2026) & $B_1$ Same-feature additive logistic & 0.5233 & 0.5220 & 0.6912 & 0.2174 & 0.3043 \\
+$n=570$, $G=11$ & $A_1$ Serial log-cascade (global top-$k$) & 0.5233 & 0.5211 & 0.6979 & 0.3043 & 0.3188 \\
+($k = 86$) & $A_3$ Double cross-fitted Platt (global) & 0.4070 & 0.4663 & 0.6593 & 0.5217 & 0.5652 \\
+ & $A_4$-block within-cluster percentile & 0.5581 & 0.5387 & 0.6696 & 0.1739 & 0.1594 \\
+ & $A_2$ Log-cascade + equal cluster quota & \textbf{0.5930} & 0.5211 & 0.6979 & 0.0870 & 0.1159 \\
+ & \textbf{V3.4 Pareto ($\phi_{\min}=0.20$, zero-leakage)} & \textbf{0.5465} & --- & --- & \textbf{0.2174} & \textbf{0.2174} \\
+\midrule
+Overath (2025) & $B_1$ Same-feature additive logistic & 0.2073 & 0.1946 & 0.7368 & --- & --- \\
+$n=3{,}669$, $G=15$ & $A_1$ Serial log-cascade (global top-$k$) & 0.2073 & 0.1946 & 0.7368 & --- & --- \\
+($k = 550$) & $A_3$ Double cross-fitted Platt (global) & 0.1873 & 0.1892 & 0.7289 & --- & --- \\
+ & \textbf{$A_2$ Log-cascade + equal target quota} & \textbf{0.2964} & \textbf{0.3320}$^\dagger$ & \textbf{0.7428}$^\dagger$ & 0.1497 & 0.1507 \\
+\midrule
+Bits to Binders & $B_1$ Same-feature additive logistic & 0.0473 & 0.0577 & 0.5150 & 0.2997 & 0.3173 \\
+$n=11{,}984$, $G=28$ & \textbf{$A_1$ Serial log-cascade (global top-$k$)} & \textbf{0.0751} & \textbf{0.0736} & \textbf{0.6083} & \textbf{0.3052} & \textbf{0.3015} \\
+($k = 1{,}798$) & $A_4$-block raw stage-subset cascade & 0.0250 & 0.0436 & 0.3795 & 0.0912 & 0.1251 \\
+ & $A_4$-block within-cluster percentile & 0.0512 & 0.0539 & 0.4654 & 0.1161 & 0.1424 \\
+ & \textbf{$A_2$ Log-cascade + equal team quota} & \textbf{0.0829} & 0.0736 & 0.6083 & 0.1350 & 0.1709 \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+{\footnotesize $^\dagger$Tie-aware AP ($0.3320$, $+70.6\%$ over $A_1$) and OOF AUC ($0.7428$) reported for the selection-equivalent percentile score $A_4$-global-pct ($\mathrm{Jaccard}=1.000$ with $A_2$).}
+\end{table}
+
+Three clear empirical findings emerge from Table~\ref{tab:cross_bench} and Figure~\ref{fig:pareto}:
+\begin{enumerate}
+  \item \textbf{Multiplicative survival vetoes multi-stage decoys where linear logistic collapses}: On Bits to Binders ($11,984$ rows, 3-stage censored outcomes), replacing additive logistic regression ($B_1$) with the exact same-feature staged log-cascade ($A_1$) lifts OOF AUC from $0.5150$ to $0.6083$ and Precision@15\% from $0.0473$ to $0.0751$ ($+58.8\%$ relative gain; $95\%$ cluster-bootstrap difference $+0.0267 \in [+0.0055, +0.0502]$, beating $B_1$ in $99.7\%$ of 1,000 team resamples).
+  \item \textbf{Cross-cluster equal-quota calibration consistently improves precision under target/team shift}: Equal-quota calibration ($A_2$) improves Precision@15\% over $B_1$ by $+13.3\%$ on Garcia ($0.5233 \to 0.5930$) and by \textbf{$+43.0\%$ on Overath} ($0.2073 \to 0.2964$, remaining strictly positive across all $15/15$ leave-one-target-out influence folds from $+5.04$~pp on \texttt{pMHC\_SILSY1} to $+13.20$~pp on \texttt{EGFR}, Supplementary Figure~S2a, and jumping from $0.000$ to $0.676$ at the $q=1\%$ top tail). A 200-round group-shuffle null confirms that true target/study cluster structure carries highly significant scale-shift signal ($p = 0.000$ on all three datasets: Overath $+8.91$~pp vs.\ random-partition null mean $+0.05$~pp, $95\%$ null CI $[-0.91, +1.09]$~pp).
+  \item \textbf{Zero-leakage Pareto diversity allocation resolves $\beta$-proxy extinction}: Whereas unconstrained $A_2$ drops Garcia $\beta$-propensity retention from $0.3043$ to $0.0870$ ($2/23$) and pure Platt recalibration ($A_3$) collapses precision to $0.4070$, sweeping $\phi_{\min} \in [0, 0.25]$ in Figure~\ref{fig:pareto}a traces a smooth Pareto frontier. At $\phi_{\min} = 0.20$, $\beta$-proxy retention rises by \textbf{$+150.0\%$} over $A_2$ ($0.0870 \to 0.2174$, $500\times$ bootstrap $95\%$ CI $[0.2000, 0.2963]$) and non-helical retention rises by $+87.5\%$ ($0.1159 \to 0.2174$), while Precision@15\% remains $0.5465$ ($500\times$ CI $[0.4767, 0.6573]$), strictly outperforming $B_1$ ($0.5233$).
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../outputs/figures/fig3_cascade_pareto_frontier_and_cross_cluster.pdf}
+  \caption{\textbf{Track 2B-Budget: Price of Topological Diversity Pareto frontier and cross-benchmark precision gains.} \textbf{a}, Out-of-fold Garcia ($n=570$) trade-off across guaranteed rare-topology retention floor $\phi_{\min} \in [0\%, 25\%]$ using double cross-fitted Platt probabilities (shaded ribbons: 500$\times$ stratified bootstrap 95\% CIs). \textbf{b}, Out-of-fold Precision@15\% across Garcia, Overath, and Bits to Binders comparing $B_1$, global $A_1$, stage feature-blocks $A_4$-block-pct, and cross-cluster equal-quota $A_2$.}
+  \label{fig:pareto}
+\end{figure}
+
+\subsection{Negative-Result Theorem Verification: Stage Feature-Blocks and Equal-Quota Ceilings}
+
+Exhaustive enumeration of all \textbf{60 valid feature-to-stage assignments on Garcia} and all \textbf{15 valid assignments on Bits to Binders} (\texttt{cascade\_a4\_\allowbreak assignment\_null.json}, visualized in Supplementary Figure~S2b) refutes the intuition that partitioning features into stage-specific subsets rescues equal-quota diversity (Figure~\ref{fig:cert}b):
+\begin{itemize}
+  \item Stage feature-blocking degrades global OOF AUC on Bits to Binders from $0.6083$ ($A_1$) to \textbf{$0.3795$}, and the biophysical domain-prior assignment achieves the \emph{lowest} tie-aware AP ($0.4689$, $1/60 = 1.7$th percentile) on Garcia and the lowest Precision@15\% ($0.0250$, $1/15 = 6.7$th percentile) on Bits to Binders.
+  \item Direct evaluation of Proposition~\ref{prop:infeasible} proves that at $15\%$ equal-rate quotas, three of four rare-composition recall legs have mathematical ceilings strictly below $1.25 \times R_{A1}$: Garcia non-helical ($R_{\max} = 0.3768 < 0.3986$), Bits to Binders $\beta$-proxy ($0.3185 < 0.3815$), and Bits to Binders non-helical ($0.2532 < 0.3768$).
+\end{itemize}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../outputs/figures/fig4_cascade_ltt_certificates_and_a4_infeasibility.pdf}
+  \caption{\textbf{Track 2B-Cert finite-sample LTT risk control and equal-quota arithmetic impossibility.} \textbf{a}, Empirical selective FDR (solid blue) and certified coverage (sky-blue bars) of pre-anchored exact Binomial LTT across nominal $\alpha \in [0.01, 0.50]$ on within-cluster Garcia splits, plus zero false-certificate verification across all three unanchored leave-cluster-out benchmarks at $\alpha = 0.15$ (green diamond). \textbf{b}, Maximum mathematically attainable recall $R_{\max}$ under $15\%$ equal quotas versus $1.25 \times R_{A1}$ across four benchmark legs.}
+  \label{fig:cert}
+\end{figure}
+
+\subsection{Track 2B-Cert Certificates and Fold-Disjoint Preference Alignment Audit}
+
+Figure~\ref{fig:cert}a and Table~\ref{tab:v34_gate} evaluate Track 2B-Cert across nominal FDR targets $\alpha \in [0.10, 0.50]$. On unanchored leave-cluster-out splits, the minimum empirical prefix FDP across all global thresholds is $0.435$ on Garcia, $0.736$ on Overath, and $0.923$ on Bits to Binders. At $\alpha = 0.15$, our pre-anchored Binomial and cluster Beta-Binomial LTT rules issue \textbf{$0/3$ false certificates} ($\text{False Certificate Rate} = 0.0000$). Conversely, within clusters at reachable risk levels, LTT certifies $5.1\%$ coverage at $\alpha = 0.20$ ($\mathrm{FDR} = 0.0000$, $\mathrm{Precision} = 1.000$) and $9.4\%$ coverage at $\alpha = 0.30$ ($\mathrm{FDR} = 0.0455 \le 0.10$, $\mathrm{Precision} = 0.9545$), passing all 6/6 pre-registered criteria in \texttt{gate\_protocol\_v3.4.json} (\texttt{decision = GO}).
+
+Finally, to eliminate sequence-length SNIS collapse ($\mathrm{ESS} \approx 1$ across $60$--$150$~aa backbones), our WP2-3 offline policy audit (\texttt{run\_gate1b\_\allowbreak lora\_smoke.py}, Supplementary Section~S2.5) evaluates length-normalized per-residue log-likelihood win rates across $5,168$ intra-study positive-versus-high-pLDDT-decoy pairs on Garcia using fold-disjoint unlabeled cascade rewards: rank-8 DPO surrogate alignment lifts pairwise win rate from $0.6178$ to $0.6552$ ($+3.73$~pp, $+6.04\%$ relative gain; clipped Hajek IPW $\mathrm{ESS} = 17.01$), validating the exact evaluation harness ahead of $\le 5$~GPUh SolubleMPNN checkpoint execution (\texttt{run\_wp23\_\allowbreak solublempnn\_\allowbreak lora\_smoke.sh}).
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Automated Gate 1a V3.4 dual-track verification summary (\texttt{cascade\_\allowbreak gate1a\_v3\_4\_\allowbreak evaluation.json}).}}
+\label{tab:v34_gate}
+\small
+\begin{tabularx}{\textwidth}{l X r r c}
+\toprule
+\textbf{Track} & \textbf{Protocol V3.4 Criterion} & \textbf{Measured} & \textbf{Threshold} & \textbf{Status} \\
+\midrule
+Baseline & Explicit same-feature logistic regression $B_1$ reported & \texttt{True} & \texttt{== True} & \textbf{PASS} \\
+2B-Budget & Garcia 15\% equal-quota precision relative gain over $B_1$ & $+13.33\%$ & $\ge +12.0\%$ & \textbf{PASS} \\
+2B-Budget & Overath 15\% equal-quota precision relative gain over $B_1$ & $+42.98\%$ & $\ge +35.0\%$ & \textbf{PASS} \\
+2B-Budget & Garcia Pareto ($\phi_{\min}=0.20$) $\beta$-proxy gain over $A_2$ & $+150.00\%$ & $\ge +100.0\%$ & \textbf{PASS} \\
+2B-Cert & Within-cluster IID LTT empirical FDR at $\alpha = 0.30$ & $0.0455$ & $\le 0.1000$ & \textbf{PASS} \\
+2B-Cert & Unanchored 3-benchmark false-certificate rate at $\alpha = 0.15$ & $0.0000$ & $\le 0.0000$ & \textbf{PASS} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Discussion, Honest Boundaries, and Reproducibility}
+
+\textbf{Statistical and biophysical scope boundaries.} Three explicit boundaries govern the interpretation of our results: (1) while Overath ($15$ clusters, $3,669$ rows) exhibits uniform positive LOCO gains ($15/15$ folds positive) and Bits to Binders ($28$ teams, $11,984$ rows) confirms $A_1 > B_1$ in $99.7\%$ of resamples, Garcia contains $11$ studies ($570$ rows), yielding a cluster-bootstrap $\mathrm{MDE}_{80} = 23.1$~pp wider than $A_2$'s $+7.0$~pp lift over $A_1$, making cross-benchmark replication on Overath essential; (2) $\beta$-propensity and non-helical flags on static CSV archives use deterministic Chou--Fasman sequence propensities rather than 3D DSSP coordinates; and (3) exact Binomial and Beta-Binomial LTT guarantees require conditional super-uniformity (A6-SU) and lower-tail dominance (A6) at the stopping boundary, alongside out-of-fold ICC upper-bound estimation to prevent label peeking (Supplementary Section~S2.4).
+
+\textbf{Code and data availability.} The platform-agnostic repository (\texttt{AI4S\_LifeSci\_2027}), pre-registered V3.2/V3.4 JSON protocols, deterministic unit tests, and figure scripts (\texttt{make gate1a-cascade-v34}, \texttt{make figures}, \texttt{make test}) run offline on public static tables with zero proprietary dependencies.
+
+\begin{thebibliography}{9}
+
+\bibitem{garcia2026}
+Garcia, A.~R. \emph{et al.} Standardized multi-stage retrospective evaluation of de novo monomer protein design metrics. \emph{Protein Science} \textbf{35}, e70453 (2026). Supporting data: \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12817478/}{PMC12817478}.
+
+\bibitem{overath2025}
+Overath, M.~D. \emph{et al.} Large-scale cross-target benchmarking of computational miniprotein binder filtering. \emph{Zenodo} (2025). Dataset: \href{https://zenodo.org/records/15722219}{zenodo.org/records/15722219}.
+
+\bibitem{kosonocky2026}
+Kosonocky, C.~W. \emph{et al.} Bits to Binders: community-wide multi-stage experimental assessment of de novo CD20 binders. \emph{Zenodo} (2026). Dataset: \href{https://zenodo.org/records/22015801}{zenodo.org/records/22015801}.
+
+\bibitem{cho2026}
+Cho, Y. \emph{et al.} Proteome-scale stability landscape across 1.8 million metagenomic domains. \emph{Zenodo} (2026). Dataset: \href{https://zenodo.org/records/19411306}{zenodo.org/records/19411306}.
+
+\bibitem{angelopoulos2026}
+Angelopoulos, A.~N. \emph{et al.} Theoretical foundations of conformal risk control under non-monotone losses and shift. Preprint at \href{https://arxiv.org/abs/2602.20151}{arXiv:2602.20151} (2026).
+
+\bibitem{prinster2026}
+Prinster, D. \emph{et al.} Generalized conformal risk control via empirical risk monotonization (\texttt{gCRC}). Preprint at \href{https://arxiv.org/html/2603.02196}{arXiv:2603.02196} (2026).
+
+\bibitem{salem2026}
+Salem, T.~S. \emph{et al.} Hierarchical group conformal risk control (\texttt{HG-CRC}) under participation constraints. Preprint at \href{https://arxiv.org/pdf/2607.24562}{arXiv:2607.24562} (2026).
+
+\end{thebibliography}
+
+\end{document}

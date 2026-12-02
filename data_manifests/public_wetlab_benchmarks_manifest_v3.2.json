@@ -1,0 +1,100 @@
+{
+  "manifest_version": "3.2.0",
+  "schema_revision": "2026-11-29 (Garcia `pdb` leak column; Overath 312 cols; MGnify main has no model scores; dark-matter 553/570 Garcia overlap)",
+  "updated_at": "2026-11-29",
+  "project": "AI4S_LifeSci_2027",
+  "strict_dry_lab_policy": "100% offline Python evaluation on static open-source .csv / .parquet / .h5ad tables with real historical experimental labels. Zero wet-lab experiments, zero gene synthesis, and zero circular in-silico-only proxy claims.",
+  "paper1_virtual_cell_benchmarks": [
+    {
+      "id": "tahoe_100m",
+      "name": "Tahoe-100M Small-Molecule Mosaic Perturbation Atlas",
+      "modality": "scRNA-seq Chemical Perturbations across 50 cancer cell lines on 96-well plates",
+      "scale": "95.6M cells across 1,344 physical wells (14 plates; raw Parquet 429 GB, streamed well-pseudobulk <5 GB)",
+      "urls": [
+        "https://huggingface.co/datasets/tahoebio/Tahoe-100M"
+      ],
+      "exact_schema_and_pitfalls": "Subsets: expression_data, sample_metadata (1,344 rows, key: sample=smp_XXXX, plate=plate1..14), pseudobulk_differential_expression, gene_metadata, drug_metadata, cell_line_metadata. CRITICAL: (1) Slice genes[1:] and expressions[1:] to strip index-0 CLS marker token (-2); (2) Exclude corrupted plate13; (3) Split strictly by physical well (sample) and use plate-matched DMSO_TF + treated-well reference per Huang (arXiv:2611.01604v1)."
+    },
+    {
+      "id": "x_atlas_orion",
+      "name": "X-Atlas/Orion Genome-Wide FiCS Perturb-seq",
+      "modality": "scRNA-seq CRISPRi (HCT116, HEK293T)",
+      "scale": "~5.6M–8.0M deeply sequenced cells across 18,903 targeted genes (HF Parquet 126 GB; streamed pseudobulk <2 GB)",
+      "urls": [
+        "https://huggingface.co/datasets/Xaira-Therapeutics/X-Atlas-Orion",
+        "https://plus.figshare.com/articles/dataset/Processed_data_for_X-Atlas_Orion_Genome-wide_Perturb-seq_Datasets_via_a_Scalable_Fix-Cryopreserve_Platform_for_Training_Dose-Dependent_Biological_Foundation_Models/29190726"
+      ],
+      "exact_schema_and_pitfalls": "Splits: HCT116, HEK293T. Columns: gene_token_id, gene_expression, sample (GEM batch), guide_target, gene_target (controls: Non-Targeting), pass_guide_filter (filter == 1). Hold out entire target cell line + unseen pathway clusters (cosine distance > 0.5)."
+    },
+    {
+      "id": "replogle_2022",
+      "name": "Replogle et al. (2022) Genome-Wide CRISPRi Perturb-seq",
+      "modality": "scRNA-seq CRISPRi (K562, RPE1)",
+      "scale": "Genome-wide K562 and essentialome RPE1 pseudobulk / single-cell .h5ad (<4 GB)",
+      "urls": [
+        "https://dataverse.harvard.edu/api/access/datafile/7458695",
+        "https://dataverse.harvard.edu/api/access/datafile/7458694"
+      ],
+      "exact_schema_and_pitfalls": "Cross-lineage transfer (K562 <-> RPE1) with on-target knockdown filtering and perturbation-unit independent calibration."
+    },
+    {
+      "id": "arc_vcc_2025_h1",
+      "name": "Arc Virtual Cell Challenge 2025 H1 hESC Benchmark",
+      "modality": "scRNA-seq CRISPRi (H1 human embryonic stem cells)",
+      "scale": "~300,000 cells (>50k UMIs/cell), 300 CRISPRi knockdowns",
+      "urls": [
+        "https://arcinstitute.org/tools/virtualcellatlas",
+        "https://www.biorxiv.org/content/10.64898/2026.11.17.767214v1"
+      ],
+      "exact_schema_and_pitfalls": "Zero-shot stem-cell lineage holdout evaluated with cell-eval2 replicate-calibrated metrics."
+    }
+  ],
+  "paper2_protein_design_benchmarks": [
+    {
+      "id": "garcia_2026_monomers",
+      "name": "Garcia, Dixit & Rocklin (Protein Science 2026) De Novo Monomer Benchmark",
+      "modality": "Multi-stage E. coli expression, solubility, SEC-MALS monomeric state, CD secondary structure",
+      "scale": "614 total Rosetta monomers across 11 studies -> 570 PDB-unseen benchmark designs (147.1 KB CSV)",
+      "urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12817478/"
+      ],
+      "exact_schema_and_pitfalls": "File: Supporting Information PRO-35-e70453-s002.csv (实测 150,634 bytes, 614 rows). Contains AF2 (3 & 25 recycles pLDDT, PAE), AF3 pLDDT, ESMFold pLDDT, ProteinMPNN score, topology, article ID, and 4 stage labels. CRITICAL leaked-column audit (verified 2026-11-29): the PDB-leakage flag is the BOOLEAN column `pdb` (True 44 / False 570), NOT `NMR`; `NMR` is a stage label (True 87 / False 55 / NaN 472). Load with nmr_col=\"pdb\" so hygiene.filter_garcia_pdb_unseen yields exactly 570 clean rows per Garcia et al. §4.1. Stage columns `Expressed`/`Soluble`/`Monomeric`/`CD` are sequentially censored (NaN after an earlier failure), feeding the [P1-2] staged-censored likelihood (stage = first failure index, M+1 = full survival)."
+    },
+    {
+      "id": "overath_2025_binders",
+      "name": "Overath et al. (2025) De Novo Binder Meta-Analysis",
+      "modality": "Binary in vitro binding + >200 precomputed AF2/ColabFold/AF3/Boltz-1/Rosetta features",
+      "scale": "3,676 experimentally characterized de novo binders across 15 target clusters (3,669 labeled: 394 binders / 3,275 non-binders / 7 unlabeled, 10.7% positives)",
+      "urls": [
+        "https://zenodo.org/records/15722219",
+        "https://github.com/DigBioLab/de_novo_binder_scoring",
+        "https://www.biorxiv.org/content/10.1101/2025.08.14.670059.full"
+      ],
+      "exact_schema_and_pitfalls": "CRITICAL: GitHub repo removed external dataset tables and requires PyRosetta for raw re-scoring; download the compiled static feature CSV directly from Zenodo 15722219 (0 PyRosetta needed). Verified schema (2026-11-29): final_dataset.csv is 81,981,455 bytes (md5 3a69ee9b0fecf53924a8c6479bac146e), 312 columns including binder_id, target_id, boolean binder, source, binder/target sequences, and 200+ precomputed AF2/AF3/ColabFold/Boltz-1 features. Split: leave-target-cluster-out (<30% target sequence identity, cluster column = target_id); cluster-level ICC must be estimated on an independent leave-cluster-out fold, never per-threshold from the same labels."
+    },
+    {
+      "id": "bits_to_binders_2026",
+      "name": "Kosonocky et al. (Mol. Syst. Biol. Oct 2026) Bits to Binders CD20 CAR-T Benchmark",
+      "modality": "Twist plasmid QC, NGS post-proliferation recovery, CD20 CAR-T enrichment, and individual clone validation",
+      "scale": "12,000 de novo 80-aa minibinders across 28 teams (11,796 DNA detected -> 6,814 recovered at leah_12k_detected -> 707 Up hits; Zenodo archive 573 MB)",
+      "urls": [
+        "https://zenodo.org/records/22015801",
+        "https://github.com/kosonocky/bits-to-binders",
+        "https://doi.org/10.1038/s44320-026-00246-1"
+      ],
+      "exact_schema_and_pitfalls": "Published Oct 2026 in Molecular Systems Biology 22(11):1688-1712. Precomputed >400 sequence/Boltz-1/MPNN/ESM-2/codon features included in Zenodo 22015801. Split: leave-team/generator-pipeline-out."
+    },
+    {
+      "id": "mgnify_and_tsuboyama_stability",
+      "name": "Cho, Tsuboyama & Rocklin (May 2026) MGnify 1.8M & Tsuboyama Megascale Stability Anchors",
+      "modality": "cDNA-display proteolysis thermodynamic folding dG / ddG",
+      "scale": "1.8M MGnify domains (Zenodo 19411306: 2.2 GB main CSV + 715.6 MB figures.zip with precomputed model scores) + 776k Megascale domains",
+      "urls": [
+        "https://zenodo.org/records/19411306",
+        "https://doi.org/10.5281/zenodo.7992926",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13228446/"
+      ],
+      "exact_schema_and_pitfalls": "Disjoint external calibration anchor D_ext (enforces <30% sequence identity to target benchmarks so D_ext is strictly independent of D_cal, guaranteeing epsilon_n = 0). Precomputed SaProtdG, ESM3dG, AF2_pLDDT, Boltz2_pLDDT, and ProteinMPNN columns already available in figures.zip. AUDIT 2026-11-29: the 2,287,291-row main CSV (2.23 GB) carries only sequence + dG/CI columns (no AF2 pLDDT / MPNN); structure-scored labels live only in figures.zip subsets. CRITICAL: figures/fig6__rosetta_dark_matter_designs_predictions.csv overlaps Garcia on 553/570 sequences, so it is NOT a disjoint D_ext for Garcia (epsilon_n = 0 would fail). figures/fig6__rfdiffusion_binders_predictions.csv (599 rows; EGFR 302, IL-7Ra 73, TrkA 62, PD-L1 60, InsulinR 51, MDM2 51; 86 positives) carries AF2 pLDDT + ProteinMPNN + AF3 ipSAE and is the only structure-scored binder anchor; it ships no sequences, so the <30% identity check must use the source PDB entries before it is declared disjoint from Overath."
+    }
+  ]
+}

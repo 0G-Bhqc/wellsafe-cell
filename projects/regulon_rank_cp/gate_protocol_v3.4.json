@@ -1,0 +1,38 @@
+{
+  "protocol_version": "3.4.0",
+  "supersedes_for_active_execution": "3.2.0 (preserving gate_protocol_v3.2.json and outputs/wellsafe_gate0.json intact for audit)",
+  "updated_at": "2026-11-30",
+  "project_id": "wellsafe_cell",
+  "legacy_folder_alias": "regulon_rank_cp",
+  "target_venue": "Nature Machine Intelligence / NeurIPS 2027 Main Track",
+  "execution_mode": "100% Offline Public Static Table Retrospective Evaluation (0 Wet-Lab, 0 Synthesis, 0 Cell Culture)",
+  "v3_4_red_team_repairs": [
+    "Fix 1 (Formula Alignment): Replace V3.3's mismatched `rho_same - C_oracle` (Super-Ceiling excess) with the exact closed-form drop `rho_same - rho_disjoint` matching `r_same - r_disjoint`.",
+    "Fix 2 (Variance Stabilization & 1/N Scaling): Multiply per-cell `sigma_e2` by `mean(1/N_{c,w})`, guard against W=2 two-point OLS blowups when W < 5, and project variance estimates onto R_{>=0} so 0 <= C_oracle <= 1 on 100% of drugs.",
+    "Fix 3 (Domain Alignment & Tahoe Boundary): Apply leave-one-plate-out cell-line DMSO baseline subtraction `Y_{c,w} - mean_{w'!=w} b_{c,w'}`; verify Theorem 1A closed-form drop R^2 >= 0.90 on real single-cell semi-synthetic split-plot panels while reporting Tahoe-100M's pooled mosaic boundary (`sigma_u^2 approx 0`, prediction MAE <= 0.02).",
+    "Fix 4 (Per-Perturbation Envelope-CRC): Evaluate Theorem 1C individually per test perturbation x_m with localized density-ratio weights w_i(x_m) rather than averaging heterogeneous test vectors first."
+  ],
+  "gates": {
+    "gate_0_v3_4": {
+      "budget_gpu_hours": 15,
+      "pass_criteria": {
+        "tahoe_disk_gb_max": 5.0,
+        "tahoe_c_oracle_unit_interval_valid": true,
+        "tahoe_mosaic_drop_mae_max": 0.025,
+        "real_cell_semisynthetic_theorem_1a_r2_min": 0.90,
+        "unweighted_shift_fdp_violation_observed": true,
+        "per_perturbation_weighted_crc_far_fdp_max_at_alpha_0_10": 0.12
+      }
+    },
+    "gate_1": {
+      "budget_gpu_hours": 65,
+      "anti_strawman_pass_criteria": {
+        "a1_naive_floor_clip_must_be_explicit_baseline": true,
+        "upregulated_deg_residual_slope_gain_over_a1_min_relative": 0.25,
+        "downregulated_silent_gene_false_deg_reduction_min_relative": 0.80,
+        "far_perturbation_empirical_fdp_max_at_alpha_0_10": 0.12,
+        "cell_eval2_jaccard_relative_gain_over_se_st_min": 0.35
+      }
+    }
+  }
+}

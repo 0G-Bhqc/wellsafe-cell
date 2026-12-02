@@ -1,0 +1,303 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=20mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{11,83,148}
+\definecolor{calloutbg}{RGB}{242,247,252}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Supplementary Information: Zero-Sketch Mathematical Proofs and Extended Empirical Audits for WellSafe-Cell and Cascade-CRC},
+  pdfauthor={Jihui Guo (Protocol V3.4 Supplementary Information)}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray}Supplementary Information $\cdot$ WellSafe-Cell \& Cascade-CRC (Protocol V3.4)}
+\fancyhead[R]{\footnotesize\color{gray}Zero-Sketch Proofs \& Extended Data}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{stheorem}{Theorem}[section]
+\newtheorem{sproposition}[stheorem]{Proposition}
+\newtheorem{slemma}[stheorem]{Lemma}
+\newtheorem{scorollary}[stheorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{sremark}[stheorem]{Remark}
+
+\title{\vspace{-10mm}\textbf{Supplementary Information:\\Zero-Sketch Mathematical Proofs, Counterexamples, and Extended Empirical Audits for \emph{WellSafe-Cell} and \emph{Cascade-CRC}}}
+\author{\normalsize Jihui Guo\\
+\small School of Computer Science, Nanjing University of Information Science \& Technology\\
+\small \textit{Unified Mathematical Appendix $\cdot$ Pre-Registered Offline Protocol V3.4 (100\% Zero Wet-Lab)}}
+\date{\small November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\vspace{-2mm}
+\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{V3.5 EVIDENCE NOTICE (2026-12-01).} This is frozen V3.4 supplementary material retained for audit, not submission clearance. Theorem~1A's $R^2=0.9986$ numerical demonstration is an in-sample semi-synthetic self-consistency check on panels resampled from 375 real HEK293T\_Batch72 cells; it is not a real plate/well measurement. The active V3.5 protocol, real-data descriptive baseline and real-model BLOCKED status are in \texttt{docs/20}. No V3.4 historical metric has been silently rewritten. \textbf{SCOPE CORRECTION (2026-12-02; option A).} Current Paper 2 is limited to purely discriminative Track 2a + Track 2b-Budget. Table~S1's Theorem~2B entry and Section~S2.4's conditional LTT propositions remain historical mathematical material, not validated cross-cluster empirical contributions. All three leave-cluster-out evaluations abstain across all alpha values; their false-certificate rate and FDR are unevaluable, not zero. See \texttt{docs/21}. The proof body is unchanged; this notice is not V3.5 submission clearance.}}
+\vspace{3mm}
+
+\noindent This Supplementary Information provides complete, line-by-line mathematical proofs without heuristic sketches, regularity-condition audits, explicit counterexamples, and Extended Data figures/tables supporting Paper~1 (\textbf{WellSafe-Cell}, Section~\ref{sec:s1}) and Paper~2 (\textbf{Cascade-CRC}, Section~\ref{sec:s2}). Table~\ref{tab:hygiene} summarizes the subtle measure-theoretic and finite-sample traps closed in this document.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Summary of mathematical regularity traps and exact closures across Theorems 1A--1C and 2A--2B.}}
+\label{tab:hygiene}
+\small
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+\textbf{Result} & \textbf{Subtle Analytical / Finite-Sample Trap} & \textbf{Exact Closure in Protocol V3.4} \\
+\midrule
+Theorem 1A & Finite-panel zero-sum $\sum_c \gamma_{c,p}=0$ makes $\bar{\gamma}_{-c} = -\eta_M \gamma_c$ negatively correlated; $z \le 0$ squaring creates spurious roots; $\rho_{\mathrm{disjoint}} \neq C_{\mathrm{oracle}}$. & Dual closed forms for random-effects and zero-sum ANOVA using $(z)_+^2$; exact $\rho_{\mathrm{same}} - \rho_{\mathrm{disjoint}}$ drop identity and stabilized moment projection. \\
+Theorem 1B & Heterogeneous $\alpha_c(p)$ in $M-K$ outside lines shifts column means $\bar{\Delta}_j$; noisy $\hat{b}_{c,g}$ conflates Bayes vs.\ frequentist MSE. & Forward row-difference $L\mathbf{1}_K = 0$ cancels $\bar{\Delta}_j$ across all $M$ lines; Proposition~\ref{prop:eb} separates integrated Bayes MSE $\kappa_g v_g$ from frequentist MSE. \\
+Theorem 1C & Closed sets $\{s_g \ge \lambda\}$ fail at jump infima; discrete UMI ties break multiset conditioning; step jumps ($K=+\infty$) break \texttt{gCRC}. & Strict-open sets $\{s_g > \lambda\}$ on $\overline{\mathbb{R}}=[-\infty,+\infty]$ with $B(\lambda)=\mathbf{1}\{\lambda<+\infty\}$; Fubini coordinate transposition eliminates tie-free assumptions. \\
+Theorem 2A & Classical Debreu additivity requires $M \ge 3$ and continuity; stage correlation could violate product survival. & Exact probability chain rule requires zero stage independence; $u_m = -\log\sigma(v_m)$ Cauchy--Pexider rational squeeze holds for all $M \ge 2$ without continuity. \\
+Theorem 2B & Boundary density $f_\tau(b_\tau^-)=0$ blows up threshold derivatives; Poisson-binomial \& cluster equicorrelation break naive LTT tails. & Quantile-integral perturbation avoids $1/f_\tau$; unlabeled pre-anchor $m_{\min}(\alpha,\delta)$ plus explicit A6-SU / A6 and out-of-fold $\hat{\rho}_{\mathrm{ref}}$ prevent label peeking. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Part I: Complete Proofs and Extended Audits for \emph{WellSafe-Cell}}
+\label{sec:s1}
+
+\subsection{Product Hilbert Space and Regularity Conditions (R1.1--R1.4)}
+\label{sec:s1_1}
+
+Let $(\Omega, \mathcal{F}, \mathbb{P})$ be a complete probability space and $\mathcal{G} = \{1, \dots, G\}$ be the finite gene index set equipped with uniform counting measure $\nu_G(\{g\}) = 1/G$. Define the product Hilbert space $\mathcal{H} \triangleq L^2(\Omega \times \mathcal{G}, \mathbb{P} \otimes \nu_G)$ with inner product and norm
+\begin{equation}
+  \langle X, Z \rangle_{\mathcal{H}} \triangleq \frac{1}{G}\sum_{g=1}^{G} \mathbb{E}[X_g Z_g], \qquad \|X\|_{\mathcal{H}} \triangleq \sqrt{\langle X, X \rangle_{\mathcal{H}}},
+\end{equation}
+and correlation $\rho_{\mathcal{H}}(X, Z) \triangleq \langle X, Z \rangle_{\mathcal{H}} / (\|X\|_{\mathcal{H}}\|Z\|_{\mathcal{H}}) \in [-1, 1]$ whenever $\|X\|_{\mathcal{H}}, \|Z\|_{\mathcal{H}} > 0$ ($\rho_{\mathcal{H}} \triangleq 0$ otherwise). For cell lines $\mathcal{C} = \{1, \dots, M\}$ ($M \ge 2$, $\eta_M \triangleq \frac{1}{M-1}$) across replicate wells $w \in \{1, \dots, W\}$ ($W \ge 2$), $Y_{c,w} = \mu_p + \gamma_{c,p} + u_w + e_{c,w}$ satisfies:
+\begin{itemize}
+  \item \textbf{(R1.1 Conditional Orthogonality)}: With $\mathcal{G}_{\mathrm{bio}} \triangleq \sigma(\mu_p, \{\gamma_{c,p}\}_{c=1}^M)$, $\mathbb{E}[u_w \mid \mathcal{G}_{\mathrm{bio}}] = 0$ and $\mathbb{E}[e_{c,w} \mid \mathcal{G}_{\mathrm{bio}}] = 0$.
+  \item \textbf{(R1.2 Component Orthogonality \& Cross-Well Independence)}: $\langle \mu_p, \gamma_{c,p} \rangle_{\mathcal{H}} = 0$, $\langle u_w, e_{c,w} \rangle_{\mathcal{H}} = 0$, $\langle e_{c,w}, e_{c',w} \rangle_{\mathcal{H}} = 0$ for $c \neq c'$, and $\langle u_w, u_{w'} \rangle_{\mathcal{H}} = \langle e_{c,w}, e_{c',w'} \rangle_{\mathcal{H}} = 0$ for $w \neq w'$.
+  \item \textbf{(R1.3 Non-Degenerate Noise)}: $\|\mu_p\|_{\mathcal{H}}^2 = \sigma_\mu^2$, $\|\gamma_{c,p}\|_{\mathcal{H}}^2 = \sigma_\gamma^2$, $\|u_w\|_{\mathcal{H}}^2 = \sigma_u^2$, $\|e_{c,w}\|_{\mathcal{H}}^2 = \sigma_e^2$ with $\sigma_u^2 + \eta_M\sigma_e^2 > 0$, hence $\sigma_Y^2 \triangleq \sigma_\mu^2 + \sigma_\gamma^2 + \sigma_u^2 + \sigma_e^2 > 0$.
+  \item \textbf{(R1.4 Interaction Regimes)}: Regime~I (super-population random effects): $\langle \gamma_{c,p}, \gamma_{c',p} \rangle_{\mathcal{H}} = 0$ for $c \neq c'$. Regime~II (finite-panel zero-sum ANOVA): $\sum_{c=1}^M \gamma_{c,p}(\omega) \equiv 0$ pointwise on $\Omega$.
+\end{itemize}
+
+\subsection{Zero-Sketch Proof of Theorem 1A and Tahoe 97-Drug Trajectory}
+\label{sec:s1_2}
+
+\begin{slemma}[Oracle Correlation Ceiling]
+\label{lem:oracle}
+Under (R1.1)--(R1.3), let $\mathcal{F}_{\mathrm{bio}} \triangleq \{\hat{f} \in \mathcal{H} : \hat{f}\text{ is }\mathcal{G}_{\mathrm{bio}}\text{-measurable}\}$. Then for every $c \in \mathcal{C}$ and $w \neq w'$,
+\begin{equation}
+  C_{\mathrm{oracle}} \triangleq \sup_{\hat{f} \in \mathcal{F}_{\mathrm{bio}}} \rho_{\mathcal{H}}(\hat{f}, Y_{c,w}) = \sqrt{\frac{\sigma_\mu^2 + \sigma_\gamma^2}{\sigma_Y^2}} = \sqrt{\rho_{\mathcal{H}}(Y_{c,w}, Y_{c,w'})}.
+\end{equation}
+\end{slemma}
+\begin{proof}
+Write $s_{c,p} \triangleq \mu_p + \gamma_{c,p} \in \mathcal{F}_{\mathrm{bio}}$, so $\|s_{c,p}\|_{\mathcal{H}}^2 = \sigma_\mu^2 + \sigma_\gamma^2$ by (R1.2). By the tower property and (R1.1), for every $\hat{f} \in \mathcal{F}_{\mathrm{bio}}$, $\langle \hat{f}, u_w + e_{c,w} \rangle_{\mathcal{H}} = \frac{1}{G}\sum_{g=1}^G \mathbb{E}[\hat{f}_g \mathbb{E}[u_{w,g} + e_{c,w,g} \mid \mathcal{G}_{\mathrm{bio}}]] = 0$. Setting $\hat{f} = s_{c,p}$ and using $\langle u_w, e_{c,w} \rangle_{\mathcal{H}} = 0$ gives $\|Y_{c,w}\|_{\mathcal{H}}^2 = \sigma_Y^2 > 0$. If $\sigma_\mu^2 + \sigma_\gamma^2 = 0$, $s_{c,p} = 0$ in $\mathcal{H}$, so $\langle \hat{f}, Y_{c,w} \rangle_{\mathcal{H}} = 0$ for all $\hat{f} \in \mathcal{F}_{\mathrm{bio}}$. If $\sigma_\mu^2 + \sigma_\gamma^2 > 0$, Cauchy--Schwarz yields $\rho_{\mathcal{H}}(\hat{f}, Y_{c,w}) = \langle \hat{f}, s_{c,p} \rangle_{\mathcal{H}} / (\|\hat{f}\|_{\mathcal{H}}\sigma_Y) \le \|s_{c,p}\|_{\mathcal{H}}/\sigma_Y = \sqrt{(\sigma_\mu^2 + \sigma_\gamma^2)/\sigma_Y^2}$, with equality at $\hat{f}^* = s_{c,p}$. Finally, for $w \neq w'$, $\langle Y_{c,w}, Y_{c,w'} \rangle_{\mathcal{H}} = \|s_{c,p}\|_{\mathcal{H}}^2 = \sigma_\mu^2 + \sigma_\gamma^2$, giving $\rho_{\mathcal{H}}(Y_{c,w}, Y_{c,w'}) = C_{\mathrm{oracle}}^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1A: Both Regimes and Exact Disjoint-Well Drop]
+Expand $\bar{Y}_{-c,w} = \mu_p + \bar{\gamma}_{-c,p} + u_w + \bar{e}_{-c,w}$, where $\|\bar{e}_{-c,w}\|_{\mathcal{H}}^2 = \eta_M^2(M-1)\sigma_e^2 = \eta_M\sigma_e^2$ and $\langle \bar{e}_{-c,w}, e_{c,w} \rangle_{\mathcal{H}} = 0$.
+\emph{Regime I (Random Effects)}: $\|\bar{\gamma}_{-c,p}\|_{\mathcal{H}}^2 = \eta_M\sigma_\gamma^2$ and $\langle \bar{\gamma}_{-c,p}, \gamma_{c,p} \rangle_{\mathcal{H}} = 0$. Hence $\|\bar{Y}_{-c,w}\|_{\mathcal{H}}^2 = D_1 \triangleq \sigma_\mu^2 + \eta_M\sigma_\gamma^2 + \sigma_u^2 + \eta_M\sigma_e^2 > 0$ and $\langle \bar{Y}_{-c,w}, Y_{c,w} \rangle_{\mathcal{H}} = \sigma_\mu^2 + \sigma_u^2 \ge 0$, so $\rho_{\mathrm{same}}^{\mathrm{RE}} = (\sigma_\mu^2 + \sigma_u^2)/\sqrt{\sigma_Y^2 D_1}$. Canceling $1/\sigma_Y > 0$ and squaring non-negative quantities yields $\rho_{\mathrm{same}}^{\mathrm{RE}} > C_{\mathrm{oracle}} \iff (\sigma_\mu^2 + \sigma_u^2)^2 / D_1 > \sigma_\mu^2 + \sigma_\gamma^2$. For the disjoint-well estimator $\bar{Y}_{-c,-w} = \frac{1}{W-1}\sum_{w' \neq w} \bar{Y}_{-c,w'}$, cross-well independence of $u_{w'}$ and $\bar{e}_{-c,w'}$ scales their norm squared by $(W-1)^{-1}$ while eliminating $u_w$ from the inner product, yielding $\langle \bar{Y}_{-c,-w}, Y_{c,w} \rangle_{\mathcal{H}} = \sigma_\mu^2$ and
+\begin{equation}
+  \rho_{\mathrm{disjoint}}^{\mathrm{RE}} = \frac{\sigma_\mu^2}{\sqrt{\sigma_Y^2 \left[\sigma_\mu^2 + \eta_M\sigma_\gamma^2 + (\sigma_u^2 + \eta_M\sigma_e^2)/(W-1)\right]}} \le \frac{\sigma_\mu^2}{\sigma_Y^2} \le C_{\mathrm{oracle}}^2 \le C_{\mathrm{oracle}}.
+\end{equation}
+\emph{Regime II (Zero-Sum ANOVA)}: Pointwise $\sum_{c'=1}^M \gamma_{c',p} = 0$ implies $\bar{\gamma}_{-c,p} = -\eta_M\gamma_{c,p}$, so $\|\bar{\gamma}_{-c,p}\|_{\mathcal{H}}^2 = \eta_M^2\sigma_\gamma^2$ and $\langle \bar{\gamma}_{-c,p}, \gamma_{c,p} \rangle_{\mathcal{H}} = -\eta_M\sigma_\gamma^2$. Setting $D_2 \triangleq \sigma_\mu^2 + \sigma_u^2 + \eta_M^2\sigma_\gamma^2 + \eta_M\sigma_e^2 > 0$ and $z \triangleq \sigma_\mu^2 + \sigma_u^2 - \eta_M\sigma_\gamma^2 \in \mathbb{R}$, $\rho_{\mathrm{same}}^{\mathrm{AN}} = z / \sqrt{\sigma_Y^2 D_2}$. Since $R_0 = \sqrt{\sigma_\mu^2 + \sigma_\gamma^2} \ge 0$, $z/\sqrt{D_2} > R_0$ fails whenever $z \le 0$ (where $(z)_+^2/D_2 = 0 \le R_0^2$ also fails) and is equivalent to $(z)_+^2/D_2 > R_0^2$ when $z > 0$. Analogously, $\rho_{\mathrm{disjoint}}^{\mathrm{AN}}$ drops $\sigma_u^2$ from the numerator and scales the well noise by $(W-1)^{-1}$:
+\begin{equation}
+  \rho_{\mathrm{disjoint}}^{\mathrm{AN}} = \frac{\sigma_\mu^2 - \eta_M\sigma_\gamma^2}{\sqrt{\sigma_Y^2 \left[\sigma_\mu^2 + \eta_M^2\sigma_\gamma^2 + (\sigma_u^2 + \eta_M\sigma_e^2)/(W-1)\right]}}.
+\end{equation}
+Under null activity ($\sigma_\mu^2 = \sigma_\gamma^2 = 0$), both regimes give $\rho_{\mathrm{same}} = \sigma_u^2 / \sqrt{(\sigma_u^2 + \sigma_e^2)(\sigma_u^2 + \eta_M\sigma_e^2)} > 0$ for all $\sigma_u^2 > 0$. Under bounded fourth moments and weak pathway block covariance, Chebyshev's inequality and the Delta method yield $|\hat{r}_G - \rho_{\mathcal{H}}| = O_p(G^{-1/2})$.
+\end{proof}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../outputs/figures/figS1_wellsafe_tahoe_reconciliation_and_gcrc_counterexample.pdf}
+  \caption{\textbf{Signed Tahoe-100M 97-drug correlation-drop trajectory and exact step-FDP \texttt{gCRC} breakdown.} \textbf{a}, Across all 97 high-count Tahoe-100M drug panels, regressing empirical $r_{\mathrm{same}} - r_{\mathrm{disjoint}}$ (green, median $+0.0113$) against V3.3's $\rho_{\mathrm{same}} - C_{\mathrm{oracle}}$ (vermilion, median $-0.4900$, $60/97$ drugs with $C_{\mathrm{oracle}} > 1$) produced artificial negative errors, whereas V3.4's exact $\rho_{\mathrm{same}} - \rho_{\mathrm{disjoint}}$ identity with stabilized moment projection (blue diamonds) tracks the $\sigma_u^2 \approx 0$ mosaic boundary at $\mathrm{MAE} = 0.0119$ ($0/97$ violations). \textbf{b}, Exact $G=100, n+1=3$ exchangeable-well counterexample (Proposition~\ref{prop:gcrc_break}) where empirical-risk-monotonized \texttt{gCRC} incurs expected test $\mathrm{FDP} = 0.980 > \alpha = 0.685$ while per-sample right-continuous envelopes achieve $0.333 \le \alpha$.}
+  \label{fig:s1}
+\end{figure}
+
+\subsection{Zero-Sketch Proof of Theorem 1B and Pooled Empirical-Bayes Shrinkage}
+\label{sec:s1_3}
+
+\begin{proof}[Proof of Theorem 1B: Staircase Rank Lower Bound and Floor Contraction]
+Relabel the homogeneous subpanel and staircase genes as $c_i = i, g_j = j$ ($1 \le i,j \le K$), with $\alpha_i(p) = \alpha(p) > 0$ and $b_{i,j} < \alpha(p)d_j \iff i \le j$. Extract $\widetilde{\Gamma} \triangleq \Gamma^{(p)}_{1:K, 1:K-1} \in \mathbb{R}^{K \times (K-1)}$, where $\Gamma^{(p)}_{\cdot, j} = \Delta^{(p)}_{\cdot, j} - \bar{\Delta}_j \mathbf{1}_M$ and $\bar{\Delta}_j = \frac{1}{M}\sum_{c=1}^M \Delta_{c,p,j}$ includes all $M-K$ heterogeneous outside lines. Define the forward row-difference operator $L \in \mathbb{R}^{(K-1)\times K}$ by $(Lz)_k = z_{k+1} - z_k$. Because $L\mathbf{1}_K = 0$, $D \triangleq L\widetilde{\Gamma} = L\Delta^{(p)}_{1:K, 1:K-1} \in \mathbb{R}^{(K-1)\times(K-1)}$ annihilates $\bar{\Delta}_j$ identically. For $k > j$, $k+1 > k > j \implies b_{k,j}, b_{k+1,j} \ge \alpha(p)d_j \implies \Delta_{k,p,j} = \Delta_{k+1,p,j} = -\alpha(p)d_j \implies D_{k,j} = 0$. For $k = j$, $b_{j,j} < \alpha(p)d_j \le b_{j+1,j} \implies \Delta_{j,p,j} = -b_{j,j}$ and $\Delta_{j+1,p,j} = -\alpha(p)d_j \implies D_{j,j} = b_{j,j} - \alpha(p)d_j < 0$. Thus $D$ is upper triangular with strictly negative diagonal, $\det(D) = \prod_{j=1}^{K-1}(b_{j,j} - \alpha(p)d_j) \neq 0$, and $K - 1 = \operatorname{rank}(D) \le \operatorname{rank}(\widetilde{\Gamma}) \le \operatorname{rank}(\Gamma^{(p)})$. By Eckart--Young--Mirsky, any rank-$r$ ($r < K-1$) approximation $\widehat{\Gamma}$ satisfies $\|\Gamma^{(p)} - \widehat{\Gamma}\|_F^2 \ge \sum_{k=r+1}^{K-1}\sigma_k^2(\Gamma^{(p)}) > 0$. Finally, since $\Delta_{c^*,p} \in \mathcal{K}_{c^*} \triangleq \prod_{g=1}^G [-b_{c^*,g}, +\infty)$ is a closed convex cone translate, the obtuse-angle inequality $\langle \mathcal{P}_{\mathcal{K}_{c^*}}(\hat{z}) - \hat{z}, \Delta_{c^*,p} - \mathcal{P}_{\mathcal{K}_{c^*}}(\hat{z}) \rangle \ge 0$ yields $\|\hat{z} - \Delta_{c^*,p}\|_2^2 \ge \|\mathcal{P}_{\mathcal{K}_{c^*}}(\hat{z}) - \Delta_{c^*,p}\|_2^2 + \sum_{g:\hat{z}_g < -b_{c^*,g}}(-b_{c^*,g} - \hat{z}_g)^2$.
+\end{proof}
+
+\begin{sproposition}[Noisy Basal Floor Bias, Silent Symmetry, and Pooled EB Risk Separation]
+\label{prop:eb}
+Let $\hat{b}_{c,g} = b_{c,g} + \varepsilon_{c,g}$ with $\mathbb{E}[\varepsilon_{c,g}] = 0$ and $\operatorname{Var}(\varepsilon_{c,g}) = v_g = \sigma_g^2/N_c$, and write $\phi_x(u) = \max(x, -u)$.
+\begin{enumerate}
+  \item \textbf{Conditional Jensen Shift (Assumption H1: $x_g \perp \varepsilon_{c^*,g}$)}: Since $u \mapsto \phi_x(u)$ is convex and $1$-Lipschitz, $0 \le \mathbb{E}[\phi_{x_g}(\hat{b}_{c^*,g}) \mid x_g] - \phi_{x_g}(b_{c^*,g}) \le \mathbb{E}|\varepsilon_{c^*,g}| \le \sqrt{v_g}$. When $x_g$ depends on $\hat{b}_{c^*,g}$, H1 need not hold and sign reversal is possible.
+  \item \textbf{True Silent Genes ($b_{c^*,g} = 0$, $\Delta_{c^*,p,g} = 0$)}: Under $x_g \ll -|\hat{b}_{c^*,g}|$ with Gaussian noise, $\hat{P}_g = -\varepsilon_{c^*,g}$ has symmetric zero mean $\mathbb{E}[\hat{P}_g] = 0$ and absolute noise floor $\mathbb{E}|\hat{P}_g| = \sigma_g\sqrt{2/(\pi N_c)}$.
+  \item \textbf{Bayes vs.\ Frequentist EB Shrinkage under $\le 30$-Scalar Constraint}: Under gene-centered conjugate pooling $b_{c,g} \sim \mathcal{N}(\mu_g, \tau^2)$ with $\hat{\mu}_g = \frac{1}{M}\sum_{c=1}^M \hat{b}_{c,g}$ and shared $\hat{\tau}^2 = \max(0, \frac{1}{G}\sum_{g=1}^G \widehat{\operatorname{Var}}_c(\hat{b}_{\cdot,g}) - \bar{v})$ ($O(1)$ control-only scalars, zero per-gene free transport parameters), the posterior mean $\tilde{b}_{c,g} = \kappa_g \hat{b}_{c,g} + (1-\kappa_g)\mu_g$ ($\kappa_g = \tau^2/(\tau^2 + v_g) \in (0,1)$) achieves strict \emph{integrated Bayes MSE shrinkage} $\mathbb{E}_{b,\varepsilon}[(\tilde{b}_{c,g} - b_{c,g})^2] = \kappa_g v_g < v_g$, whereas pointwise frequentist MSE at fixed $b$ equals $\kappa_g^2 v_g + (1-\kappa_g)^2(\mu_g - b)^2$ (improving over $v_g$ if and only if $|\mu_g - b| \le \sqrt{v_g(1+\kappa_g)/(1-\kappa_g)}$).
+\end{enumerate}
+\end{sproposition}
+
+\subsection{Heteroskedastic Moment Equations and Non-REML Identifiability}
+\label{sec:s1_4}
+
+\begin{sproposition}[Balanced Heteroskedastic Moment Unbiasedness]
+\label{prop:het_mom}
+On a balanced panel ($M \ge 2, W \ge 2$) with $e_{c,w} \sim (0, \sigma_e^2/N_{c,w})$, let $h_w \triangleq \frac{1}{M}\sum_{c=1}^M N_{c,w}^{-1}$, $\bar{Y}_w \triangleq \frac{1}{M}\sum_{c=1}^M Y_{c,w}$, $s_w \triangleq \frac{1}{M-1}\sum_{c=1}^M \|Y_{c,w} - \bar{Y}_w\|^2$, and $V_{\mathrm{well}} \triangleq \frac{1}{W-1}\sum_{w=1}^W \|\bar{Y}_w - \bar{Y}\|^2$. Then $\mathbb{E}[s_w] = \sigma_\gamma^2 + \sigma_e^2 h_w$ and $\mathbb{E}[V_{\mathrm{well}}] = \sigma_u^2 + \frac{\sigma_\gamma^2}{M} + \frac{\sigma_e^2}{MW}\sum_{w=1}^W h_w$. When $\operatorname{Var}_w(h_w) > 0$ and $W \ge 5$, OLS of $s_w$ on $(1, h_w)$ yields unbiased moment estimators $(\hat{\sigma}_\gamma^2, \hat{\sigma}_e^2, \hat{\sigma}_u^2)$.
+\end{sproposition}
+\begin{sremark}
+This estimator is an unbiased method-of-moments rule on balanced panels, \emph{not} weighted REML or Henderson Method~III; when $h_w$ is constant across wells, $\sigma_\gamma^2$ and $\sigma_e^2$ are non-identifiable; when $W < 5$ (e.g., $W=2$ in Tahoe-100M), two-point OLS exhibits severe negative-variance instability and must be replaced by non-negative moment projection (\texttt{stabilized\_\allowbreak variance\_\allowbreak components\_v34}); and at fixed $M$, $\operatorname{Var}(\hat{\sigma}_\gamma^2) = O(1/M)$ does not shrink with $W$, making well-level bootstrap anti-conservative.
+\end{sremark}
+
+\subsection{Step-FDP Counterexamples and 5-Step Proof of Theorem 1C}
+\label{sec:s1_5}
+
+\begin{sproposition}[Closed-Interval and Monotonized \texttt{gCRC} Finite-Sample Breakdown]
+\label{prop:gcrc_break}
+\begin{enumerate}
+  \item \textbf{Closed-Interval Failure}: Take $G=1, \mathcal{H}_0=\{1\}$, $s_1 \equiv 2.0$, $\alpha = 0.20, n = 10$. Under $\{s_g \ge \lambda\}$, $\overline{\mathrm{FDP}}^{\mathrm{closed}}(\lambda) = \mathbf{1}\{\lambda \le 2.0\}$, so $\{\lambda : (10\overline{\mathrm{FDP}}^{\mathrm{closed}}(\lambda)+1)/11 \le 0.20\} = (2.0, +\infty)$ has infimum $\hat{\lambda} = 2.0$, yielding $\widehat{S}_{2.0}^{\mathrm{closed}} = \{1\}$ and test $\mathrm{FDP} = 1.00 \gg 0.20$.
+  \item \textbf{Empirical-Risk Monotonized \texttt{gCRC} Breakdown ($G=100, n+1=3$)}: Consider empirical-risk monotonization \emph{without} per-sample envelopes on grid $\Lambda = \{1, 2, 3, 5\}$ at $\alpha = 0.685$ ($3\alpha - 1 = 1.055$):
+  \begin{equation}
+    \hat{\lambda}_+ \triangleq \inf\left\{ \lambda_0 \in \Lambda : \forall \lambda \ge \lambda_0,\ \frac{1}{n+1}\left(\sum_{i=1}^{n}\mathrm{FDP}_i(\lambda) + 1\right) \le \alpha \right\}.
+  \end{equation}
+  Define three exchangeable 100-gene wells under strict-open selection $\{s_{i,g} > \lambda\}$: Well~1 ($6$ TP at $2.5$, $5$ FP at $2.5$, $89$ FP at $1.5 \implies \mathrm{FDP}_1 = (0.94, \frac{5}{11}, 0, 0)$); Well~2 ($55$ TP at $1.5$, $44$ FP at $1.5$, $1$ FP at $2.5 \implies \mathrm{FDP}_2 = (0.45, 1.00, 0, 0)$); Well~3 ($19$ TP at $2.5$, $36$ TP at $1.5$, $44$ FP at $1.5$, $1$ FP at $3.5 \implies \mathrm{FDP}_3 = (0.45, 0.05, 1.00, 0)$). Across all $3!$ permutations: when Well~1 is test, $\mathrm{FDP}_2 + \mathrm{FDP}_3 = (0.90, 1.05, 1.00, 0) \le 1.055 \implies \hat{\lambda}_+ = 1 \implies \mathrm{FDP}_1(1) = 0.94$; when Well~2 is test, $\mathrm{FDP}_1 + \mathrm{FDP}_3$ at $\lambda \ge 2$ is $(\frac{5}{11}+0.05, 1.00, 0) \le 1.055 \implies \hat{\lambda}_+ = 2 \implies \mathrm{FDP}_2(2) = 1.00$; when Well~3 is test, $\mathrm{FDP}_1 + \mathrm{FDP}_2$ at $\lambda \ge 3$ is $(0, 0) \le 1.055 \implies \hat{\lambda}_+ = 3 \implies \mathrm{FDP}_3(3) = 1.00$. Thus $\mathbb{E}[\mathrm{FDP}_{\mathrm{test}}(\hat{\lambda}_+)] = (0.94 + 1 + 1)/3 = \mathbf{0.980 \gg 0.685}$, whereas sample-envelope CRC yields $(0 + 1 + 0)/3 = \mathbf{0.333 \le 0.685}$.
+\end{enumerate}
+\end{sproposition}
+
+\begin{proof}[Five-Step Tie-Free Proof of Theorem 1C on $\overline{\mathbb{R}} = \lbrack -\infty, +\infty \rbrack$]
+Sort distinct finite gene scores of well $i$ as $-\infty = t_0 < t_1 < \dots < t_m < t_{m+1} = +\infty$. Under strict-open $\widehat{S}_\lambda(i) = \{g : s_{i,g} > \lambda\}$, $\mathrm{FDP}_i(\lambda)$ and $L_i(\lambda) = \sup_{\lambda' \in [\lambda, +\infty]} \mathrm{FDP}_i(\lambda')$ are constant on every half-open interval $[t_k, t_{k+1})$ ($0 \le k \le m-1$, including $\lambda = -\infty$) and identically $0$ on $[t_m, +\infty]$, hence non-increasing, everywhere right-continuous on $[-\infty, +\infty]$, and bounded pointwise by $B(\lambda) = \mathbf{1}\{\lambda < +\infty\}$ (with $L_i(+\infty) = B(+\infty) = 0$).
+\begin{enumerate}
+  \item \textbf{Infimum Attainability \& $+\infty$ Abstention}: For $W_n(x) > 0$, $G_n(\lambda) = \sum_{i=1}^n \hat{w}(x_i)L_i(\lambda) + \hat{w}(x)B(\lambda)$ satisfies $G_n(+\infty) = 0 \le \alpha W_n(x)$ and is right-continuous, so $G_n(\hat{\lambda}) \le \alpha W_n(x)$. Whenever $\hat{w}(x)/W_n(x) > \alpha$, every finite $\lambda < +\infty$ has $G_n(\lambda) \ge \hat{w}(x) > \alpha W_n(x)$, forcing $\hat{\lambda}(Z_{1:n}; x) = +\infty$ ($\widehat{S}_{+\infty} = \emptyset$).
+  \item \textbf{Scale Invariance}: Letting $\tilde{w}(x) = \hat{w}(x)/\mathbb{E}_{P_{\mathrm{cal}}}[\hat{w}(X)]$ ($\mathbb{E}_{P_{\mathrm{cal}}}[\tilde{w}(X)] = 1$) and $dQ_{\mathrm{test}} = \tilde{w}\,dP_{\mathrm{cal}}$, $\hat{\lambda}(Z_{1:n}; x)$ is invariant to replacing $\hat{w}$ with $\tilde{w}$.
+  \item \textbf{Symmetric Oracle Threshold Dominance}: For $z_{1:n+1} \in \mathcal{Z}^{n+1}$ with $S_{\tilde{w}} = \sum_{k=1}^{n+1}\tilde{w}(x_k) > 0$, define the coordinate-symmetric threshold $\lambda^*(z_{1:n+1}) = \inf\{\lambda \in [-\infty, +\infty] : \sum_{k=1}^{n+1}\tilde{w}(x_k)L_k(\lambda) \le \alpha S_{\tilde{w}}\}$ ($\lambda^* = +\infty$ if $S_{\tilde{w}} = 0$). Right-continuity gives $\sum_{k=1}^{n+1}\tilde{w}(x_k)L_k(\lambda^*(z_{1:n+1})) \le \alpha S_{\tilde{w}}$ everywhere. Because $L_{n+1}(\lambda) \le B(\lambda)$ for all $\lambda \in [-\infty, +\infty]$, $\lambda^*(z_{1:n+1}) \le \hat{\lambda}(z_{1:n}; x_{n+1})$, and monotonicity of $L_{n+1}$ gives $\tilde{w}(x_{n+1})L_{n+1}(\hat{\lambda}(z_{1:n}; x_{n+1})) \le \tilde{w}(x_{n+1})L_{n+1}(\lambda^*(z_{1:n+1}))$.
+  \item \textbf{Fubini Coordinate Transposition (Zero Tie-Free Assumption)}: For $(Z_1, \dots, Z_{n+1}) \stackrel{\mathrm{i.i.d.}}{\sim} P_{\mathrm{cal}}$ (allowing arbitrary discrete/atomic ties) and transposition $\tau_k$ swapping coordinates $k$ and $n+1$, $P_{\mathrm{cal}}^{n+1}$ and $\lambda^*$ are $\tau_k$-invariant, so $(Z_{n+1}, \lambda^*(Z_{1:n+1})) \stackrel{d}{=} (Z_k, \lambda^*(Z_{1:n+1}))$ for all $k=1,\dots,n+1$. Averaging over $k$ yields
+  \begin{align}
+    \mathbb{E}_{P_{\mathrm{cal}}^n \otimes Q_{\mathrm{test}}}\!\left[L_{n+1}(\hat{\lambda}(Z_{1:n}; \widetilde{X}_{n+1}))\right]
+    &\le \frac{1}{n+1}\mathbb{E}_{P_{\mathrm{cal}}^{n+1}}\!\left[\sum_{k=1}^{n+1} \tilde{w}(X_k)L_k(\lambda^*(Z_{1:n+1}))\right] \nonumber\\
+    &\le \frac{\alpha}{n+1}\sum_{k=1}^{n+1}\mathbb{E}_{P_{\mathrm{cal}}}[\tilde{w}(X_k)] = \alpha.
+  \end{align}
+  \item \textbf{Total-Variation Shift Coupling}: Since $\mathrm{FDP}_{n+1} \le L_{n+1} \in [0, 1]$, variational duality of total variation distance yields $\mathbb{E}_{P_{\mathrm{cal}}^n \otimes P_{\mathrm{test}}}[\mathrm{FDP}_{n+1}(\hat{\lambda})] \le \alpha + d_{\mathrm{TV}}(P_{\mathrm{test}}, Q_{\mathrm{test}})$.
+\end{enumerate}
+\end{proof}
+
+\section{Part II: Complete Proofs and Extended Audits for \emph{Cascade-CRC}}
+\label{sec:s2}
+
+\subsection{Exact Chain Rule, Censored Occupancy Likelihood, and Rank-$M$ Fisher Information}
+\label{sec:s2_1}
+
+Let cumulative survival events satisfy $\Omega = E_0 \supseteq E_1 \supseteq \dots \supseteq E_M$ with conditional stage survival $s_m(v) \triangleq \mathbb{P}(E_m \mid E_{m-1}, v) = \sigma(v_m) \in (0, 1)$.
+\begin{sproposition}[Independence-Free Chain Identity and Rank-$M$ Multinomial Information]
+\label{prop:chain_fisher}
+\begin{enumerate}
+  \item \textbf{Exact Chain Rule}: Because $E_m \subseteq E_{m-1}$, $\mathbb{P}(E_m \mid v) = \mathbb{P}(E_m \mid E_{m-1}, v)\mathbb{P}(E_{m-1} \mid v)$ holds identically without stage independence, telescoping to $\mathbb{P}(E_M \mid v) = \prod_{m=1}^M s_m(v)$.
+  \item \textbf{First-Failure Occupancy Likelihood}: Letting $K \in \{1, \dots, M\}$ denote first failed stage ($\omega \in E_{k-1} \setminus E_k$) and $K = M+1$ denote full survival ($\omega \in E_M$), $\mathbb{P}(K = k \mid v) = (\prod_{m < k} s_m(v))(1 - s_k(v))$ for $k \le M$ and $\mathbb{P}(K = M+1 \mid v) = \prod_{m=1}^M s_m(v)$, whose log-sum yields Eq.~(2) of Paper~2.
+  \item \textbf{Fisher Information Rank Gain}: With respect to stage hazards $h = (1-s_1, \dots, 1-s_M) \in (0, 1)^M$, terminal binary labels $Y = \mathbf{1}\{K = M+1\}$ identify only $\theta = \prod_m (1 - h_m)$ with rank-$1$ Fisher matrix $I_{\mathrm{Bern}} = \nabla_h\theta \nabla_h\theta^\top / [\theta(1-\theta)]$, leaving an $(M-1)$-dimensional unidentifiable ridge; whereas staged outcomes $K \in \{1, \dots, M+1\}$ yield full rank-$M$ Fisher matrix $I_{\mathrm{staged}} = \sum_{k=1}^{M+1} (\nabla_h P_k)(\nabla_h P_k)^\top / P_k$ at every interior point $h \in (0, 1)^M$. In machine arithmetic, probabilities are clipped to $(10^{-12}, 1-10^{-12})$ ($|v_m| \lesssim 27.6$) to prevent IEEE-754 underflow of $\log\sigma(v_m)$ to $0.0$.
+\end{enumerate}
+\end{sproposition}
+
+\subsection{Five-Step Derivative-Free Proof of Theorem 2A ($M \ge 2$)}
+\label{sec:s2_2}
+
+\begin{proof}[Proof of Theorem 2A]
+\emph{Sufficiency}: If $g_m(z) = c\log\sigma(z) + b_m$ ($c > 0$), $S(v) = c\log \mathbb{P}(E_M \mid v) + \sum_{m=1}^M b_m$, which is strictly increasing in $\mathbb{P}(E_M \mid v)$.
+\emph{Necessity (zero continuity or differentiability assumptions, valid for all $M \ge 2$)}:
+(1) Apply the strictly decreasing bijection $u_m = -\log\sigma(v_m) = \log(1 + e^{-v_m}) \in (0, \infty)$ ($v_m = -\log(e^{u_m}-1)$) and set $\tilde{g}_m(u_m) \triangleq g_m(-\log(e^{u_m}-1))$. Global order equivalence becomes $\sum_{m=1}^M \tilde{g}_m(u_m) \ge \sum_{m=1}^M \tilde{g}_m(u'_m) \iff \sum_{m=1}^M u_m \le \sum_{m=1}^M u'_m$ on $(0, \infty)^M$.
+(2) Equality on hyperplanes $\sum_m u_m = s$ defines a strictly decreasing $\Psi: (0,\infty) \to \mathbb{R}$ with $\sum_{m=1}^M \tilde{g}_m(u_m) = \Psi(\sum_{m=1}^M u_m)$, and fixing $M-1$ coordinates to $1$ shows each $\tilde{g}_m$ is strictly decreasing on $(0, \infty)$.
+(3) For any $j \neq k \in \{1, \dots, M\}$ (fixing the remaining $M-2$ coordinates to $1$) and any $x, y, \delta > 0$, $(x+\delta)+y = x+(y+\delta)$ gives the Pexider identity $\tilde{g}_j(x+\delta) - \tilde{g}_j(x) = \tilde{g}_k(y+\delta) - \tilde{g}_k(y) \triangleq f(\delta)$, independent of $j, x$ and strictly decreasing in $\delta > 0$.
+(4) Telescoping $f(\delta_1 + \delta_2) = [\tilde{g}_1(1+\delta_1+\delta_2)-\tilde{g}_1(1+\delta_1)] + [\tilde{g}_1(1+\delta_1)-\tilde{g}_1(1)] = f(\delta_2) + f(\delta_1)$ gives Cauchy's additive equation on $(0, \infty)$. With $c \triangleq -f(1) > 0$, induction yields $f(r) = -cr$ for all $r \in \mathbb{Q}_{>0}$. For arbitrary $\delta > 0$, taking $\mathbb{Q}_{>0} \ni r_n \uparrow \delta$ and $s_n \downarrow \delta$ with strict monotonicity gives $-cs_n = f(s_n) < f(\delta) < f(r_n) = -cr_n \implies f(\delta) = -c\delta$.
+(5) Setting $b_m \triangleq \tilde{g}_m(1) + c$ yields $\tilde{g}_m(u) = -cu + b_m$ for all $u > 0$, i.e., $g_m(v_m) = c\log\sigma(v_m) + b_m$.
+
+\emph{Adversarial Linear Decoy Ray \& Policy Collapse}: Fix $\eta_0 \in (0, 1)$, $B_0 = \operatorname{logit}(\eta_0^{1/M}) > 0$, $B \ge B_0$, $w \in \mathbb{R}_{\ge 0}^M \setminus \{0\}$ ($w_k > 0$, $j \neq k$), and $\epsilon \in (0, \eta_0)$. On viable candidates $v \in [B_0, B]^M$, $\mathbb{P}(E_M \mid v) \ge \eta_0$ and $w^\top v \le B\sum_m w_m \triangleq S_{\max}$. On $N_2 \ge K$ decoys with $v_j \le \operatorname{logit}(\epsilon)$, $v_m \ge -B$ ($m \notin \{j,k\}$), and $v_k \ge R$, survival satisfies $\mathbb{P}(E_M \mid v) < \sigma(v_j) \le \epsilon$, yet $w^\top v > S_{\max}$ for all sufficiently large $R$, forcing $\mathrm{Precision}@K(w) < \epsilon$ and $\pi^*_{\mathrm{lin}}(\mathcal{S}_{\mathrm{dec}}(R)^c \mid x) \le \frac{1-p_{\mathrm{dec}}}{p_{\mathrm{dec}}}e^{-\beta\Delta_R} \to 0$ as $\beta\Delta_R \to \infty$. By contrast, $\partial_{v_m} S_{\mathrm{cas}}(v) = 1 - \sigma(v_m)$ and $\sup_{v_{-j} \in \mathbb{R}^{M-1}} S_{\mathrm{cas}}(v) = \log\sigma(v_j) \le \log\epsilon < \log\eta_0 \le \inf_{[B_0,B]^M} S_{\mathrm{cas}}$ rank every decoy strictly below all viable candidates.
+\end{proof}
+
+\subsection{Quantile-Space Dominance IFF, Equal-Quota Ceiling, and Concave KKT Solution}
+\label{sec:s2_3}
+
+\begin{stheorem}[Density-Free Quantile Dominance IFF and Interior Pareto KKT Shift]
+\label{thm:s_2b}
+Let $\psi_\tau : [0, 1] \to [0, 1]$ denote the continuous strictly decreasing quantile-precision curve $\psi_\tau(u) = p_\tau(\bar{F}_\tau^{-1}(u))$ of stratum $\tau \in \{1, \dots, T\}$ ($\pi_\tau > 0$, $\sum_\tau \pi_\tau = 1$), so expected hit rate at quota vector $\mathbf{q} \in \mathcal{Q}_\phi = \{\mathbf{q} \in [0, 1]^T : \sum_\tau \pi_\tau q_\tau = \phi\}$ is $\widetilde{H}(\mathbf{q}) = \sum_{\tau=1}^T \pi_\tau \int_0^{q_\tau} \psi_\tau(u)\,du$.
+\begin{enumerate}
+  \item \textbf{Dominance IFF}: There exists $\mathbf{q} \in \mathcal{Q}_\phi$ with $\widetilde{H}(\mathbf{q}) > \widetilde{H}(\mathbf{q}^{\mathrm{glob}})$ if and only if
+  \begin{equation}
+    \max_{\tau:\ q_\tau^{\mathrm{glob}} < 1} \psi_\tau(q_\tau^{\mathrm{glob}}) \;\le\; \min_{\tau:\ q_\tau^{\mathrm{glob}} > 0} \psi_\tau(q_\tau^{\mathrm{glob}})
+  \end{equation}
+  fails. When cross-group calibration holds ($\Delta_{\mathrm{cal}} = 0$, $p_\tau \equiv p_0$) with $\Delta_{\mathrm{true}} \neq 0$ ($q_\tau^{\mathrm{glob}} \neq \phi$), unlabeled quantile matching $\mathbf{q}^{\mathrm{quant}} = (\phi, \dots, \phi)$ strictly reduces hit rate: $\widetilde{H}(\mathbf{q}^{\mathrm{quant}}) < \widetilde{H}(\mathbf{q}^{\mathrm{glob}})$.
+  \item \textbf{Interior Concave KKT Frontier}: Under Slater's condition $\sum_\tau \pi_\tau \phi_{\min,\tau} < \phi < 1$ and ideal common calibration $p_\tau(s) = \Phi(s) \in (0, 1)$ ($\psi_\tau(0)=1, \psi_\tau(1)=0$), the strictly concave program $\max_{\mathbf{q} \in \mathcal{Q}_\phi, q_\tau \ge \phi_{\min,\tau}} \widetilde{H}(\mathbf{q})$ admits a unique global optimum satisfying strict interiority $q_\tau^* \in (0, 1)$ for all $\tau$, corresponding to $t_\tau^* = \tau_0 - \mu_\tau^*$ with $\tau_0 = \Phi^{-1}(\lambda^*)$ and $\mu_\tau^* = \Phi^{-1}(\lambda^*) - \Phi^{-1}(\lambda^* - \nu_\tau^*) \ge 0$ ($\mu_\tau^* > 0 \implies \bar{F}_\tau(t_\tau^*) = \phi_{\min,\tau}$).
+\end{enumerate}
+\end{stheorem}
+\begin{proof}
+(1) If boundary consistency holds with separator $p^*$, subtracting $p^*\sum_\tau \pi_\tau(q_\tau^{\mathrm{glob}} - q_\tau) = 0$ gives $\widetilde{H}(\mathbf{q}^{\mathrm{glob}}) - \widetilde{H}(\mathbf{q}) = \sum_\tau \pi_\tau \int_{q_\tau}^{q_\tau^{\mathrm{glob}}}(\psi_\tau(u) - p^*)\,du \ge 0$, with strict positivity whenever $\mathbf{q} \neq \mathbf{q}^{\mathrm{glob}}$ by strict decrease of $\psi_\tau$. Conversely, if $\psi_\beta(q_\beta^{\mathrm{glob}}) > \psi_\alpha(q_\alpha^{\mathrm{glob}})$ for $q_\beta^{\mathrm{glob}} < 1$ and $q_\alpha^{\mathrm{glob}} > 0$, perturbing $q_\beta(\epsilon) = q_\beta^{\mathrm{glob}} + \epsilon/\pi_\beta$ and $q_\alpha(\epsilon) = q_\alpha^{\mathrm{glob}} - \epsilon/\pi_\alpha$ gives $\widetilde{H}(\mathbf{q}(\epsilon)) - \widetilde{H}(\mathbf{q}^{\mathrm{glob}}) = \int_0^\epsilon [\psi_\beta(q_\beta^{\mathrm{glob}} + v/\pi_\beta) - \psi_\alpha(q_\alpha^{\mathrm{glob}} - v/\pi_\alpha)]\,dv > 0$ for small $\epsilon > 0$ by continuity of $\psi_\tau$, without dividing by $f_\tau$.
+(2) KKT stationarity gives $\psi_\tau(q_\tau^*) = \lambda^* - \nu_\tau^* + \xi_\tau^*$ ($\nu_\tau^*, \xi_\tau^* \ge 0$). Since $\phi < 1$, some $q_{\tau_2}^* < 1 \implies \xi_{\tau_2}^* = 0 \implies \lambda^* \ge \psi_{\tau_2}(q_{\tau_2}^*) > 0$. If any $q_{\tau'}^* = 1 > \phi_{\min,\tau'}$, then $\nu_{\tau'}^* = 0 \implies 0 = \psi_{\tau'}(1) = \lambda^* + \xi_{\tau'}^* > 0$, contradiction; thus $q_\tau^* < 1$ and $\xi_\tau^* = 0$ for all $\tau$. Since $\sum_\tau \pi_\tau q_\tau^* = \phi > \sum_\tau \pi_\tau \phi_{\min,\tau}$, some $q_{\tau_1}^* > \phi_{\min,\tau_1} \implies \nu_{\tau_1}^* = 0 \implies \lambda^* = \psi_{\tau_1}(q_{\tau_1}^*) < 1$. If any $q_{\tau''}^* = 0$, $1 = \psi_{\tau''}(0) = \lambda^* - \nu_{\tau''}^* \le \lambda^* < 1$, contradiction; hence $q_\tau^* \in (0, 1)$ and applying $\Phi^{-1}$ yields $t_\tau^* = \tau_0 - \mu_\tau^*$. Finally, Proposition~1 of Paper~2 follows immediately from $|\hat{\mathcal{S}}_g \cap (\mathcal{T} \cap \mathcal{C}_g)| \le \min(|\hat{\mathcal{S}}_g|, |\mathcal{T} \cap \mathcal{C}_g|) = \min(q_g, n_{\mathcal{T}, g})$ summed over $g = 1, \dots, G$.
+\end{proof}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../outputs/figures/figS2_cascade_overath_loco_and_assignment_null.pdf}
+  \caption{\textbf{Overath 15-target LOCO robustness and exhaustive 60/15 stage-block assignment enumeration.} \textbf{a}, Leave-one-target-out Precision@15\% gain of equal-quota $A_2$ over global $A_1$ across all 15 target clusters in Overath ($n=3,669$, $15/15$ strictly positive from $+5.04$~pp to $+13.20$~pp vs.\ 200-round group-shuffle null $+0.05$~pp, $p=0.000$). \textbf{b}, Exact enumeration of all 60 admissible 4-stage feature assignments on Garcia (tie-aware AP) and all 15 assignments on Bits to Binders (Precision@15\%), showing the domain-prior $A_4$-block assignment at the minimum ($1/60$ and $1/15$) and strictly below unpartitioned $A_1$.}
+  \label{fig:s2}
+\end{figure}
+
+\subsection{Pre-Anchored Binomial and Cluster Beta-Binomial Fixed-Sequence LTT}
+\label{sec:s2_4}
+
+\begin{sproposition}[Pre-Anchored IID Binomial Fixed-Sequence LTT (Proposition 2B-1)]
+\label{prop:2b1}
+Let $\tau_1 > \dots > \tau_J$ be a descending threshold grid with nested counts $M_1 \le \dots \le M_J$, false-discovery counts $V_j$, and Binomial left-tail $p_j = F_{\mathrm{Bin}}(V_j; M_j, \alpha)$ ($p_j = 1$ if $M_j = 0$).
+\begin{enumerate}
+  \item \textbf{Cold-Start Impossibility \& Unlabeled Pre-Anchor}: For $M_j < m_{\min}(\alpha, \delta) = \lceil \ln\delta / \ln(1-\alpha) \rceil$, $p_j \ge (1-\alpha)^{M_j} > \delta$ for all label realizations ($m_{\min} = 29$ at $\alpha=0.10, \delta=0.05$). Starting fixed-sequence testing at the label-blind index $j^\star = \min\{j : M_j \ge m_{\min}\}$ inspects zero labels.
+  \item \textbf{Selective Risk Control under Conditional Super-Uniformity (A6-SU)}: Mean risk $R_{\mathrm{sel}}(\tau_j) > \alpha$ alone does not bound Poisson-binomial left tails (counterexample: $m=2, \alpha=0.8, r=(0.61, 1.0)$ gives $\mathbb{P}(V \le 1) = 0.39 > F_{\mathrm{Bin}}(1; 2, 0.8) = 0.36$). Under pointwise $r_i(\tau_j) \le \alpha$ on valid prefixes and stochastic dominance at the first score-measurable violating index $j_1 = \min\{j \ge j^\star : R_{\mathrm{sel}}(\tau_j) > \alpha\}$, $\{R_{\mathrm{sel}}(\hat{\tau}) > \alpha\} \subseteq \{k^\star \ge j_1\} \subseteq \{p_{j_1} \le \delta\}$, giving $\mathbb{P}(R_{\mathrm{sel}}(\hat{\tau}) > \alpha) \le \delta$ with zero union-bound penalty in $J$.
+\end{enumerate}
+\end{sproposition}
+
+\begin{sproposition}[Cluster Beta-Binomial Fixed-Sequence LTT and ICC Peeking Trap (Proposition 2B-2)]
+\label{prop:2b2}
+Under positive intra-cluster correlation $\rho_* > 0$, let $p_j = F_{\mathrm{BB}}(V_j; M_j, \alpha\kappa, (1-\alpha)\kappa)$ with $\kappa = (1-\rho_{\mathrm{ref}})/\rho_{\mathrm{ref}}$, where $\operatorname{Corr}(Z_i, Z_k) = \rho_{\mathrm{ref}}$, $\operatorname{Var}(V) = m\alpha(1-\alpha)[1+(m-1)\rho_{\mathrm{ref}}]$, and $\mathbb{P}(V=0) = \Gamma(b+m)\Gamma(a+b)/[\Gamma(b)\Gamma(a+b+m)]$.
+\begin{enumerate}
+  \item \textbf{Explicit Lower-Tail Dominance (A6) \& $\rho$-Monotonicity}: Variance dominance $\operatorname{Var}_{\mathrm{cl}}(V) \le \operatorname{Var}_{\mathrm{glob}}(V)$ does not imply universal CDF dominance near $\alpha m$ (counterexample: $C=6$ singletons, $\alpha=0.35, \rho=0.3, v=2$ gives $F_{\mathrm{BB}}(2)=0.6190 < F_{\mathrm{Bin}}(2)=0.6471$). At $v=0$, concavity of $\log\Gamma$ implies $\mathbb{P}_\rho(V=0)$ is strictly non-decreasing in $\rho$; under lower-tail dominance $F_{\mathrm{true}}(q_\delta) \le F_{\mathrm{BB}}(q_\delta)$ at rejection quantile $q_\delta$ (verified across singleton, balanced, and skewed clusters for $\alpha \le 0.20, \delta \le 0.10$), fixed-sequence error stays $\le \delta$, abstaining cleanly whenever $\max_j M_j < m_{\min}^{\mathrm{BB}}(\alpha, \delta, \rho_{\mathrm{ref}})$.
+  \item \textbf{Prohibition of In-Fold ICC Re-Estimation}: Re-estimating $\hat{\rho}$ from calibration labels inflates Type-I error to $0.161$--$0.392$ at $\delta = 0.05$; $\rho_{\mathrm{ref}}$ must be locked via an independent held-out cluster fold upper bound (\texttt{estimate\_\allowbreak cluster\_\allowbreak icc\_upper}).
+\end{enumerate}
+\end{sproposition}
+
+\subsection{WP2-3 Fold-Disjoint Length-Normalized Log-Likelihood Audit (Table S2)}
+\label{sec:s2_5}
+
+Table~\ref{tab:lora} reports the complete per-study breakdown of our deterministic CPU rank-8 DPO surrogate smoke audit (\texttt{cascade\_\allowbreak gate1b\_lora\_\allowbreak smoke.json}, $5,168$ intra-study positive-versus-high-pLDDT-decoy pairs on Garcia) verifying length-normalized per-residue log-likelihood win-rate and clipped Hajek IPW ($\mathrm{ESS} = 17.01$) operators ahead of SCNet SolubleMPNN checkpoint execution.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Per-study intra-cluster pairwise decoy win-rate breakdown on Garcia (\texttt{cascade\_\allowbreak gate1b\_lora\_\allowbreak smoke.json}).}}
+\label{tab:lora}
+\small
+\begin{tabularx}{\textwidth}{X r r r r r r}
+\toprule
+\textbf{Study Cluster} & \textbf{Positives} & \textbf{High-pLDDT Decoys} & \textbf{Pairs} & \textbf{Base Win Rate} & \textbf{Aligned Win Rate} & \textbf{$\Delta$ Win Rate} \\
+\midrule
+\texttt{Koepnick\_2019} & 52 & 58 & 3,016 & 0.7192 & 0.7165 & $-0.0027$ \\
+\texttt{Koga\_2021} & 39 & 23 & 897 & 0.4125 & \textbf{0.6756} & \textbf{$+0.2631$} \\
+\texttt{Minami\_2021} & 26 & 13 & 338 & 0.4112 & \textbf{0.5000} & \textbf{$+0.0888$} \\
+\texttt{Lin\_2015} & 19 & 13 & 247 & 0.4453 & 0.3806 & $-0.0648$ \\
+\texttt{Dou\_2018} & 9 & 19 & 171 & 0.6316 & 0.5088 & $-0.1228$ \\
+\texttt{Koga\_2012} & 10 & 16 & 160 & 0.7188 & 0.5000 & $-0.2188$ \\
+\texttt{Sakuma\_2021} & 21 & 7 & 147 & 0.3061 & \textbf{0.3333} & \textbf{$+0.0272$} \\
+\texttt{Marcos\_2017} & 39 & 3 & 117 & 0.7521 & 0.7436 & $-0.0085$ \\
+\texttt{Jacobs\_2016} & 5 & 7 & 35 & 0.5429 & 0.4857 & $-0.0571$ \\
+\texttt{Huang\_2016} & 4 & 8 & 32 & 0.7500 & \textbf{0.8750} & \textbf{$+0.1250$} \\
+\texttt{Marcos\_2018} & 1 & 8 & 8 & 0.7500 & \textbf{1.0000} & \textbf{$+0.2500$} \\
+\midrule
+\textbf{Pooled Intra-Cluster Total} & \textbf{225} & \textbf{175} & \textbf{5,168} & \textbf{0.6178} & \textbf{0.6552} & \textbf{$+0.0373$} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

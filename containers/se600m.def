@@ -1,0 +1,24 @@
+Bootstrap: docker
+From: nvidia/cuda:12.4.1-runtime-ubuntu22.04
+
+%post
+    apt-get update && apt-get install -y --no-install-recommends python3 python3-pip && rm -rf /var/lib/apt/lists/*
+    test -f /opt/ai4s/model-source.lock.json
+    python3 -m pip install --no-cache-dir --require-hashes -r /opt/ai4s/se600m.lock
+
+%files
+    containers/model-locks/se600m.lock /opt/ai4s/se600m.lock
+    containers/model-locks/se600m.source.json /opt/ai4s/model-source.lock.json
+
+%environment
+    export HF_HUB_OFFLINE=1
+    export TRANSFORMERS_OFFLINE=1
+    export AI4S_MODEL_NAME=se600m
+
+%runscript
+    exec python3 /opt/ai4s/adapter/run_official_inference.py "$@"
+
+%help
+    NOT BUILDABLE YET. Pin ArcInstitute/state and ArcInstitute/SE-600M source,
+    checkpoint, preprocessing contract, license and golden-output regression.
+    Do not replace it with scGPT, random embeddings, or a statistical PCA baseline.

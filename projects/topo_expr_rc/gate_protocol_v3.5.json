@@ -1,0 +1,69 @@
+{
+  "protocol_version": "3.5.0",
+  "updated_at": "2026-12-01",
+  "project_id": "cascade_crc",
+  "legacy_folder_alias": "topo_expr_rc",
+  "status": "ACTIVE_CONTAINER_EXECUTION_WITH_EVIDENCE_TIERS",
+  "supersedes_for_active_execution": "3.4.0; CPU dual-track results remain valid descriptive public-table evidence",
+  "evidence_policy": "A logged MPNN Score column or a sequence-composition adapter is a surrogate, not a SolubleMPNN model. The confirmatory GPU gate requires official fixed-backbone conditional log-probability traces, real decoder LoRA/DPO training and fold-disjoint evaluation. The CPU dual-track gate distinguishes a direct Garcia rerun from authenticated frozen Overath/LTT upstream metrics; zero-coverage abstention cannot satisfy a risk-control criterion.",
+  "gates": {
+    "gate_1a_v3_5_cpu_dual_track": {
+      "kind": "real_data_descriptive_dual_track",
+      "budget_gpu_hours": 10,
+      "decision_semantics": "GO means that the declared public-table evidence is complete and the holdout risk-control evidence is evaluable. It does not mean that all original Overath/LTT tables were rerun in this invocation or that SolubleMPNN was executed.",
+      "preconditions": [
+        {"path": "evidence_tier", "op": "==", "value": "real_data_descriptive_baseline"},
+        {"path": "garcia_direct_rerun_measured", "op": "==", "value": true},
+        {"path": "raw_public_table_inputs_authenticated", "op": "==", "value": true},
+        {"path": "upstream_results_authenticated", "op": "==", "value": true},
+        {"path": "measurement_mode", "op": "==", "value": "direct_garcia_rerun_plus_authenticated_upstream_overath_and_ltt_metrics"},
+        {"path": "input_manifest_sha256", "op": "valid_input_manifest", "value": "input_files"},
+        {"path": "code_sha256", "op": "sha256", "value": true},
+        {"path": "code_sha256", "op": "valid_code_manifest", "value": "code_files"},
+        {"path": "seed", "op": ">=", "value": 0},
+        {"path": "raw_public_table_inputs_authenticated", "op": "==", "value": true},
+        {"path": "upstream_results_authenticated", "op": "==", "value": true}
+      ],
+      "pass_criteria": {
+        "same_feature_logistic_regression_b1_must_be_explicit_baseline": true,
+        "garcia_15pct_equal_quota_precision_gain_over_b1_min_relative": 0.12,
+        "garcia_pareto_diversity_phi_0_20_beta_recall_gain_over_a2_min_relative": 1.00,
+        "within_cluster_iid_ltt_empirical_fdr_max_at_alpha_0_30": 0.10,
+        "unanchored_holdout_false_certificate_rate_at_alpha_0_15_max": 0.00,
+        "holdout_risk_control_evaluable": {"path": "holdout_risk_control_evaluable", "op": "==", "value": true},
+        "holdout_total_selected_min": {"path": "holdout_total_selected", "op": ">=", "value": 5},
+        "holdout_certificate_coverage_fraction_min": {"path": "holdout_certificate_coverage_fraction", "op": ">=", "value": 0.33},
+        "holdout_row_coverage_fraction_min": {"path": "holdout_row_coverage_fraction", "op": ">=", "value": 0.01},
+        "holdout_pooled_fdp_max": {"path": "holdout_pooled_fdp_estimate", "op": "<=", "value": 0.15},
+        "full_original_tables_rerun_claimed": {"path": "full_original_tables_rerun_claimed", "op": "==", "value": false}
+      }
+    },
+    "gate_1b_real_solublempnn_v3_5": {
+      "kind": "confirmatory_real_model_experiment",
+      "budget_gpu_hours": 5,
+      "identity_registry": "configs/model_identity_v3_5.json",
+      "preconditions": [
+        {"path": "protocol_object_measured", "op": "==", "value": true},
+        {"path": "real_decoder_lora_dpo_measured", "op": "==", "value": true},
+        {"path": "real_backbones_measured", "op": "==", "value": true},
+        {"path": "fold_disjoint_evaluation", "op": "==", "value": true},
+        {"path": "base_checkpoint_sha256", "op": "sha256", "value": true},
+        {"path": "aligned_checkpoint_sha256", "op": "sha256", "value": true},
+        {"path": "backbone_manifest_sha256", "op": "sha256", "value": true},
+        {"path": "base_checkpoint_sha256", "op": "different_from", "value": "aligned_checkpoint_sha256"},
+        {"path": "input_manifest_sha256", "op": "valid_input_manifest", "value": "input_files"},
+        {"path": "model_manifest_sha256", "op": "valid_model_manifest", "value": "model_files"},
+        {"path": "code_sha256", "op": "valid_code_manifest", "value": "code_files"},
+        {"path": "container_image_sha256", "op": "sha256", "value": true},
+        {"path": "slurm_job_id", "op": "!=", "value": "local"},
+        {"path": "gpu_hours_used", "op": ">", "value": 0.0},
+        {"path": "wall_seconds", "op": ">=", "value": 1.0}
+      ],
+      "pass_criteria": {
+        "solublempnn_lora_decoy_winrate_gain_min": 0.08,
+        "clipped_hajek_ipw_ess_min": 5.0
+      },
+      "stop_loss_rule": "If measured gain < +0.08 within 5 GPUh, retain the pure discriminative dual-track paper and do not add a generative-alignment claim. Surrogate results cannot change this decision."
+    }
+  }
+}

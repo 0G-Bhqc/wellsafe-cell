@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai4s-lifesci-2027"
+version = "3.5.0"
+description = "V3.5 containerized evidence-tier statistical validation for WellSafe-Cell and Cascade-CRC; real models require measured inputs"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+data = [
+    "datasets>=2.18",
+    "pyarrow>=14.0",
+    "anndata>=0.10",
+    "huggingface-hub>=0.23",
+]
+ml = [
+    "torch>=2.2",
+    "scikit-learn>=1.4",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

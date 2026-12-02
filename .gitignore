@@ -1,0 +1,45 @@
+# Raw & intermediate large data (stored under AI4S_DATA_DIR outside git)
+data/
+raw_data/
+*.h5ad
+*.parquet
+*.zip
+*.tar.gz
+*.gz
+# Ignore downloaded CSV benchmarks, keep manifests/templates and V3.5 manuscript tables
+*.csv
+!data_manifests/*.csv
+!manuscripts/v3_5_tables/*.csv
+
+# Outputs, caches, logs, checkpoints
+outputs/
+.cache_local/
+logs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.tsv
+*.sif
+*.safetensors
+
+# Python & environment artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# OS & editor & local env files
+.DS_Store
+.env
+.bohrium/
+.claude/
+.vscode/
+.idea/

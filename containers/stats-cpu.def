@@ -1,0 +1,28 @@
+Bootstrap: docker
+From: python:3.12-slim
+
+%files
+    containers/requirements-stats.lock /opt/ai4s/requirements-stats.lock
+
+%post
+    python -m pip install --no-cache-dir --require-hashes -r /opt/ai4s/requirements-stats.lock
+
+%labels
+    org.opencontainers.image.title AI4S-LifeSci-2027-statistics-cpu
+    org.opencontainers.image.version 3.5.0
+    evidence-tier descriptive-only
+
+%environment
+    export PYTHONHASHSEED=0
+    export PYTHONDONTWRITEBYTECODE=1
+    export OMP_NUM_THREADS=4
+    export OPENBLAS_NUM_THREADS=4
+
+%runscript
+    cd /workspace
+    exec python -m "$@"
+
+%help
+    Build after requirements-stats.lock has been generated:
+    apptainer build stats-cpu.sif containers/stats-cpu.def
+    Mount public data read-only. No neural or SolubleMPNN model is bundled.

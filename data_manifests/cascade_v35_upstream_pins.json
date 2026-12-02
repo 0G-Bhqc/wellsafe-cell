@@ -1,0 +1,24 @@
+{
+  "protocol_version": "3.5.0",
+  "status": "PINNED_PUBLIC_TABLE_SNAPSHOT",
+  "updated_at": "2026-12-01",
+  "policy": "These pins authenticate the public tables and the frozen upstream result files consumed by the V3.5 CPU dual-track runner. A mismatch must run the affected upstream computation again; it must not be silently accepted.",
+  "files": {
+    "outputs/cascade_a4.json": "6f50bfab2a9cd700aace89f527c691ab7c1065b7454ef5b648ef73b268206036",
+    "outputs/coverage_sweep.json": "de2e4f9cbda2eba309752f88d5eb8f98cce6aee4f6136c998c232fa8718733c1",
+    "data/raw/garcia/PRO-35-e70453-s002.csv": "68a6bf76dd0ea6387e597bbd4de234d4b9fc7bc2162c569e12187f2158df5d48",
+    "data/raw/overath/final_dataset.csv": "ced0e4cdc8b97989066eeb061dd8910cf9b8d919c6535ec6064a0681dc15bfba",
+    "data/raw/bits_to_binders/12k_all_metrics.csv": "10aae3ddeb1d2dee3dfbc34ce833fed3f2dbe3f58b47afd444e57dc2b22ad78e",
+    "data/raw/bits_to_binders/12k_all_results.csv": "de271331891d3c0a1830ca387ea4c17b8e252c745a8d961474297e64b9d598e6"
+  },
+  "upstream_result_files": [
+    "outputs/cascade_a4.json",
+    "outputs/coverage_sweep.json"
+  ],
+  "raw_public_table_files": [
+    "data/raw/garcia/PRO-35-e70453-s002.csv",
+    "data/raw/overath/final_dataset.csv",
+    "data/raw/bits_to_binders/12k_all_metrics.csv",
+    "data/raw/bits_to_binders/12k_all_results.csv"
+  ]
+}

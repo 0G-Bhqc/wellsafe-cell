@@ -1,0 +1,55 @@
+# Active V3.5 evidence-tier runtime; historical V3.2/V3.4 remain audit-only.
+version: "3.5.0"
+
+paths:
+  data_dir_env: "AI4S_DATA_DIR"
+  out_dir_env: "AI4S_OUT_DIR"
+  cache_dir_env: "AI4S_CACHE_DIR"
+  default_data_dir: "./data"
+  default_out_dir: "./.cache_local/v3_5"
+  default_cache_dir: "./.cache_local"
+  manifest_file: "data_manifests/public_wetlab_benchmarks_manifest_v3.2.json"
+
+profiles:
+  local_cpu:
+    description: "Local diagnostic tests and small public-table evaluations"
+    device: "cpu"
+    num_workers: 2
+    max_local_disk_gb: 15
+  slurm_apptainer_cpu:
+    description: "Hashed statistical image, read-only public tables, per-job scratch output"
+    device: "cpu"
+    num_workers: 8
+    slurm_partition: "${AI4S_CPU_PARTITION:-cpu}"
+    image_env: "AI4S_IMAGE"
+  slurm_apptainer_gpu:
+    description: "Only a separately pinned and source-reviewed official model image"
+    device: "cuda"
+    num_workers: 16
+    slurm_partition: "${AI4S_GPU_PARTITION:-gpu}"
+    slurm_gres: "${AI4S_GPU_GRES:-gpu:1}"
+    model_source_review_required: true
+
+projects:
+  wellsafe_cell:
+    folder: "projects/regulon_rank_cp"
+    protocol: "projects/regulon_rank_cp/gate_protocol_v3.5.json"
+    target_venue: "Nature Machine Intelligence (target, not acceptance)"
+    active_gates:
+      descriptive: "gate_1_real_replogle_baseline_v3_5"
+      confirmatory: "gate_1_frozen_model_confirmation_v3_5"
+    gpu_hour_budget: 65
+  cascade_crc:
+    folder: "projects/topo_expr_rc"
+    protocol: "projects/topo_expr_rc/gate_protocol_v3.5.json"
+    target_venue: "Nature Computational Science (target, not acceptance)"
+    active_gates:
+      descriptive: "gate_1a_v3_5_cpu_dual_track"
+      confirmatory: "gate_1b_real_solublempnn_v3_5"
+    gpu_hour_budget: 5
+
+submission_clearance:
+  legacy_v34_accepted: false
+  frozen_v34_outputs_modified: false
+  real_models_completed: false
+  missing_prerequisite_behavior: "BLOCKED"

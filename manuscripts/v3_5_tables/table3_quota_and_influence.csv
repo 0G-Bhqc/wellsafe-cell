@@ -1,0 +1,33 @@
+record_type,dataset,proxy_or_target,value,definition
+equal_quota_ceiling,garcia,nonhelical,0.37681159420289856,"sum_g min(q_g,n_T,g)/n_T"
+illustrative_25pct_target,garcia,nonhelical,0.39855072463768115,1.25 times A1 proxy retention
+equal_quota_ceiling,bits_to_binders,beta,0.31854103343465046,"sum_g min(q_g,n_T,g)/n_T"
+illustrative_25pct_target,bits_to_binders,beta,0.38145896656534956,1.25 times A1 proxy retention
+equal_quota_ceiling,bits_to_binders,nonhelical,0.2531554273350162,"sum_g min(q_g,n_T,g)/n_T"
+illustrative_25pct_target,bits_to_binders,nonhelical,0.3768481788676523,1.25 times A1 proxy retention
+drop_one_target_influence,overath,EGFR,0.1319587628865979,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,FGFR2,0.08189655172413793,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,IL10Ra,0.09140767824497256,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,IL2Ra,0.08518518518518517,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,IL7Ra,0.09904761904761905,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,InsulinR,0.07504690431519698,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,LTK,0.08990825688073395,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,Mdm2,0.11567164179104478,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,Pdl1,0.07649253731343283,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,SARS_CoV2_RBD,0.08955223880597016,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,TrkA,0.06214689265536724,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,VirB8,0.09141791044776118,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,pMHC_NY1,0.07169117647058823,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,pMHC_SILSY1,0.050373134328358216,A2-A1 precision; saved scores; no model refitting
+drop_one_target_influence,overath,sntx,0.07182320441988949,A2-A1 precision; saved scores; no model refitting
+drop_one_study_influence,garcia,Dou_2018,-0.03797468354430378,A2-A1 precision; saved scores; no model refitting
+drop_one_study_influence,garcia,Huang_2016,0.08536585365853655,A2-A1 precision; saved scores; no model refitting
+drop_one_study_influence,garcia,Jacobs_2016,0.07228915662650603,A2-A1 precision; saved scores; no model refitting
+drop_one_study_influence,garcia,Koepnick_2019,0.08333333333333337,A2-A1 precision; saved scores; no model refitting
+drop_one_study_influence,garcia,Koga_2012,0.10126582278481011,A2-A1 precision; saved scores; no model refitting
+drop_one_study_influence,garcia,Koga_2021,0.0547945205479452,A2-A1 precision; saved scores; no model refitting
+drop_one_study_influence,garcia,Lin_2015,0.06329113924050633,A2-A1 precision; saved scores; no model refitting
+drop_one_study_influence,garcia,Marcos_2017,0.08860759493670883,A2-A1 precision; saved scores; no model refitting
+drop_one_study_influence,garcia,Marcos_2018,0.07228915662650603,A2-A1 precision; saved scores; no model refitting
+drop_one_study_influence,garcia,Minami_2021,0.07692307692307687,A2-A1 precision; saved scores; no model refitting
+drop_one_study_influence,garcia,Sakuma_2021,0.125,A2-A1 precision; saved scores; no model refitting
