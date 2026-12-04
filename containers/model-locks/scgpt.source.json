@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "model_name": "scgpt",
+  "status": "SOURCE_AND_WEIGHTS_AUDITED_PENDING_DCU_GOLDEN_TEST",
+  "official_repo": {
+    "url": "https://github.com/bowang-lab/scGPT",
+    "commit": "cebd6fae655b9c585a4807daa3ac31bb764f06b4",
+    "license": "MIT License",
+    "local_clone_relpath": ".cache_local/wellsafe_official/scGPT"
+  },
+  "checkpoint": {
+    "repo_id": "wanglab/scGPT-human",
+    "commit": "a24c237737a40f3720f75abb555489e9fe753be6",
+    "gated": false,
+    "files": {
+      "best_model.pt": {
+        "local_relpath": ".cache_local/wellsafe_official/scgpt_human/best_model.pt",
+        "bytes": 205385258,
+        "sha256": "6cb5d451ab5c4b33eb673adbe4fddc61d2389df1b89b7651a9fe2e557572b922"
+      },
+      "vocab.json": {
+        "local_relpath": ".cache_local/wellsafe_official/scgpt_human/vocab.json",
+        "bytes": 1317639,
+        "sha256": "acca93d114ca62c3f0f50debbd23e8c87f0714f4737764454f6b2b13f2e8580f"
+      },
+      "args.json": {
+        "local_relpath": ".cache_local/wellsafe_official/scgpt_human/args.json",
+        "bytes": 1300,
+        "sha256": "c18e075e018140cb8b2d9029387b9de26607a5ce6a8ccabd6ead70cd76b95d60"
+      }
+    }
+  },
+  "architecture_audit": {
+    "model_class": "scgpt.model.model.TransformerModel",
+    "nlayers": 12,
+    "nheads": 8,
+    "embsize": 512,
+    "d_hid": 512,
+    "n_bins": 51,
+    "max_seq_len": 1200,
+    "vocab_size": 60697,
+    "input_style": "binned",
+    "input_emb_style": "continuous",
+    "pad_token": "<pad>",
+    "pad_value": -2,
+    "mask_value": -1,
+    "use_fast_transformer": false,
+    "state_dict_matched_tensors": 162,
+    "state_dict_checkpoint_tensors": 163,
+    "missing_core_encoder_keys": []
+  },
+  "gene_vocabulary_coverage": {
+    "replogle_K562": {"n_unique_symbols": 8246, "n_matched": 8038, "pct": 97.48, "duplicate_collisions": 2},
+    "replogle_RPE1": {"n_unique_symbols": 8748, "n_matched": 8601, "pct": 98.32, "duplicate_collisions": 1},
+    "x_atlas_pie": {"n_genes": 22182, "n_matched": 17562, "pct": 79.17},
+    "arc_vcc_h1": {"n_genes": 12286, "n_matched": 12279, "pct": 99.94},
+    "ensembl_to_symbol_rule": "Retain max var['std'] per duplicate symbol (ties broken lexicographically by Ensembl ID)."
+  },
+  "planned_scnet_runtime": {
+    "region": "11250",
+    "container_path": "/public/software/apps/DeepLearning/singularity/centos7.6-dtk24.04-py310-v2.sif",
+    "container_image_sha256": "65137da07a836feb65d2c08b8e56a5a7aed366151d67cd6028765c205be3f44c",
+    "golden_test_status": "PENDING_PHASE_C2"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "model_name": "se600m",
+  "status": "SOURCE_AND_WEIGHTS_AUDITED_PENDING_DCU_GOLDEN_TEST",
+  "official_repo": {
+    "url": "https://github.com/ArcInstitute/state",
+    "commit": "9bbfe78a434a55205e4de834e1ea99f85f7a3add",
+    "license_files": [
+      "LICENSE.md",
+      "MODEL_LICENSE.md",
+      "MODEL_ACCEPTABLE_USE_POLICY.md"
+    ],
+    "local_clone_relpath": ".cache_local/wellsafe_official/state"
+  },
+  "official_evaluator": {
+    "url": "https://github.com/ArcInstitute/cell-eval2",
+    "commit": "551849dc25354dff724edceb39a6108d997bf876",
+    "version": "0.22.0",
+    "license": "MIT License",
+    "local_clone_relpath": ".cache_local/wellsafe_official/cell-eval2",
+    "cpu_smoke_backend": "scanpy",
+    "cpu_smoke_metrics_count": 41,
+    "cpu_smoke_has_de_wilcoxon_sig_jaccard": true
+  },
+  "checkpoint": {
+    "repo_id": "arcinstitute/SE-600M",
+    "commit": "5a9a80f44f7ce32ce57059933ef0d735d7c10ce5",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "local_relpath": ".cache_local/wellsafe_official/se600m/model.safetensors",
+        "bytes": 2860276816,
+        "sha256": "3ebec58bd9e9c07f0a76de25b900dad13d015768fbff1e68e5dcbdfb3b2245de"
+      },
+      "protein_embeddings.pt": {
+        "local_relpath": ".cache_local/wellsafe_official/se600m/protein_embeddings.pt",
+        "bytes": 410886729,
+        "sha256": "a210e1cc7901513999b2bca3836ba9e2f203cd008be4e9a9d6412a2267de9748"
+      },
+      "config.yaml": {
+        "local_relpath": ".cache_local/wellsafe_official/se600m/config.yaml",
+        "bytes": 4597,
+        "sha256": "807d9f741a7b3c1243f361fa5672c92b3d7f775fccf890136cd8bff41618881a"
+      },
+      "LICENSE.md": {
+        "local_relpath": ".cache_local/wellsafe_official/se600m/LICENSE.md",
+        "bytes": 20850,
+        "sha256": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd"
+      },
+      "MODEL_LICENSE.md": {
+        "local_relpath": ".cache_local/wellsafe_official/se600m/MODEL_LICENSE.md",
+        "bytes": 9859,
+        "sha256": "513add0eb2b35e59ce7cd7ff1249b9104794f5fb879ec287a4a9a52e4a96b7a5"
+      },
+      "MODEL_ACCEPTABLE_USE_POLICY.md": {
+        "local_relpath": ".cache_local/wellsafe_official/se600m/MODEL_ACCEPTABLE_USE_POLICY.md",
+        "bytes": 5130,
+        "sha256": "6eb675a79981d59923be82e3931ef45187b373d7dff04ec7497c897d17d35c51"
+      }
+    }
+  },
+  "architecture_audit": {
+    "model_class": "state.emb.nn.model.StateEmbeddingModel",
+    "attention_impl": "torch.nn.functional.scaled_dot_product_attention",
+    "requires_external_flash_attn_pkg": false,
+    "d_model": 2048,
+    "nhead": 16,
+    "nlayers": 16,
+    "d_hid": 2048,
+    "output_dim": 2048,
+    "token_dim": 5120,
+    "pad_length": 2048,
+    "counts": true,
+    "rda": true,
+    "dataset_correction": true,
+    "safetensors_total_tensors": 238,
+    "protein_embeddings_genes": 19790
+  },
+  "gene_vocabulary_coverage": {
+    "replogle_K562": {"n_unique_symbols": 8246, "n_matched": 7847, "pct": 95.16, "duplicate_collisions": 2},
+    "replogle_RPE1": {"n_unique_symbols": 8748, "n_matched": 8426, "pct": 96.32, "duplicate_collisions": 1},
+    "x_atlas_pie": {"n_genes": 22182, "n_matched": 15349, "pct": 69.20},
+    "arc_vcc_h1": {"n_genes": 12286, "n_matched": 12278, "pct": 99.93},
+    "ensembl_to_symbol_rule": "Retain max var['std'] per duplicate symbol (ties broken lexicographically by Ensembl ID)."
+  },
+  "planned_scnet_runtime": {
+    "region": "11250",
+    "target_runtime": "PyTorch 2.7.1 / DTK 26.04 / Python 3.11 (or verified Slurm container)",
+    "golden_test_status": "PENDING_PHASE_C2"
+  }
+}
