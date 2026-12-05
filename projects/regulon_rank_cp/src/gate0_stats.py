@@ -56,13 +56,13 @@ def sigma_mu2_plugin(
     y: np.ndarray,
     comp: dict,
 ) -> float:
-    """docs/14 C1.4 plug-in.
+    """docs/14 C1.4 plug-in (crossed split-plot variance of grand mean).
 
     y shape (M, W, G) log1p treated pseudobulk.  Main-effect energy of the
     cross-line, cross-plate mean profile minus its sampling-noise expectation:
 
         sigma_mu2 = max(0, ||mean_{c,w} Y - gene_mean||_G^2
-                          - (sigma_u2 + sigma_gamma2/M + sigma_e2*mean(h)/M) / W)
+                          - (sigma_gamma2/M + (sigma_u2 + sigma_e2*mean(h)/M)/W))
 
     Negative raw values are clipped to 0 and the caller counts them.
     """
@@ -70,13 +70,11 @@ def sigma_mu2_plugin(
     grand = y.mean(axis=(0, 1))
     energy = float(np.mean(_gene_center(grand) ** 2))
     if comp["weight_identifiable"]:
-        noise = (
-            comp["sigma_u2"]
-            + comp["sigma_gamma2"] / m
-            + comp["sigma_e2"] * float(np.mean(comp["h_w"])) / m
+        noise = comp["sigma_gamma2"] / m + (
+            comp["sigma_u2"] + comp["sigma_e2"] * float(np.mean(comp["h_w"])) / m
         ) / w
     else:
-        noise = (comp["sigma_u2"] + comp["sigma_gamma2"] / m) / w
+        noise = comp["sigma_gamma2"] / m + comp["sigma_u2"] / w
     return max(0.0, energy - noise)
 
 

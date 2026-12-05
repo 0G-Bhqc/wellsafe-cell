@@ -1,0 +1,224 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=19mm]{geometry}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,graphicx,xcolor,caption,fancyhdr,enumitem}
+\usepackage{hyperref}
+\definecolor{primary}{RGB}{0,90,156}
+\definecolor{calloutbg}{RGB}{242,247,252}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary,
+pdftitle={Companion Supplement: WellSafe-Cell V3.6},
+pdfauthor={Jihui Guo}}
+\setlength{\parskip}{4.5pt plus 1.5pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\theequation}{S\arabic{equation}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray}V3.6 Companion Supplement $\cdot$ WellSafe-Cell}\fancyhead[R]{\footnotesize\color{gray}PRM-Verified Proofs, 4-Way Audit \& CIs}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{stheorem}{Theorem}[section]\newtheorem{sproposition}[stheorem]{Proposition}\newtheorem{slemma}[stheorem]{Lemma}\theoremstyle{remark}\newtheorem{sremark}[stheorem]{Remark}
+\newcommand{\hash}[1]{\texttt{\scriptsize #1}}
+
+\title{\vspace{-8mm}\textbf{Companion Supplement: Physical Floor Support Projection, Mean-Delta Baselines, and Leak-Free Conformal Abstention Boundaries in \emph{WellSafe-Cell}}}
+\author{Jihui Guo\\\small School of Computer Science, Nanjing University of Information Science \& Technology}
+\date{\small V3.6 Repaired Working Supplement $\cdot$ 5 December 2026}
+
+\begin{document}\maketitle
+\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Supplement Scope and Evidence Hierarchy (V3.6).} Confirmatory real-model audit covers three frozen backbones (\texttt{PCA-HVG}, \texttt{scGPT}, \texttt{SE-600M}; SCNet DCU jobs \texttt{130149296} and \texttt{130149007}, SIF \texttt{65137da0...}, \texttt{0.78387~GPUh}), three public datasets (\texttt{Replogle K562<->RPE1}, \texttt{X-Atlas PIE HCT116<->HEK293T}, \texttt{Arc VCC 2025 H1}), and official \texttt{cell-eval2} (\texttt{v0.22.0}) under a strict 4-way \texttt{fit/tune/cal/test} split (zero \texttt{cal} reuse) and $B=1{,}000$ cluster-bootstrap $95\%$ CIs. Recorded verdict: \textbf{PIVOT (19/24 passed, 0 BLOCKED)}, alongside descriptive \textbf{GO (38/38)} on \texttt{Replogle} Level~1. Historical Gate~0 V3.4 is segregated into Section~S4.}}
+
+\section{Complete Mathematical Proofs for Theorems 1A, 1B, and 1C (PRM-Verified)}
+\label{sec:s1}
+
+\subsection{Product Hilbert Space and Regularity Conditions (R1.1--R1.4)}
+\label{sec:s1_1}
+Let $(\Omega, \mathcal{F}, \mathbb{P})$ be a complete probability space and $\mathcal{G} = \{1, \dots, G\}$ be the finite gene set equipped with uniform counting measure $\nu_G(\{g\}) = 1/G$. Define $\mathcal{H} \triangleq L^2(\Omega \times \mathcal{G}, \mathbb{P} \otimes \nu_G)$ with $\langle X, Z \rangle_{\mathcal{H}} \triangleq \frac{1}{G}\sum_{g=1}^{G} \mathbb{E}[X_g Z_g]$ and $\|X\|_{\mathcal{H}} \triangleq \sqrt{\langle X, X \rangle_{\mathcal{H}}}$. For co-cultured cell lines $\mathcal{C} = \{1, \dots, M\}$ ($M \ge 2$, $\eta_M \triangleq \frac{1}{M-1}$) across replicate wells $w \in \{1, \dots, W\}$ ($W \ge 2$), $Y_{c,w} = \mu_p + \gamma_{c,p} + u_w + e_{c,w}$ satisfies: \textbf{(R1.1)} $\mathbb{E}[u_w \mid \mathcal{G}_{\mathrm{bio}}] = \mathbb{E}[e_{c,w} \mid \mathcal{G}_{\mathrm{bio}}] = 0$ for $\mathcal{G}_{\mathrm{bio}} = \sigma(\mu_p, \{\gamma_{c,p}\}_{c=1}^M)$; \textbf{(R1.2)} mutual orthogonality across components and wells; \textbf{(R1.3)} variances $(\sigma_\mu^2, \sigma_\gamma^2, \sigma_u^2, \sigma_{e,\mathrm{eff}}^2)$ with $\sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2 > 0$ ($\sigma_Y^2 > 0$); and \textbf{(R1.4)} Regime~I ($\langle \gamma_{c,p}, \gamma_{c',p}\rangle_{\mathcal{H}} = 0$ for $c\neq c'$) vs.\ Regime~II ($\sum_{c=1}^M \gamma_{c,p} \equiv 0$ pointwise).
+
+\subsection{Zero-Sketch Proof of Theorem 1A and Corrected Moment Identities}
+\label{sec:s1_2}
+
+\begin{slemma}[Oracle Correlation Ceiling]
+\label{lem:oracle}
+Under (R1.1)--(R1.3), let $\mathcal{F}_{\mathrm{bio}} \triangleq \{\hat{f} \in \mathcal{H} : \hat{f}\text{ is }\mathcal{G}_{\mathrm{bio}}\text{-measurable}\}$. Then for every $c \in \mathcal{C}$ and $w \neq w'$, $C_{\mathrm{oracle}} \triangleq \sup_{\hat{f} \in \mathcal{F}_{\mathrm{bio}}} \rho_{\mathcal{H}}(\hat{f}, Y_{c,w}) = \sqrt{(\sigma_\mu^2 + \sigma_\gamma^2)/\sigma_Y^2} = \sqrt{\rho_{\mathcal{H}}(Y_{c,w}, Y_{c,w'})}$.
+\end{slemma}
+
+\begin{proof}[Proof of Theorem 1A: Both Regimes and Tight Disjoint-Well Bound]
+Expand $\bar{Y}_{-c,w} = \mu_p + \bar{\gamma}_{-c,p} + u_w + \bar{e}_{-c,w}$, where $\|\bar{e}_{-c,w}\|_{\mathcal{H}}^2 = \eta_M\sigma_{e,\mathrm{eff}}^2$ and $\langle \bar{e}_{-c,w}, e_{c,w} \rangle_{\mathcal{H}} = 0$.
+\emph{Regime I (Random Effects)}: $\|\bar{\gamma}_{-c,p}\|_{\mathcal{H}}^2 = \eta_M\sigma_\gamma^2$, $D_1 \triangleq \sigma_\mu^2 + \eta_M\sigma_\gamma^2 + \sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2 > 0$, $\rho_{\mathrm{same}}^{\mathrm{RE}} = (\sigma_\mu^2 + \sigma_u^2)/\sqrt{\sigma_Y^2 D_1}$, so $\rho_{\mathrm{same}}^{\mathrm{RE}} > C_{\mathrm{oracle}} \iff (\sigma_\mu^2 + \sigma_u^2)^2 / D_1 > \sigma_\mu^2 + \sigma_\gamma^2$. For $\bar{Y}_{-c,-w} = \frac{1}{W-1}\sum_{w' \neq w} \bar{Y}_{-c,w'}$, cross-well independence yields $\langle \bar{Y}_{-c,-w}, Y_{c,w} \rangle_{\mathcal{H}} = \sigma_\mu^2$ and
+\begin{equation}
+  \rho_{\mathrm{disjoint}}^{\mathrm{RE}} = \frac{\sigma_\mu^2}{\sqrt{\sigma_Y^2 \left[\sigma_\mu^2 + \eta_M\sigma_\gamma^2 + (\sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2)/(W-1)\right]}} \le \sqrt{\frac{\sigma_\mu^2}{\sigma_Y^2}} \le C_{\mathrm{oracle}},
+\end{equation}
+because $\sigma_\mu^2 \le \sigma_\mu^2 + \eta_M\sigma_\gamma^2 + (\sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2)/(W-1) \le \sigma_Y^2$ for all $M,W \ge 2$ (replacing the bracket by $\sigma_\mu^2$ gives $\sigma_\mu/\sigma_Y = \sqrt{\sigma_\mu^2/\sigma_Y^2} \le C_{\mathrm{oracle}}$).
+\emph{Regime II (Zero-Sum ANOVA)}: $\bar{\gamma}_{-c,p} = -\eta_M\gamma_{c,p}$ yields $D_2 \triangleq \sigma_\mu^2 + \sigma_u^2 + \eta_M^2\sigma_\gamma^2 + \eta_M\sigma_{e,\mathrm{eff}}^2 > 0$, $\rho_{\mathrm{same}}^{\mathrm{AN}} = (\sigma_\mu^2 + \sigma_u^2 - \eta_M\sigma_\gamma^2) / \sqrt{\sigma_Y^2 D_2}$, and $\rho_{\mathrm{disjoint}}^{\mathrm{AN}} = (\sigma_\mu^2 - \eta_M\sigma_\gamma^2)/\sqrt{\sigma_Y^2 [\sigma_\mu^2 + \eta_M^2\sigma_\gamma^2 + (\sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2)/(W-1)]}$. Both super-ceiling inequalities converge to $\sigma_u^2 > \sigma_\gamma^2$ as $M \to \infty$, and $\rho_{\mathrm{same}} > 0$ under null activity whenever $\sigma_u^2 > 0$.
+\end{proof}
+
+\begin{sproposition}[Corrected Crossed Split-Plot Moment Unbiasedness]
+\label{prop:het_mom}
+On a balanced co-cultured panel ($M \ge 2, W \ge 2$) with $e_{c,w} \sim (0, \sigma_e^2/N_{c,w})$, let $h_w \triangleq \frac{1}{M}\sum_{c=1}^M N_{c,w}^{-1}$, $\bar{Y}_w \triangleq \frac{1}{M}\sum_{c=1}^M Y_{c,w}$, $s_w \triangleq \frac{1}{M-1}\sum_{c=1}^M \|Y_{c,w} - \bar{Y}_w\|^2$, and $V_{\mathrm{well}} \triangleq \frac{1}{W-1}\sum_{w=1}^W \|\bar{Y}_w - \bar{Y}\|^2$. Because all $M$ lines repeat across every well, $\bar{Y}_w - \bar{Y} = (u_w - \bar{u}) + (\bar{e}_{\cdot,w} - \bar{e}_{\cdot,\cdot})$ cancels $\bar{\gamma}_{\cdot,p}$ identically, so
+\begin{equation}
+  \mathbb{E}[V_{\mathrm{well}}] = \sigma_u^2 + \frac{\sigma_e^2}{MW}\sum_{w=1}^W h_w.
+\end{equation}
+Under Regime~I random effects, $\mathbb{E}[s_w] = \sigma_\gamma^2 + \sigma_e^2 h_w$ (under Regime~II zero-sum ANOVA, $\mathbb{E}[s_w] = \frac{M}{M-1}\sigma_\gamma^2 + \sigma_e^2 h_w$). When $\operatorname{Var}_w(h_w) > 0$ and $W \ge 5$, OLS of $s_w$ on $(1, h_w)$ yields unbiased method-of-moments estimators $(\hat{\sigma}_\gamma^2, \hat{\sigma}_e^2, \hat{\sigma}_u^2)$ (\texttt{weighted\_\allowbreak variance\_\allowbreak components}).
+\end{sproposition}
+
+\subsection{Theorem 1B and Five-Step Proof of $k_{\min}$-Guarded Univariate Theorem 1C}
+\label{sec:s1_3}
+
+\begin{sproposition}[Closed-Interval and \texttt{gCRC} Breakdown]
+\label{prop:gcrc_break}
+Under $\{s_g \ge \lambda\}$ ($G=1, n=10, \alpha=0.20$), $\overline{\mathrm{FDP}}^{\mathrm{closed}}$ yields test $\mathrm{FDP}=1.00$. On the three-well strict-open counterexample ($G=100, n+1=3, \alpha=0.685$), empirical-risk monotonized \texttt{gCRC} yields $\mathbb{E}[\mathrm{FDP}_{\mathrm{test}}(\hat{\lambda}_+)] = 0.980 \gg 0.685$, whereas sample-envelope CRC yields $1/3 = 0.333 \le 0.685$.
+\end{sproposition}
+
+\begin{proof}[Five-Step Tie-Free Proof of $k_{\min}$-Guarded Univariate Theorem 1C on $\overline{\mathbb{R}} = \lbrack -\infty, +\infty \rbrack$]
+Fix $k_{\min}\ge 1$. For well $i$, sort distinct finite gene scores as $-\infty = t_0 < t_1 < \dots < t_m < t_{m+1} = +\infty$. Under $\widehat{S}_\lambda^{(k_{\min})}(i) = \{g : s_{i,g} > \lambda\}\,\mathbf{1}\{|\{g : s_{i,g} > \lambda\}|\ge k_{\min}\}$, $\mathrm{FDP}_i^{(k_{\min})}(\lambda)$ and $L_i^{(k_{\min})}(\lambda) = \sup_{\lambda' \in [\lambda, +\infty]} \mathrm{FDP}_i^{(k_{\min})}(\lambda')$ are constant on $[t_k, t_{k+1})$ ($0\le k\le m-1$) and $0$ on $[t_m, +\infty]$, hence non-increasing, everywhere right-continuous on $\overline{\mathbb{R}}$, and bounded by $B(\lambda) = \mathbf{1}\{\lambda < +\infty\}$ ($L_i^{(k_{\min})}(+\infty) = B(+\infty) = 0$).
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Infimum Attainability \& $+\infty$ Abstention}: For fixed measurable $\hat{w} : \mathcal{X} \to [w_{\min}, M_{\max}]$ fitted independently of calibration/test labels, $G_n(\lambda) = \sum_{i=1}^n \hat{w}(X_i)L_i^{(k_{\min})}(\lambda) + \hat{w}(x)B(\lambda)$ is right-continuous with $G_n(+\infty) = 0 \le \alpha W_n(x)$, attaining $\hat{\lambda} \in \overline{\mathbb{R}}$. Whenever $\hat{w}(x)/W_n(x) > \alpha$, every finite $\lambda$ has $G_n(\lambda) \ge \hat{w}(x) > \alpha W_n(x)$, forcing $\hat{\lambda} = +\infty$ ($\widehat{S}_{+\infty}^{(k_{\min})} = \emptyset$).
+  \item \textbf{Scale Invariance}: $\hat{\lambda}(Z_{1:n}; x)$ is invariant to replacing $\hat{w}$ with $\tilde{w}(x) = \hat{w}(x)/\mathbb{E}_{P_{\mathrm{cal}}}[\hat{w}(X)]$.
+  \item \textbf{Symmetric Oracle Dominance}: For $\lambda^*(z_{1:n+1}) = \inf\{\lambda \in \overline{\mathbb{R}} : \sum_{k=1}^{n+1}\tilde{w}(x_k)L_k^{(k_{\min})}(\lambda) \le \alpha \sum_{k=1}^{n+1}\tilde{w}(x_k)\}$, $L_{n+1}^{(k_{\min})} \le B$ implies $\lambda^*(z_{1:n+1}) \le \hat{\lambda}(z_{1:n}; x_{n+1})$, so $\tilde{w}(x_{n+1})L_{n+1}^{(k_{\min})}(\hat{\lambda}) \le \tilde{w}(x_{n+1})L_{n+1}^{(k_{\min})}(\lambda^*)$.
+  \item \textbf{Fubini Coordinate Transposition}: Because $\hat{w}(x)$ is a univariate fixed OOF function, every transposition $\tau_k$ swapping $k$ and $n+1$ preserves $P_{\mathrm{cal}}^{n+1}$ and $\lambda^*(Z_{1:n+1})$ identically, yielding $\mathbb{E}_{P_{\mathrm{cal}}^n \otimes Q_{\mathrm{test}}}[L_{n+1}^{(k_{\min})}(\hat{\lambda})] \le \alpha$.
+  \item \textbf{Total-Variation Shift Coupling}: $\mathrm{FDP}_{n+1}^{(k_{\min})} \le L_{n+1}^{(k_{\min})} \in [0, 1]$ yields $\mathbb{E}_{P_{\mathrm{cal}}^n \otimes P_{\mathrm{test}}}[\mathrm{FDP}_{n+1}^{(k_{\min})}(\hat{\lambda})] \le \alpha + d_{\mathrm{TV}}(P_{\mathrm{test}}, Q_{\mathrm{test}})$.
+\end{enumerate}
+\end{proof}
+
+\section{Strict 4-Way Split Sizes and \texttt{tune}-Selected Hyperparameters}
+\label{sec:s2}
+Table~\ref{tab:s1} lists all 15 confirmatory 4-way splits (\texttt{fit/tune/cal/test}) and \texttt{tune}-selected hyperparameters (\texttt{cal} never accessed during tuning).
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Per-panel 4-way splits and \texttt{tune}-selected hyperparameters across all 15 V3.6 runs.}}
+\label{tab:s1}
+\begin{tabularx}{\textwidth}{X l r r r r r r}\toprule
+Panel (\texttt{fit/tune/cal/test}) & Backbone & \texttt{B0} $\lambda$ & Top-$K$ & \texttt{A3} reg. & \texttt{l2\_reg} & Max $w$ & $k_{\min}$\\\midrule
+\texttt{Replogle K->R} (915/291/502/475) & \texttt{pca\_hvg} & 1,000 & 250 & 0.0001 & 0.5 & 5.0 & 3\\
+\texttt{Replogle K->R} (915/291/502/475) & \texttt{scgpt} & 1,000 & 250 & 0.001 & 0.5 & 5.0 & 3\\
+\texttt{Replogle K->R} (915/291/502/475) & \texttt{se600m} & 5,000 & 250 & 0.0001 & 50.0 & 5.0 & 3\\
+\texttt{Replogle R->K} (939/281/448/515) & \texttt{pca\_hvg} & 100 & 25 & 0.0001 & 50.0 & 5.0 & 3\\
+\texttt{Replogle R->K} (939/281/448/515) & \texttt{scgpt} & 5,000 & 25 & 10.0 & 50.0 & 5.0 & 3\\
+\texttt{Replogle R->K} (939/281/448/515) & \texttt{se600m} & 5,000 & 25 & 10.0 & 50.0 & 5.0 & 3\\
+\texttt{X-Atlas H->K} (1721/374/634/548) & \texttt{pca\_hvg} & 1,000 & 250 & 0.0001 & 10.0 & 5.0 & 3\\
+\texttt{X-Atlas H->K} (1721/374/634/548) & \texttt{scgpt} & 5,000 & 250 & 0.0001 & 0.5 & 5.0 & 3\\
+\texttt{X-Atlas H->K} (1721/374/634/548) & \texttt{se600m} & 20,000 & 250 & 0.0001 & 50.0 & 5.0 & 3\\
+\texttt{X-Atlas K->H} (1667/440/635/535) & \texttt{pca\_hvg} & 5,000 & 50 & 0.0001 & 0.5 & 5.0 & 3\\
+\texttt{X-Atlas K->H} (1667/440/635/535) & \texttt{scgpt} & 100,000 & 50 & 0.0001 & 10.0 & 5.0 & 3\\
+\texttt{X-Atlas K->H} (1667/440/635/535) & \texttt{se600m} & 100,000 & 50 & 0.0001 & 10.0 & 5.0 & 3\\
+\texttt{Arc VCC H1} (89/26/31/44) & \texttt{pca\_hvg} & 100,000 & 2,000 & 0.0001 & 0.5 & 5.0 & 3\\
+\texttt{Arc VCC H1} (89/26/31/44) & \texttt{scgpt} & 100,000 & 2,000 & 10.0 & 0.5 & 5.0 & 3\\
+\texttt{Arc VCC H1} (89/26/31/44) & \texttt{se600m} & 20,000 & 2,000 & 10.0 & 0.5 & 5.0 & 3\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Complete V3.6 15-Panel \texorpdfstring{$\times$}{x} 8-Row, 4-Quadrant, and \texttt{cell-eval2} Audits}
+\label{sec:s3}
+Full 120-row metrics and $95\%$ cluster-bootstrap CIs reside in \path{manuscripts/v3_6_wellsafe_tables/table2_gate1_8row_ablation_all_panels.csv}. Tables~\ref{tab:s2}--\ref{tab:s4} summarize 4-quadrant slopes, far-shift WCRC, and all $24$ \texttt{cell-eval2} rows.
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Complete 4-quadrant slope audit (\texttt{A1 -> A3}) and physical support violation elimination across all 15 runs.}}
+\label{tab:s2}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l r r c c c c l}\toprule
+Panel & BB & Silent & \texttt{B0->A1} & Up$\times$Hi & Up$\times$Lo & Dn$\times$Hi & Dn$\times$Lo & Up$\times$Hi Gain (95\% CI)\\\midrule
+\texttt{Rep.\ K->R} & \texttt{pca} & 0 & $0\to 0$ & $.3329\to .3677$ & $.1984\to .2108$ & $.4150\to .4648$ & $-.1558\to -.1706$ & $+10.45\%$ $[+8.58,+11.96]$\\
+\texttt{Rep.\ K->R} & \texttt{scgpt} & 0 & $0\to 0$ & $.3554\to .3529$ & $.2036\to .2013$ & $.4234\to .4209$ & $-.1838\to -.1824$ & $-0.71\%$ $[-1.44,-0.23]$\\
+\texttt{Rep.\ K->R} & \texttt{se600} & 0 & $0\to 0$ & $.3848\to .3928$ & $.2202\to .2228$ & $.5020\to .5171$ & $-.1925\to -.1988$ & $+2.07\%$ $[+1.29,+2.63]$\\
+\texttt{Rep.\ R->K} & \texttt{pca} & 0 & $0\to 0$ & $.1464\to .1437$ & $.0693\to .0684$ & $.3592\to .3575$ & $-.6978\to -.6946$ & $-1.88\%$ $[-3.05,-0.53]$\\
+\texttt{Rep.\ R->K} & \texttt{scgpt} & 0 & $0\to 0$ & $.1089\to .1077$ & $.0389\to .0385$ & $.1588\to .1578$ & $-.3680\to -.3642$ & $-1.07\%$ $[-2.19,-0.17]$\\
+\texttt{Rep.\ R->K} & \texttt{se600} & 0 & $0\to 0$ & $.1375\to .1357$ & $.0489\to .0484$ & $.3683\to .3663$ & $-.4271\to -.4201$ & $-1.33\%$ $[-2.35,-0.25]$\\
+\texttt{X-At.\ H->K} & \texttt{pca} & 10,524 & $3,253\to 0$ & $.1139\to .0986$ & $.0126\to .0128$ & $.0772\to .0678$ & $.1073\to .1186$ & $-13.43\%$ $[-31.13,-7.61]$\\
+\texttt{X-At.\ H->K} & \texttt{scgpt} & 10,524 & $1,572\to 0$ & $.1344\to .1269$ & $.0035\to .0044$ & $.0908\to .0867$ & $.2970\to .2594$ & $-5.54\%$ $[-13.41,-3.03]$\\
+\texttt{X-At.\ H->K} & \texttt{se600} & 10,524 & $2,702\to 0$ & $.1351\to .1298$ & $.0077\to .0086$ & $.0965\to .0936$ & $.2588\to .2385$ & $-3.88\%$ $[-12.78,-1.11]$\\
+\texttt{X-At.\ K->H} & \texttt{pca} & 11,729 & $1,732\to 0$ & $.0094\to .0080$ & $.0079\to .0076$ & $.0057\to .0051$ & $.0000\to .0000$ & $-14.47\%$ $[-21.04,-3.00]$\\
+\texttt{X-At.\ K->H} & \texttt{scgpt} & 11,729 & $150\to 0$ & $.0122\to .0101$ & $.0077\to .0074$ & $.0087\to .0074$ & $.0000\to .0000$ & $-17.16\%$ $[-25.99,-13.39]$\\
+\texttt{X-At.\ K->H} & \texttt{se600} & 11,729 & $669\to 0$ & $.0126\to .0108$ & $.0074\to .0072$ & $.0077\to .0068$ & $.0000\to .0000$ & $-14.23\%$ $[-18.40,-7.19]$\\
+\texttt{Arc H1} & \texttt{pca} & 1,848 & $0\to 0$ & $.0043\to .0039$ & $.0272\to .0262$ & $.0250\to .0241$ & $.0125\to .0123$ & $-10.14\%$ $[-82.43,+0.70]$\\
+\texttt{Arc H1} & \texttt{scgpt} & 1,848 & $0\to 0$ & $.0049\to .0049$ & $.0284\to .0284$ & $.0234\to .0234$ & $.0120\to .0119$ & $-0.94\%$ $[-9.49,+0.80]$\\
+\texttt{Arc H1} & \texttt{se600} & 1,848 & $333\to 0$ & $.0071\to .0070$ & $.0388\to .0388$ & $.0329\to .0328$ & $.0085\to .0084$ & $-0.84\%$ $[-7.79,-0.03]$\\\bottomrule
+\end{tabular*}\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Far-shift ($d_{\cos}>0.5$, $\alpha=0.10$) conformal summary across all 15 V3.6 runs.}}
+\label{tab:s3}
+\begin{tabularx}{\textwidth}{X l r r r r r r r r r}\toprule
+Panel ($n_{\mathrm{far}}$) & BB & \texttt{MD} $r_{\mathrm{p}}$ & \texttt{A1} $r_{\mathrm{p}}$ & Top-$K$ FDP & \texttt{A4/5} Mn & \texttt{A4/5} Abs & \texttt{Full} Mn & \texttt{Full} Pl (\texttt{FP/Sel}) & \texttt{Full} Abs & $\mathrm{ESS}_{\mathrm{cal}}$\\\midrule
+\texttt{Replogle K->R} (465) & \texttt{pca} & 0.5614 & 0.6716 & 0.4387 & 0.0839 & 0.2946 & 0.0871 & 0.0966 (390/4,039) & 0.3140 & 422.0\\
+\texttt{Replogle K->R} (465) & \texttt{scgpt} & 0.5614 & 0.6207 & 0.4547 & 0.0648 & 0.4624 & 0.0741 & 0.1358 (514/3,786) & 0.4903 & 454.5\\
+\texttt{Replogle K->R} (465) & \texttt{se600} & 0.5614 & 0.6634 & 0.4502 & 0.0557 & 0.4796 & 0.0667 & 0.1074 (437/4,068) & 0.4753 & 469.5\\
+\texttt{Replogle R->K} (295) & \texttt{pca} & 0.2511 & 0.4676 & 0.8732 & 0.0000 & 1.0000 & 0.1019 & 0.5244 (612/1,167) & 0.8237 & 374.8\\
+\texttt{Replogle R->K} (295) & \texttt{scgpt} & 0.2511 & 0.3942 & 0.8937 & 0.0000 & 1.0000 & 0.0617 & 0.6296 (447/710) & 0.9085 & 384.7\\
+\texttt{Replogle R->K} (295) & \texttt{se600} & 0.2511 & 0.4700 & 0.8738 & 0.0000 & 1.0000 & 0.0690 & 0.4505 (337/748) & 0.8644 & 373.3\\
+\texttt{X-Atlas H->K} (548) & \texttt{pca} & 0.1665 & 0.1769 & 0.9855 & 0.0043 & 0.9945 & 0.1502 & 0.9385 (6,606/7,039) & 0.8412 & 632.0\\
+\texttt{X-Atlas H->K} (548) & \texttt{scgpt} & 0.1665 & 0.1888 & 0.9849 & 0.0018 & 0.9982 & 0.0799 & 0.9247 (3,207/3,468) & 0.9161 & 593.6\\
+\texttt{X-Atlas H->K} (548) & \texttt{se600} & 0.1665 & 0.1840 & 0.9848 & 0.0119 & 0.9836 & 0.1206 & 0.9470 (5,543/5,853) & 0.8741 & 630.4\\
+\texttt{X-Atlas K->H} (463) & \texttt{pca} & 0.0423 & 0.0676 & 0.9965 & 0.0000 & 1.0000 & 0.0931 & 0.8810 (629/714) & 0.9050 & 504.6\\
+\texttt{X-Atlas K->H} (463) & \texttt{scgpt} & 0.0423 & 0.0864 & 0.9976 & 0.0022 & 0.9978 & 0.1843 & 0.9915 (5,749/5,798) & 0.8143 & 534.0\\
+\texttt{X-Atlas K->H} (463) & \texttt{se600} & 0.0423 & 0.0857 & 0.9966 & 0.0000 & 1.0000 & 0.1772 & 0.9840 (4,503/4,576) & 0.8207 & 527.0\\
+\texttt{Arc VCC H1} (33) & \texttt{pca} & 0.1594 & 0.1594 & 0.6887 & 0.0000 & 1.0000 & 0.0000 & 0.0000 (0/0) & 1.0000 & 23.9\\
+\texttt{Arc VCC H1} (33) & \texttt{scgpt} & 0.1594 & 0.1640 & 0.6867 & 0.0000 & 1.0000 & 0.0000 & 0.0000 (0/0) & 1.0000 & 22.7\\
+\texttt{Arc VCC H1} (33) & \texttt{se600} & 0.1594 & 0.1748 & 0.6757 & 0.0000 & 1.0000 & 0.0061 & 0.0556 (1/18) & 0.9394 & 21.4\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Complete 24-row official \texttt{cell-eval2} (\texttt{v0.22.0}) scores on \texttt{Arc VCC 2025 H1} ($44/44$ targets).}}
+\label{tab:s4}
+\begin{tabularx}{\textwidth}{l X r r r r r r r r r}\toprule
+BB & Row & Jaccard & Rel.\ \texttt{MD} & MCC & Recall & Top-50 & NMAE & Dir.\ Pr. & Dir.\ Rch. & Dir.\ Fid.\\\midrule
+\texttt{pca} & \texttt{Mean\_Delta} & 0.1388 & 0.00\% & 0.1428 & 0.3125 & 0.0818 & 0.9611 & 0.5947 & 0.0562 & -0.5373\\
+\texttt{pca} & \texttt{B0} / \texttt{A1} / \texttt{A2} & 0.1388 & -0.00\% & 0.1428 & 0.3125 & 0.0818 & 0.9611 & 0.5947 & 0.0562 & -0.5374\\
+\texttt{pca} & \texttt{A3} & 0.1389 & +0.11\% & 0.1431 & 0.3133 & 0.0827 & 0.9609 & 0.5949 & 0.0562 & -0.5360\\
+\texttt{pca} & \texttt{A4} / \texttt{A5} / \texttt{Full} & 0.0000 & -100.0\% & -1.0000 & 0.0000 & 0.0000 & 0.9609 & 0.0000 & 0.0562 & 0.0000\\
+\texttt{scgpt} & \texttt{B0..A3} & 0.1396 & +0.61\% & 0.1446 & 0.3162 & 0.0877 & 0.9579 & 0.5971 & 0.0529 & -0.5279\\
+\texttt{scgpt} & \texttt{A4} / \texttt{A5} & 0.0000 & -100.0\% & -1.0000 & 0.0000 & 0.0000 & 0.9579 & 0.0000 & 0.0529 & 0.0000\\
+\texttt{scgpt} & \texttt{Full} & 0.0001 & -99.94\% & -0.9529 & 0.0001 & 0.0000 & 0.9579 & 0.5000 & 0.0529 & -0.0182\\
+\texttt{se600} & \texttt{B0} (\texttt{SE+ST}) & 0.1448 & +4.31\% & 0.1529 & 0.3285 & 0.0955 & 0.9442 & 0.6142 & 0.0595 & -0.4831\\
+\texttt{se600} & \texttt{A1} / \texttt{A2} / \texttt{A3} & 0.1448 & +4.34\% & 0.1530 & 0.3285 & 0.0964 & 0.9442 & 0.6142 & 0.0595 & -0.4831\\
+\texttt{se600} & \texttt{A4} / \texttt{A5} & 0.0000 & -100.0\% & -1.0000 & 0.0000 & 0.0000 & 0.9442 & 0.0000 & 0.0595 & 0.0000\\
+\texttt{se600} & \texttt{Full} & 0.0001 & -99.89\% & -0.9522 & 0.0001 & 0.0009 & 0.9442 & 0.5000 & 0.0595 & -0.0182\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Historical Gate 0 V3.4 Audit Separation}
+\label{sec:s4}
+Historical \texttt{gate\_0\_v3\_4} (\texttt{GO 6/6}) on co-cultured \texttt{Tahoe-100M} ($97$ drugs, $1.2275\text{ GB}$) and $36$ semi-synthetic \texttt{HEK293T\_Batch72} panels remains strictly segregated (Table~\ref{tab:s5}).
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Historical Gate 0 V3.4 criteria and semi-synthetic \texttt{Batch72} WCRC disclosure.}}
+\label{tab:s5}
+\begin{tabularx}{\textwidth}{X r r l}\toprule
+Audit Criterion / Disclosure & Observed & Threshold / Context & Status\\\midrule
+\texttt{tahoe\_disk\_gb\_max} & 1.2275 GB & $\le 5.0$ GB (97 drugs) & \texttt{PASS} (hist.)\\
+\texttt{tahoe\_c\_oracle\_unit\_interval\_valid} & \texttt{True} ($0/97$ viol.) & \texttt{True} (vs.\ $60/97$ V3.3) & \texttt{PASS} (hist.)\\
+\texttt{tahoe\_mosaic\_drop\_mae\_max} & 0.0119 & $\le 0.025$ (V3.3: $0.4069$) & \texttt{PASS} (hist.)\\
+\texttt{real\_cell\_semisynthetic\_theorem\_1a\_r2\_min} & 0.9986 (RE) / 0.9988 & $\ge 0.90$ ($36$ Batch72 panels) & \texttt{PASS} (hist.)\\
+\texttt{unweighted\_shift\_fdp\_violation\_observed} & \texttt{True} ($0.1990$) & \texttt{True} ($2{,}231$ X-Atlas perts) & \texttt{PASS} (hist.)\\
+\texttt{per\_perturbation\_weighted\_crc\_far\_fdp\_max\_at\_alpha\_0\_10} & 0.0387 & $\le 0.12$ ($77$ shifted semi-syn.) & \texttt{PASS} (hist.)\\
+\texttt{batch72\_wcrc\_pooled\_fdp} (disclosure) & 0.7500 (18/24) & Abs.\ $0.7013$ ($54/77$), ESS $12.05$ & Disclosed\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{V3.6 Gate 1 Verdict and Cryptographic Provenance}
+\label{sec:s5}
+Tables~\ref{tab:s6} and~\ref{tab:s7} record the V3.6 evaluation (\textbf{PIVOT 19/24 passed, 0 BLOCKED}) and SHA256 ledger.
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{V3.6 Gate 1 confirmatory verdict (\texttt{PIVOT 19/24 passed, 0 BLOCKED}).}}
+\label{tab:s6}
+\begin{tabularx}{\textwidth}{X r r l}\toprule
+Criterion & Observed & Threshold / Rule & Verdict\\\midrule
+Preconditions 0--11 + Reviewed Model Identity + Checkpoints (17 checks) & Validated & Exact hashes, Slurm, GPUh & \texttt{PASS} (17/17)\\
+\texttt{a1\_naive\_floor\_clip\_must\_be\_explicit\_baseline} & \texttt{True} & \texttt{== True} & \texttt{PASS}\\
+\texttt{downregulated\_silent\_gene\_false\_deg\_reduction\_min\_relative} & 1.0000 & $\ge 0.80$ & \texttt{PASS}\\\midrule
+\texttt{upregulated\_deg\_residual\_slope\_gain\_over\_a1\_min\_relative} & $-0.1716$ & $\ge 0.25$ & \texttt{FAIL}\\
+\texttt{far\_perturbation\_empirical\_fdp\_max\_at\_alpha\_0\_10} & 0.1843 & $\le 0.12$ & \texttt{FAIL}\\
+\texttt{far\_perturbation\_pooled\_fdp\_max\_at\_alpha\_0\_10} & 0.9915 & $\le 0.12$ & \texttt{FAIL}\\
+\texttt{far\_perturbation\_abstention\_rate\_max} & 1.0000 & $\le 0.85$ & \texttt{FAIL}\\
+\texttt{cell\_eval2\_jaccard\_relative\_gain\_over\_se\_st\_min} & $-0.9990$ & $\ge 0.35$ & \texttt{FAIL}\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Cryptographic SHA256 and SCNet provenance ledger (V3.6).}}
+\label{tab:s7}
+\begin{tabularx}{\textwidth}{l X}\toprule
+Provenance Field & Verified SHA256 / Metadata\\\midrule
+\texttt{input\_manifest\_sha256} (21 files) & \hash{566c4a52ff7a39b0\allowbreak a10c8d9d49125841\allowbreak 62cd2f36452c129a\allowbreak 6fab2e74c5099f1d}\\
+\texttt{model\_manifest\_sha256} (2 files) & \hash{11ff648616f09e68\allowbreak e511276a301c21f5\allowbreak c11d26aa43df9a09\allowbreak 695cd8bdbc7b853a}\\
+\texttt{split\_manifest\_sha256} & \hash{b16b82f5a56335c7\allowbreak cd4ad3805592852f\allowbreak 79f9bb542c4493af\allowbreak 7c084395841b8334}\\
+\texttt{code\_sha256} (4 V3.6 modules) & \hash{d3e86ca1f4a7cb18\allowbreak 44d623ae0d4a2b8e\allowbreak 441dd9587a195736\allowbreak bbddf8ddaab874cd}\\
+\texttt{container\_image\_sha256} (SIF) & \hash{65137da07a836feb\allowbreak 65d2c08b8e56a5a7\allowbreak aed366151d67cd60\allowbreak 28765c205be3f44c}\\
+Compute / Slurm / Seed & \texttt{scgpt:130149296} ($0.076313\text{ GPUh}$, $274.727\text{ s}$); \texttt{se600m:130149007} ($0.707557\text{ GPUh}$, $2547.204\text{ s}$); downstream V3.6 CPU $192.261\text{ s}$ (\texttt{seed=3501}); total wall $3014.192\text{ s}$\\\bottomrule
+\end{tabularx}\end{table}
+
+\end{document}

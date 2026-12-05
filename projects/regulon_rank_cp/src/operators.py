@@ -409,11 +409,14 @@ def weighted_variance_components(
 
     Estimation (pseudobulk shape (M, W, G); ||.||_G^2 = per-gene mean square):
       1. Within-well regression.  s_w = sum_c ||Y_{c,w} - Ybar_{.,w}||_G^2 / (M-1)
-         satisfies E[s_w] = sigma_gamma^2 + sigma_e^2 h_w with h_w = (1/M) sum_c 1/N_{c,w}.
-         Least squares on (1, h_w) yields sigma_gamma^2 (intercept) and sigma_e^2 (slope).
-      2. Between-well.  V_well = sum_w ||Ybar_{.,w} - Ybar||_G^2 / (W-1) satisfies
-         E[V_well] = sigma_u^2 + sigma_gamma^2/M + sigma_e^2 mean_w(h_w)/M, hence
-         sigma_u^2 = V_well - sigma_gamma^2/M - sigma_e^2 mean_w(h_w)/M.
+         satisfies E[s_w] = sigma_gamma^2 + sigma_e^2 h_w under Regime I random effects
+         (and (M/(M-1)) sigma_gamma^2 + sigma_e^2 h_w under Regime II zero-sum ANOVA),
+         with h_w = (1/M) sum_c 1/N_{c,w}. Least squares on (1, h_w) yields
+         sigma_gamma^2 (intercept) and sigma_e^2 (slope).
+      2. Between-well.  Ybar_{.,w} - Ybar cancels bar{gamma}_{.,p} identically, so
+         V_well = sum_w ||Ybar_{.,w} - Ybar||_G^2 / (W-1) satisfies
+         E[V_well] = sigma_u^2 + sigma_e^2 mean_w(h_w)/M, hence
+         sigma_u^2 = V_well - sigma_e^2 mean_w(h_w)/M.
 
     This is a moment estimator, NOT REML/Henderson III; no equivalence is claimed.
     When all h_w coincide the e/gamma split is unidentified and the function returns
@@ -463,14 +466,14 @@ def weighted_variance_components(
     v_well = float(np.sum((ybar_w - ybar) ** 2) / (n_genes * (n_wells - 1)))
     mean_h = float(np.mean(h_w))
     if weight_identifiable:
-        noise_term = sigma_gamma2 / n_lines + sigma_e2 * mean_h / n_lines
+        noise_term = sigma_e2 * mean_h / n_lines
     else:
-        # e-variance is not separable from gamma; attribute within-well variance to gamma
-        noise_term = sigma_gamma2 / n_lines
+        # e-variance is not separable from gamma; gamma cancels identically in V_well
+        noise_term = 0.0
     sigma_u2 = v_well - noise_term
 
     sigma_gamma2_naive = float(np.mean(s_w))
-    sigma_u2_naive = v_well - sigma_gamma2_naive / n_lines
+    sigma_u2_naive = v_well
 
     return {
         "sigma_u2": sigma_u2,
@@ -620,7 +623,7 @@ def stabilized_variance_components_v34(
         sigma_gamma2_pos = max(0.0, float(raw["sigma_gamma2_naive"]))
 
     v_well = float(raw["v_well"])
-    sigma_u2_unclipped = v_well - (sigma_gamma2_pos + sigma_e2_eff) / n_lines
+    sigma_u2_unclipped = v_well - sigma_e2_eff / n_lines
     sigma_u2_pos = max(0.0, sigma_u2_unclipped)
 
     return {
@@ -752,6 +755,7 @@ def per_perturbation_weighted_crc_select_and_eval(
             sel = s_te[m] > lam
             ns = int(np.sum(sel))
             if ns < min_selected_genes:
+                abstained[m] = True
                 fdps[m] = 0.0
                 n_sels[m] = 0
                 n_fps[m] = 0
@@ -776,3 +780,281 @@ def per_perturbation_weighted_crc_select_and_eval(
         "total_selected": total_sel,
         "total_false": total_fp,
     }
+
+
+# ---- V3.6 Repairs: Univariate Fixed OOF Density-Ratio WCRC (Theorem 1C Aligned) ----
+
+
+def fit_univariate_density_ratio_weights(
+    src_features: np.ndarray,
+    tgt_features: np.ndarray,
+    *,
+    l2_reg: float = 2.0,
+    max_weight: float = 10.0,
+    min_weight: float = 1e-3,
+) -> dict:
+    """Fit a univariate OOF logistic density-ratio estimator w_hat(x) ~ dP_tgt/dP_src(x).
+
+    Standardizes features strictly using src_features (fit/tune) and solves L2-regularized
+    binary logistic regression separating src_features (y=0) from unlabeled tgt_features (y=1).
+    Calibration labels and test expression/labels are never accessed.
+    """
+    from scipy.optimize import minimize
+
+    x_src = np.asarray(src_features, dtype=np.float64)
+    x_tgt = np.asarray(tgt_features, dtype=np.float64)
+    if x_src.ndim != 2 or x_tgt.ndim != 2 or x_src.shape[1] != x_tgt.shape[1]:
+        raise ValueError("src_features and tgt_features must be 2D arrays with equal feature width.")
+    if len(x_src) == 0 or len(x_tgt) == 0:
+        raise ValueError("src_features and tgt_features must be non-empty.")
+    if l2_reg < 0.0 or max_weight <= 0.0 or min_weight <= 0.0 or min_weight > max_weight:
+        raise ValueError("Invalid l2_reg, max_weight, or min_weight.")
+
+    mu = x_src.mean(axis=0)
+    sd = np.maximum(x_src.std(axis=0), 1e-6)
+    z_src = (x_src - mu[None, :]) / sd[None, :]
+    z_tgt = (x_tgt - mu[None, :]) / sd[None, :]
+
+    z_all = np.vstack([z_src, z_tgt])
+    y_all = np.concatenate([np.zeros(len(z_src), dtype=np.float64), np.ones(len(z_tgt), dtype=np.float64)])
+    n_tot, d = z_all.shape
+
+    def _obj(params: np.ndarray) -> tuple[float, np.ndarray]:
+        beta = params[:d]
+        beta0 = params[d]
+        logits = np.clip(z_all @ beta + beta0, -30.0, 30.0)
+        loss_data = float(np.mean(np.logaddexp(0.0, logits) - y_all * logits))
+        reg_term = 0.5 * float(l2_reg) * float(np.dot(beta, beta)) / float(n_tot)
+        prob = 1.0 / (1.0 + np.exp(-logits))
+        err = (prob - y_all) / float(n_tot)
+        grad_beta = z_all.T @ err + (float(l2_reg) / float(n_tot)) * beta
+        grad_b0 = float(np.sum(err))
+        return loss_data + reg_term, np.concatenate([grad_beta, [grad_b0]])
+
+    init = np.zeros(d + 1, dtype=np.float64)
+    init[d] = math.log(float(len(z_tgt)) / float(len(z_src)))
+    res = minimize(_obj, init, method="L-BFGS-B", jac=True, options={"maxiter": 250})
+    params_opt = res.x
+    return {
+        "mu": mu,
+        "sd": sd,
+        "beta": params_opt[:d],
+        "beta0": float(params_opt[d]),
+        "prior_ratio": float(len(z_src) / len(z_tgt)),
+        "l2_reg": float(l2_reg),
+        "max_weight": float(max_weight),
+        "min_weight": float(min_weight),
+    }
+
+
+def predict_univariate_density_ratio_weights(
+    model: dict,
+    features: np.ndarray,
+    *,
+    clip: bool = True,
+) -> np.ndarray:
+    """Evaluate fixed univariate OOF weight w_hat(x) = clip((n_src/n_tgt) * exp(z @ beta + beta0))."""
+    x = np.asarray(features, dtype=np.float64)
+    if x.ndim != 2 or x.shape[1] != len(model["mu"]):
+        raise ValueError("features shape does not match fitted density-ratio model.")
+    if len(x) == 0:
+        return np.empty(0, dtype=np.float64)
+    z = (x - model["mu"][None, :]) / model["sd"][None, :]
+    logits = np.clip(z @ model["beta"] + float(model["beta0"]), -20.0, 20.0)
+    w_raw = float(model["prior_ratio"]) * np.exp(logits)
+    w_low = np.maximum(w_raw, float(model["min_weight"]))
+    if clip:
+        return np.minimum(w_low, float(model["max_weight"]))
+    return w_low
+
+
+def _build_envelope_grid_v36(cal_scores: np.ndarray, n_grid: int | None = 2048) -> np.ndarray:
+    """Build sorted ascending threshold grid over [-inf, ..., +inf] (exact unique if n_grid is None)."""
+    s = np.asarray(cal_scores, dtype=np.float64)
+    if n_grid is None:
+        vals = np.unique(s)
+        vals = vals[np.isfinite(vals)]
+        return np.concatenate([np.array([-np.inf]), vals, np.array([np.inf])])
+    q_low = np.linspace(0.0, 0.85, max(16, n_grid // 4), endpoint=False)
+    q_high = np.linspace(0.85, 1.0, max(32, n_grid - len(q_low)))
+    q_levels = np.unique(np.concatenate([q_low, q_high]))
+    vals = np.unique(np.quantile(s, q_levels))
+    vals = vals[np.isfinite(vals)]
+    return np.concatenate([np.array([-np.inf]), vals, np.array([np.inf])])
+
+
+def _precompute_envelope_matrix_v36(
+    cal_scores: np.ndarray,
+    cal_is_true_deg: np.ndarray,
+    grid: np.ndarray,
+    min_selected_genes: int,
+) -> np.ndarray:
+    """Right-continuous k_min-guarded FDP envelope matrix L^(k_min)[i, j]."""
+    n_cal = cal_scores.shape[0]
+    env_mat = np.zeros((n_cal, len(grid)), dtype=np.float64)
+    for i in range(n_cal):
+        v_asc, env_intervals = _well_envelope_breakpoints(
+            cal_scores[i], cal_is_true_deg[i], min_selected_genes=min_selected_genes
+        )
+        if len(v_asc) == 0:
+            env_mat[i] = env_intervals[0]
+        else:
+            idx = np.searchsorted(v_asc, grid, side="right")
+            env_mat[i] = env_intervals[idx]
+    return env_mat
+
+
+def univariate_weighted_crc_select_and_eval(
+    cal_scores: np.ndarray,
+    cal_is_true_deg: np.ndarray,
+    cal_weights: np.ndarray,
+    test_scores: np.ndarray,
+    test_is_true_deg: np.ndarray,
+    test_weights: np.ndarray,
+    *,
+    alpha: float = 0.10,
+    max_weight: float = 10.0,
+    min_selected_genes: int = 5,
+    n_grid: int | None = 2048,
+    return_masks: bool = False,
+    precomputed_grid: np.ndarray | None = None,
+    precomputed_env_mat: np.ndarray | None = None,
+) -> dict:
+    """
+    Theorem 1C-exact univariate OOF weighted CRC with k_min-guarded selection sets.
+
+    Both calibration and test weights come from a fixed measurable function w_hat(x)
+    fitted strictly on disjoint fit/tune folds, preserving step-4 permutation invariance
+    and making max_weight clipping actively govern ESS and abstention thresholds.
+    """
+    s_cal = np.asarray(cal_scores, dtype=np.float64)
+    t_cal = np.asarray(cal_is_true_deg, dtype=bool)
+    w_cal_in = np.asarray(cal_weights, dtype=np.float64)
+    s_te = np.asarray(test_scores, dtype=np.float64)
+    t_te = np.asarray(test_is_true_deg, dtype=bool)
+    w_te_in = np.asarray(test_weights, dtype=np.float64)
+
+    if s_cal.shape != t_cal.shape or s_te.shape != t_te.shape or s_cal.shape[1] != s_te.shape[1]:
+        raise ValueError("Calibration and test score/truth shapes must match along gene axis.")
+    if w_cal_in.shape != (len(s_cal),) or w_te_in.shape != (len(s_te),):
+        raise ValueError("Weight lengths must match calibration and test perturbation counts.")
+    if np.any(w_cal_in < 0.0) or np.any(w_te_in < 0.0) or max_weight <= 0.0:
+        raise ValueError("Weights must be non-negative and max_weight > 0.")
+    if not (0.0 < alpha < 1.0):
+        raise ValueError("alpha must lie in (0, 1).")
+    if min_selected_genes < 1:
+        raise ValueError("min_selected_genes must be >= 1.")
+
+    w_cal, ess_cal = clip_weights_with_ess(w_cal_in, max_weight=float(max_weight))
+    n_clipped_cal = int(np.sum(w_cal_in > float(max_weight) + 1e-12))
+
+    if len(s_te) == 0:
+        return {
+            "alpha": float(alpha),
+            "max_weight": float(max_weight),
+            "min_selected_genes": int(min_selected_genes),
+            "n_test": 0,
+            "mean_per_perturbation_fdp": 0.0,
+            "pooled_fdp": 0.0,
+            "abstention_rate": 0.0,
+            "n_abstained": 0,
+            "mean_selected_genes_active": 0.0,
+            "ess_cal": float(ess_cal),
+            "median_ess": float(ess_cal),
+            "cal_weight_min": float(np.min(w_cal)),
+            "cal_weight_max": float(np.max(w_cal)),
+            "test_weight_median": 0.0,
+            "test_weight_max": 0.0,
+            "n_clipped_cal": n_clipped_cal,
+            "n_clipped_test": 0,
+            "total_selected": 0,
+            "total_false": 0,
+            "per_pert_fdp": np.empty(0, dtype=np.float64),
+            "per_pert_n_sel": np.empty(0, dtype=np.int64),
+            "per_pert_n_fp": np.empty(0, dtype=np.int64),
+            "per_pert_abstained": np.empty(0, dtype=bool),
+        }
+
+    w_te = np.minimum(w_te_in, float(max_weight))
+    n_clipped_test = int(np.sum(w_te_in > float(max_weight) + 1e-12))
+
+    grid = precomputed_grid if precomputed_grid is not None else _build_envelope_grid_v36(s_cal, n_grid=n_grid)
+    env_mat = (
+        precomputed_env_mat
+        if precomputed_env_mat is not None
+        else _precompute_envelope_matrix_v36(s_cal, t_cal, grid, min_selected_genes=min_selected_genes)
+    )
+    weighted_env = w_cal @ env_mat
+    w_cal_sum = float(np.sum(w_cal))
+    b_term = np.where(np.isposinf(grid), 0.0, 1.0)
+
+    lambdas = np.empty(len(s_te), dtype=np.float64)
+    fdps = np.empty(len(s_te), dtype=np.float64)
+    n_sels = np.empty(len(s_te), dtype=np.int64)
+    n_fps = np.empty(len(s_te), dtype=np.int64)
+    abstained = np.zeros(len(s_te), dtype=bool)
+    selected_mask = np.zeros_like(s_te, dtype=bool) if return_masks else None
+
+    for m in range(len(s_te)):
+        wm = float(w_te[m])
+        w_total = w_cal_sum + wm
+        if w_total <= 0.0 or wm / w_total > alpha:
+            lam = float("inf")
+        else:
+            risk_bound = weighted_env + wm * b_term
+            feasible = np.flatnonzero(risk_bound <= alpha * w_total + 1e-12)
+            lam = float(grid[feasible[0]]) if len(feasible) > 0 else float("inf")
+
+        lambdas[m] = lam
+        if math.isinf(lam) and lam > 0:
+            abstained[m] = True
+            fdps[m] = 0.0
+            n_sels[m] = 0
+            n_fps[m] = 0
+        else:
+            sel = s_te[m] > lam
+            ns = int(np.sum(sel))
+            if ns < min_selected_genes:
+                abstained[m] = True
+                fdps[m] = 0.0
+                n_sels[m] = 0
+                n_fps[m] = 0
+            else:
+                fp = int(np.sum(sel & (~t_te[m])))
+                n_sels[m] = ns
+                n_fps[m] = fp
+                fdps[m] = fp / ns
+                if selected_mask is not None:
+                    selected_mask[m] = sel
+
+    total_sel = int(np.sum(n_sels))
+    total_fp = int(np.sum(n_fps))
+    out = {
+        "alpha": float(alpha),
+        "max_weight": float(max_weight),
+        "min_selected_genes": int(min_selected_genes),
+        "n_test": int(len(s_te)),
+        "mean_per_perturbation_fdp": float(np.mean(fdps)),
+        "pooled_fdp": float(total_fp / total_sel) if total_sel > 0 else 0.0,
+        "abstention_rate": float(np.mean(abstained)),
+        "n_abstained": int(np.sum(abstained)),
+        "mean_selected_genes_active": float(np.mean(n_sels[~abstained])) if np.any(~abstained) else 0.0,
+        "ess_cal": float(ess_cal),
+        "median_ess": float(ess_cal),
+        "cal_weight_min": float(np.min(w_cal)),
+        "cal_weight_max": float(np.max(w_cal)),
+        "test_weight_median": float(np.median(w_te)),
+        "test_weight_max": float(np.max(w_te)),
+        "n_clipped_cal": n_clipped_cal,
+        "n_clipped_test": n_clipped_test,
+        "total_selected": total_sel,
+        "total_false": total_fp,
+        "per_pert_fdp": fdps,
+        "per_pert_n_sel": n_sels,
+        "per_pert_n_fp": n_fps,
+        "per_pert_abstained": abstained,
+    }
+    if return_masks:
+        out["lambdas"] = lambdas
+        out["selected_mask"] = selected_mask
+    return out
