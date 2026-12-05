@@ -1,6 +1,6 @@
 # AI4S_LifeSci_2027 工程推进总路线图与量化门禁判断准则
 
-> **现行 V3.5（2026-12-02）**：**后续五阶段执行与止损总方案请直接查看 [`docs/22`](docs/22_V3.5_双论文后续推进与止损执行方案_20261202.md)**。执行与投稿证据以 [V3.5 容器化说明](docs/20_V3.5_容器化真实模型验证与执行说明_20261201.md) 和两套 `gate_protocol_v3.5.json` 为准。CPU 描述性基线已运行：WellSafe **GO 38/38**（seen-target 描述性），Cascade **HOLD 16/22**（三个留出簇零覆盖，风险控制不可评估）；真实 scGPT/SE-600M、SolubleMPNN 与 Arc cell-eval2 尚未测量，缺前置条件或未钉扎已审查身份时返回 BLOCKED。V3.4 门仍可作历史审计回放，不能作为现行投稿放行。
+> **现行 V3.5（2026-12-05，Phase E 双论文收口完成）**：**后续五阶段执行与止损总方案请直接查看 [`docs/22`](docs/22_V3.5_双论文后续推进与止损执行方案_20261202.md)**。执行与投稿证据以 [V3.5 容器化说明](docs/20_V3.5_容器化真实模型验证与执行说明_20261201.md) 和两套 `gate_protocol_v3.5.json` 为准。双线全部真实模型与公开表确认实验已执行并钉扎溯源（SCNet SIF `65137da0...`）：**WellSafe-Cell** 的 Replogle L1 描述基线为 **GO (38/38)**，真实骨干 `PCA-HVG` / `scGPT` / `SE-600M` × 3 公开集 × 官方 `cell-eval2` 的 Phase D 确认门为 **PIVOT (20/24 passed, 0 BLOCKED)**（已按选项 A 止损重写为 `wellsafe_cell_v3_5.*`）；**Cascade-CRC** 的纯 CPU 双轨 `gate_1a` 保持 **HOLD (16/22)**（留出簇零覆盖），真实 `SolubleMPNN` LoRA/DPO `gate_1b`（Slurm `130079537`，`0.429222 GPUh`）为 **FIX (21/22)**（decoy 胜率增益 `-0.06437 < +0.08`），已触发选项 A 锁定为纯判别 `cascade_crc_ncs_v3_5.*`。所有旧版 V3.2/V3.4 门仅作历史审计回放，严格禁止将 `PIVOT`/`HOLD`/`FIX` 改写为 `GO`。
 
 > **历史 V3.4 门禁状态（2026-11-30，保留供测试基线）**：
 > - **Track 1 (`WellSafe-Cell`)**：[`gate_protocol_v3.4.json`](projects/regulon_rank_cp/gate_protocol_v3.4.json) 下 **`gate_0_v3_4 = GO（6/6 全绿）`**（97 药 `C_oracle` 100% 落入 `[0,1]`、Tahoe 混养跌落 MAE `0.0119`、基于 375 个真实 HEK293T_Batch72 细胞重采样的半合成裂区自洽检查 1A `R^2 = 0.9986`、逐微扰包络加权 CRC 远箱 `FDP = 0.0387 <= 0.12`），且 WP1-3 七行消融脚本 [`run_gate1_pca_hvg.py`](projects/regulon_rank_cp/scripts/run_gate1_pca_hvg.py) 已通过半合成 Batch72 烟雾验证（`22/30` 参数、上调斜率增益 `+65.6%`、沉默假下调削减 `100%`；不是全谱系或真实模型验证）。
@@ -39,11 +39,11 @@
 - **主攻组合 A（100% 离线公开表纯干实验，0 湿实验、0 基因合成）**：
   1. **Track 2 — `Cascade-CRC`（最优先纯 CPU 突破）**（目录：[`projects/topo_expr_rc/`](projects/topo_expr_rc/)）：首选 ***Nature Computational Science***，备选 ***Molecular Systems Biology***（可选先挂 bioRxiv/arXiv 或冲 RECOMB 2028）；算力总上限 **70 GPUh**。**核心边界**：Layer 3（`SolubleMPNN`/`ESM3-open-1.4B` 离线似然审计）拆为独立 `gate_1b`，不阻塞纯 CPU 核心 `gate_1a`；**统一从范围移除 `Adaptyv EGFR 601`**，严格锁定 `Garcia (570)`、`Overath (3,676 行，3,669 行有标签)`、`Bits to Binders (12,000)` 与 `MGnify (1.8M)`。
   2. **Track 1 — `WellSafe-Cell`（超算 / Colab GPU 并行推进）**（目录：[`projects/regulon_rank_cp/`](projects/regulon_rank_cp/)）：首选 ***Nature Machine Intelligence***，备选 ***Nature Methods*** / ***Genome Biology***（可选 RECOMB 2028）；算力总上限 **150 GPUh**。完整覆盖 `Tahoe-100M`、`X-Atlas/Orion`、`Replogle` 与 `Arc VCC 2025 H1`（`cell-eval2`）。
-- **后续执行总方案（详见 [`docs/22`](docs/22_V3.5_双论文后续推进与止损执行方案_20261202.md)）**：
-  - **Phase A（本地 CPU）**：初始化 Git 基线 + PDF 版面终审 + 可选真重拟合 Cluster Bootstrap 补强；
-  - **Phase B（≤ 5 GPUh，止损门）**：SCNet `stats-cpu.sif` 验收 + `SolubleMPNN` 官方源码钉扎与 `gate_1b` 5 GPUh 止损裁决；
-  - **Phase C–D（≤ 65 GPUh）**：Paper 1 `scGPT` / `SE-600M` / `cell-eval2` 官方审查钉扎、unseen-target 拆分与 7 行真实模型确认门；
-  - **Phase E（收口投稿）**：Paper 1 V3.5 重写与双论文开源/预印本/投稿发布。
+- **后续执行总方案（已完成 Phases A–E，详见 [`docs/22`](docs/22_V3.5_双论文后续推进与止损执行方案_20261202.md)）**：
+  - **Phase A（已完成，tag `v3.5-cascade-audit-clean`）**：Git 基线 + Paper 2 PDF 逐页终审 + 真重拟合标准 Cluster Bootstrap；
+  - **Phase B / B2（已完成，SCNet `130079537`，`0.429222 GPUh`）**：Apptainer 容器验收 + `SolubleMPNN` LoRA/DPO 15 折 LOTO 执行 `gate_1b`（**FIX 21/22**，`winrate_gain = -0.06437 < +0.08`，触发选项 A 锁定纯判别 Paper 2）；
+  - **Phase C–D（已完成，tag `v3.5-phase-d-complete`，SCNet `130149296` / `130149007`，`0.78387 GPUh`）**：Paper 1 官方 `scGPT` / `SE-600M` / `cell-eval2` 审查钉扎、`unseen-target` 拆分与 7 行确认门执行（**PIVOT 20/24**，触发选项 A）；
+  - **Phase E（已完成，tag `v3.5-phase-e-complete`）**：Paper 1 V3.5（9 页主稿 + 6 页补充 + 5 张精确 CSV + 3 组矢量图）重写与逐页 PDF 审校 + 双论文 V3.5 收口验证。
 - **机动备选线（Plan B）**：若任一主线在 **Gate 0 或 Gate 1** 连续 2 轮 FIX 仍触发 **PIVOT（止损转向）**，按 [`docs/22`](docs/22_V3.5_双论文后续推进与止损执行方案_20261202.md) 执行降级或切换备选方案（`CFC-Boltz`）。
 
 ---

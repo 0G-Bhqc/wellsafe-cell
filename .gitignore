@@ -10,6 +10,7 @@ raw_data/
 *.csv
 !data_manifests/*.csv
 !manuscripts/v3_5_tables/*.csv
+!manuscripts/v3_5_wellsafe_tables/*.csv
 
 # Outputs, caches, logs, checkpoints
 outputs/
