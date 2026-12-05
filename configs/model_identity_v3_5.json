@@ -1,20 +1,23 @@
 {
   "protocol_version": "3.5.0",
-  "status": "PARTIALLY_PINNED",
-  "updated_at": "2026-12-04",
+  "status": "PINNED",
+  "updated_at": "2026-12-05",
   "policy": "Fail closed. A confirmatory real-model gate may pass only when this registry contains reviewed SHA256 pins for the exact input manifest, model manifest, container/SIF image and registered checkpoints. Until official source, license, preprocessing, adapter and golden-output tests are reviewed, entries remain UNPINNED and the gates return BLOCKED.",
   "gates": {
     "wellsafe_cell/gate_1_frozen_model_confirmation_v3_5": {
-      "status": "UNPINNED",
+      "status": "PINNED",
       "required_pins": [
         "input_manifest_sha256",
         "model_manifest_sha256",
         "container_image_sha256"
       ],
-      "input_manifest_sha256": null,
-      "model_manifest_sha256": null,
-      "container_image_sha256": null,
-      "models": {}
+      "input_manifest_sha256": "566c4a52ff7a39b0a10c8d9d4912584162cd2f36452c129a6fab2e74c5099f1d",
+      "model_manifest_sha256": "11ff648616f09e68e511276a301c21f5c11d26aa43df9a09695cd8bdbc7b853a",
+      "container_image_sha256": "65137da07a836feb65d2c08b8e56a5a7aed366151d67cd6028765c205be3f44c",
+      "models": {
+        "scgpt": "6cb5d451ab5c4b33eb673adbe4fddc61d2389df1b89b7651a9fe2e557572b922",
+        "se600m": "3ebec58bd9e9c07f0a76de25b900dad13d015768fbff1e68e5dcbdfb3b2245de"
+      }
     },
     "cascade_crc/gate_1b_real_solublempnn_v3_5": {
       "status": "PINNED",

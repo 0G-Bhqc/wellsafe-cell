@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "model_name": "scgpt",
-  "status": "SOURCE_AND_WEIGHTS_AUDITED_PENDING_DCU_GOLDEN_TEST",
+  "status": "SOURCE_WEIGHTS_AND_CONTAINER_PINNED",
   "official_repo": {
     "url": "https://github.com/bowang-lab/scGPT",
     "commit": "cebd6fae655b9c585a4807daa3ac31bb764f06b4",
@@ -56,10 +56,28 @@
     "arc_vcc_h1": {"n_genes": 12286, "n_matched": 12279, "pct": 99.94},
     "ensembl_to_symbol_rule": "Retain max var['std'] per duplicate symbol (ties broken lexicographically by Ensembl ID)."
   },
-  "planned_scnet_runtime": {
+  "scnet_runtime": {
     "region": "11250",
+    "queue": "kshdtest01",
+    "node": "j09r1n04",
     "container_path": "/public/software/apps/DeepLearning/singularity/centos7.6-dtk24.04-py310-v2.sif",
     "container_image_sha256": "65137da07a836feb65d2c08b8e56a5a7aed366151d67cd6028765c205be3f44c",
-    "golden_test_status": "PENDING_PHASE_C2"
+    "slurm_job_id": "130149296",
+    "wall_seconds": 274.727,
+    "gpu_hours_used": 0.076313,
+    "golden_test_status": "PASSED",
+    "golden_test": {
+      "n_cells": 8,
+      "shape": [8, 512],
+      "max_norm_err": 1.1920928955078125e-07,
+      "max_determinism_abs_diff": 0.0,
+      "off_diag_cosine_mean": 0.9946873784065247,
+      "off_diag_cosine_std": 0.0018334874184802175
+    },
+    "extracted_embeddings": {
+      "arc_vcc": "4fb1326b7c2ded4b16be715bef6de4f1a0ca7989636803a7c83be0fcfb35a8e3",
+      "replogle": "7ddcaee4f2b363f7e60e2ffc6f93b445ecd2944f24ab9c9a76cd1b3a2f7df0eb",
+      "xatlas": "0f3d1ee45b59be2e75206a95268983cbc31fdbfdcc5cb0f4e02c1f554317af16"
+    }
   }
 }

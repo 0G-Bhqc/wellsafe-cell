@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "model_name": "se600m",
-  "status": "SOURCE_AND_WEIGHTS_AUDITED_PENDING_DCU_GOLDEN_TEST",
+  "status": "SOURCE_WEIGHTS_AND_CONTAINER_PINNED",
   "official_repo": {
     "url": "https://github.com/ArcInstitute/state",
     "commit": "9bbfe78a434a55205e4de834e1ea99f85f7a3add",
@@ -83,9 +83,30 @@
     "arc_vcc_h1": {"n_genes": 12286, "n_matched": 12278, "pct": 99.93},
     "ensembl_to_symbol_rule": "Retain max var['std'] per duplicate symbol (ties broken lexicographically by Ensembl ID)."
   },
-  "planned_scnet_runtime": {
+  "scnet_runtime": {
     "region": "11250",
-    "target_runtime": "PyTorch 2.7.1 / DTK 26.04 / Python 3.11 (or verified Slurm container)",
-    "golden_test_status": "PENDING_PHASE_C2"
+    "queue": "kshdtest01",
+    "node": "j09r1n08",
+    "container_path": "/public/software/apps/DeepLearning/singularity/centos7.6-dtk24.04-py310-v2.sif",
+    "container_image_sha256": "65137da07a836feb65d2c08b8e56a5a7aed366151d67cd6028765c205be3f44c",
+    "slurm_job_id": "130149007",
+    "amp_dtype": "fp16",
+    "wall_seconds": 2547.204,
+    "gpu_hours_used": 0.707557,
+    "golden_test_status": "PASSED",
+    "golden_test": {
+      "n_cells": 8,
+      "shape": [8, 2048],
+      "max_norm_err": 5.960464477539063e-08,
+      "max_determinism_abs_diff": 1.2293457984924316e-07,
+      "fp16_parity_max_abs_diff": 8.556433022022247e-05,
+      "off_diag_cosine_mean": 0.874176025390625,
+      "off_diag_cosine_std": 0.018192995339632034
+    },
+    "extracted_embeddings": {
+      "arc_vcc": "1f5c80ea3daaab435557e8d6ae14daefe2a1deece4eb5b086331f79c53eab6a9",
+      "replogle": "eebe1dcd3abd17e584d9647f2c3d58c7ef85f01aceba64713b14eebd53dc6314",
+      "xatlas": "208053c739cca33ce7d24949d2979656be23415689a8164901edd71069aebde4"
+    }
   }
 }

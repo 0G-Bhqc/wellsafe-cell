@@ -24,17 +24,18 @@ def test_wellsafe_model_lockfiles_exist_and_pin_exact_sources() -> None:
 
     scgpt = json.loads(SCGPT_SOURCE.read_text(encoding="utf-8"))
     assert scgpt["model_name"] == "scgpt"
-    assert scgpt["status"] == "SOURCE_AND_WEIGHTS_AUDITED_PENDING_DCU_GOLDEN_TEST"
+    assert scgpt["status"] == "SOURCE_WEIGHTS_AND_CONTAINER_PINNED"
     assert scgpt["official_repo"]["commit"] == "cebd6fae655b9c585a4807daa3ac31bb764f06b4"
     assert (
         scgpt["checkpoint"]["files"]["best_model.pt"]["sha256"]
         == "6cb5d451ab5c4b33eb673adbe4fddc61d2389df1b89b7651a9fe2e557572b922"
     )
     assert scgpt["architecture_audit"]["missing_core_encoder_keys"] == []
+    assert scgpt["scnet_runtime"]["golden_test_status"] == "PASSED"
 
     se600m = json.loads(SE600M_SOURCE.read_text(encoding="utf-8"))
     assert se600m["model_name"] == "se600m"
-    assert se600m["status"] == "SOURCE_AND_WEIGHTS_AUDITED_PENDING_DCU_GOLDEN_TEST"
+    assert se600m["status"] == "SOURCE_WEIGHTS_AND_CONTAINER_PINNED"
     assert se600m["official_repo"]["commit"] == "9bbfe78a434a55205e4de834e1ea99f85f7a3add"
     assert se600m["official_evaluator"]["commit"] == "551849dc25354dff724edceb39a6108d997bf876"
     assert (
@@ -103,9 +104,14 @@ def test_wellsafe_split_manifest_disjointness_and_far_shift_coverage() -> None:
     assert not (set(arc["train_targets"]) & set(arc["val_targets"]))
 
 
-def test_wellsafe_confirmatory_gate_stays_unpinned_and_blocked(tmp_path: Path) -> None:
+def test_wellsafe_confirmatory_gate_is_pinned_and_remains_fail_closed(tmp_path: Path) -> None:
     reg = json.loads((ROOT / "configs/model_identity_v3_5.json").read_text(encoding="utf-8"))
-    assert reg["gates"]["wellsafe_cell/gate_1_frozen_model_confirmation_v3_5"]["status"] == "UNPINNED"
+    gate_entry = reg["gates"]["wellsafe_cell/gate_1_frozen_model_confirmation_v3_5"]
+    assert gate_entry["status"] == "PINNED"
+    assert len(gate_entry["input_manifest_sha256"]) == 64
+    assert len(gate_entry["model_manifest_sha256"]) == 64
+    assert len(gate_entry["container_image_sha256"]) == 64
+    assert set(gate_entry["models"].keys()) == {"scgpt", "se600m"}
 
     out = tmp_path / "blocked.json"
     completed = subprocess.run(
