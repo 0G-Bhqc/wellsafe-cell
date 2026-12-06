@@ -14,7 +14,7 @@ pdfauthor={Jihui Guo}}
 \setlength{\emergencystretch}{2em}
 \renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\theequation}{S\arabic{equation}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\footnotesize\color{gray}V4.0 Companion Supplement $\cdot$ WellSafe-Cell}\fancyhead[R]{\footnotesize\color{gray}PRM Proofs, 12-Model Audits \& Zero-Cache Provenance}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\color{gray}V4.0 Companion Supplement $\cdot$ WellSafe-Cell}\fancyhead[R]{\footnotesize\color{gray}PRM Proofs, 14-Model Audits \& Zero-Cache Provenance}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{stheorem}{Theorem}[section]\newtheorem{sproposition}[stheorem]{Proposition}\newtheorem{slemma}[stheorem]{Lemma}\theoremstyle{remark}\newtheorem{sremark}[stheorem]{Remark}
 \newcommand{\hash}[1]{\texttt{\scriptsize #1}}
 
@@ -23,7 +23,7 @@ pdfauthor={Jihui Guo}}
 \date{\small V4.0 Stage~2 Companion Supplement $\cdot$ 6 December 2026}
 
 \begin{document}\maketitle
-\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Supplement Scope and Evidence Hierarchy (V4.0).} Covers all \textbf{12 Track~A models across 4 architecture families} (\texttt{Mean-Delta}; V3.6 linear ridge \texttt{PCA-HVG}/\texttt{scGPT}/\texttt{SE-600M}; Stage~2 nonlinear \texttt{RBF}/\texttt{MLP} heads; and Stage~2 cloud end-to-end \texttt{CPA+ESM2}, \texttt{State-PB}, \texttt{scGPT-FT}) across \texttt{Replogle K562<->RPE1}, \texttt{X-Atlas PIE HCT116<->HEK293T}, and \texttt{Arc VCC 2025 H1} with official \texttt{cell-eval2} (\texttt{v0.22.0}), strict 4-way \texttt{fit/tune/cal/test} splitting (zero \texttt{cal} reuse), and $B=1{,}000$ cluster-bootstrap $95\%$ CIs. Total Stage~2 SCNet DCU compute: \textbf{3.783845~GPUh} (Jobs \texttt{130188310}, \texttt{130188330}, \texttt{130190511}; plus $0.052958\text{ GPUh}$ A3 smoke and $0.78387\text{ GPUh}$ Stage~1 extraction; budget cap $50\text{ GPUh}$; zero local large caches). Colab Track~B (\texttt{Arc State ST}, \texttt{GEARS}) remains deferred. Stage~1 V3.6 (\textbf{PIVOT 19/24}, \texttt{Replogle} Level~1 \textbf{GO 38/38}) and historical Gate~0 V3.4 (\textbf{GO 6/6}) are segregated in Section~S4.}}
+\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Supplement Scope and Evidence Hierarchy (V4.0).} Covers all \textbf{14 Stage~2 models across 5 architecture families} (\texttt{Mean-Delta}; V3.6 linear ridge \texttt{PCA-HVG}/\texttt{scGPT}/\texttt{SE-600M}; Stage~2 nonlinear \texttt{RBF}/\texttt{MLP} heads; Stage~2 SCNet end-to-end \texttt{CPA+ESM2}, \texttt{State-PB}, \texttt{scGPT-FT}; and Colab Track~B \texttt{Arc State ST} [\texttt{arc-state 0.9.0}] and \texttt{GEARS} [\texttt{cell-gears 0.1.2}]) across \texttt{Replogle K562<->RPE1}, \texttt{X-Atlas PIE HCT116<->HEK293T}, and \texttt{Arc VCC 2025 H1} with official \texttt{cell-eval2} (\texttt{v0.22.0}), strict 4-way \texttt{fit/tune/cal/test} splitting (zero \texttt{cal} reuse), and $B=1{,}000$ cluster-bootstrap $95\%$ CIs. Total Stage~2 cloud compute: \textbf{4.417122~GPUh} (SCNet Jobs \texttt{130188310}, \texttt{130188330}, \texttt{130190511} [$3.783845\text{ GPUh}$] + Colab Tesla~T4 Track~B [$0.633277\text{ GPUh}$]; plus $0.052958\text{ GPUh}$ A3 smoke and $0.78387\text{ GPUh}$ Stage~1 extraction; budget cap $50\text{ GPUh}$; zero local large caches; ephemeral Colab runtime/Drive wiped). Stage~1 V3.6 (\textbf{PIVOT 19/24}, \texttt{Replogle} Level~1 \textbf{GO 38/38}) and historical Gate~0 V3.4 (\textbf{GO 6/6}) are segregated in Section~S4.}}
 
 \section{Complete Mathematical Proofs for Theorems 1A, 1B, and 1C (PRM-Verified)}
 \label{sec:s1}
@@ -87,25 +87,27 @@ Every model trains strictly on \texttt{fit}, selects hyperparameters solely on \
   \item \textbf{\texttt{CPA+ESM2}:} Concatenated normalized \texttt{SE-600M}+\texttt{ESM-2} perturbation input, 4-layer basal encoder and 4-layer decoder, 3-layer perturbation encoder ($n_{\mathrm{latent}}=84$), and 3-layer gradient-reversal adversary (\texttt{adv\_head}) predicting perturbation direction from $z_{\mathrm{basal}}$.
   \item \textbf{\texttt{State-PB} (\texttt{StatePseudobulkTransformer}):} 4-layer, 8-head pre-norm bidirectional Transformer (\texttt{d\_ff = 2*hidden\_dim}, GELU) attending over 3-token \texttt{[basal, pert, basal+pert]} sequences with basal noise injection ($\sigma=0.03$), cosine LR $3\times 10^{-4}$, gradient clip $2.0$.
   \item \textbf{\texttt{scGPT-FT}:} Official \texttt{scGPT-human} \texttt{TransformerModel} conditioned on \texttt{pert\_flag\_emb} at target gene tokens (\texttt{n\_unfreeze} $\in\{2, 4\}$ top Transformer layers), frozen-prefix \texttt{no\_grad()} memory checkpointing (peak VRAM $1.683\text{ GiB}$), micro-batch $4$, grad accum $4$, AdamW LR $2\times 10^{-4}$, max $28$ epochs.
+  \item \textbf{\texttt{Arc State ST} (\texttt{arc-state 0.9.0}, Colab Track~B):} Official \texttt{PertSetsPerturbationModel} (\texttt{LlamaBidirectionalModel}, 4 layers, 8 heads, \texttt{cell\_set\_len=8}, multi-scale energy distance \texttt{SamplesLoss("energy", blur=0.05)}, AMP FP16, native counts-space \texttt{ReLU} output), searching $(h, L, \mathrm{wd}) \in \{(192,4,10^{-3}), (256,4,10^{-2})\}$ on \texttt{tune}.
+  \item \textbf{\texttt{GEARS} (\texttt{cell-gears 0.1.2}, Colab Track~B):} Official \texttt{GEARS\_Model} ($h=64$) combining 1 \texttt{Enrichr} \texttt{GO\_Biological\_Process\_2023} Jaccard $>0.1$ gene ontology GNN layer ($14{,}698$ gene symbols; $1{,}128$ Arc, $91{,}032$ Replogle, and $76{,}748$ X-Atlas edges) and 1 \texttt{fit}-only top-$8$ chunked co-expression GNN layer ($108{,}838$ Arc, $63{,}441$ Replogle, $157{,}087$ X-Atlas \texttt{H->K}, $156{,}547$ X-Atlas \texttt{K->H} edges), searching $\mathrm{lr} \in \{5\times 10^{-4}, 10^{-3}\}$ on \texttt{tune}.
 \end{itemize}
 Table~\ref{tab:s1} records exact \texttt{tune}-selected hyperparameters across all five Stage~2 panels.
 
 \begin{table}[!htbp]\centering\scriptsize
-\caption{\textbf{Exact \texttt{tune}-selected hyperparameters for Stage~2 nonlinear and end-to-end architectures (zero \texttt{cal} reuse).}}
+\caption{\textbf{Exact \texttt{tune}-selected hyperparameters for Stage~2 nonlinear, end-to-end, and Track~B architectures (zero \texttt{cal} reuse).}}
 \label{tab:s1}
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l l l l l}\toprule
-Panel (\texttt{fit/tune/cal/test}) & \texttt{RBF PCA / scGPT / SE} ($\gamma_m, \mathrm{reg}$) & \texttt{MLP scGPT / SE} ($h$, drop, wd) & \texttt{CPA+ESM2} ($h$, drop, $\mathrm{adv}$, wd) & \texttt{State-PB} ($h, L$, drop, wd) & \texttt{scGPT-FT}\\\midrule
-\texttt{Rep.\ K->R} (915/291/502/475) & (1,.1) / (.25,.1) / (.5,.1) & (512,.3,.01) / (512,.3,.01) & (512, 0.3, 0.1, 0.01) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=4$\\
-\texttt{Rep.\ R->K} (939/281/448/515) & (1,1) / (.25,1) / (1,1) & (512,.3,.01) / (512,.3,.01) & (512, 0.3, 0.1, 0.01) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=2$\\
-\texttt{X-At.\ H->K} (1721/374/634/548) & (.25,1) / (.25,10) / (.5,10) & (512,.3,.01) / (256,.2,1e-4) & (512, 0.3, 0.1, 0.01) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=2$\\
-\texttt{X-At.\ K->H} (1667/440/635/535) & (.25,10) / (.25,100) / (.25,10) & (512,.3,.01) / (512,.3,.01) & (512, 0.3, 0.1, 0.01) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=2$\\
-\texttt{Arc H1} (89/26/31/44) & (.25,100) / (2,100) / (.25,1) & (512,.3,.01) / (512,.3,.01) & (384, 0.2, 0.05, 0.001) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=2$\\\bottomrule
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l l l l l l}\toprule
+Panel (\texttt{fit/tune/cal/test}) & \texttt{RBF PCA / scGPT / SE} ($\gamma_m, \mathrm{reg}$) & \texttt{MLP scGPT / SE} ($h$, drop, wd) & \texttt{CPA+ESM2} ($h$, drop, $\mathrm{adv}$, wd) & \texttt{State-PB} ($h, L$, drop, wd) & \texttt{scGPT-FT} & Track~B (\texttt{State ST} / \texttt{GEARS})\\\midrule
+\texttt{Rep.\ K->R} (915/291/502/475) & (1,.1) / (.25,.1) / (.5,.1) & (512,.3,.01) / (512,.3,.01) & (512, 0.3, 0.1, 0.01) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=4$ & (256,4,.01) / \texttt{1e-3}\\
+\texttt{Rep.\ R->K} (939/281/448/515) & (1,1) / (.25,1) / (1,1) & (512,.3,.01) / (512,.3,.01) & (512, 0.3, 0.1, 0.01) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=2$ & (256,4,.01) / \texttt{1e-3}\\
+\texttt{X-At.\ H->K} (1721/374/634/548) & (.25,1) / (.25,10) / (.5,10) & (512,.3,.01) / (256,.2,1e-4) & (512, 0.3, 0.1, 0.01) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001) / \texttt{1e-3}\\
+\texttt{X-At.\ K->H} (1667/440/635/535) & (.25,10) / (.25,100) / (.25,10) & (512,.3,.01) / (512,.3,.01) & (512, 0.3, 0.1, 0.01) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001) / \texttt{5e-4}\\
+\texttt{Arc H1} (89/26/31/44) & (.25,100) / (2,100) / (.25,1) & (512,.3,.01) / (512,.3,.01) & (384, 0.2, 0.05, 0.001) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001) / \texttt{5e-4}\\\bottomrule
 \end{tabular*}\end{table}
 
 \section{Complete Stage~2 Multi-Architecture Audits}
 \label{sec:s3}
-Full CSV archives reside in \path{manuscripts/v4_stage2_wellsafe_tables/table{1..4}_*.csv}. Table~\ref{tab:s2} summarizes complete Theorem~1B support violations across all silent-gene panels, and Table~\ref{tab:s3} compares \texttt{Raw}, \texttt{A4\_LTT}, and \texttt{Full\_WCRC} across all 11 calibrated models.
+Full CSV archives reside in \path{manuscripts/v4_stage2_wellsafe_tables/table{1..4}_*.csv}. Table~\ref{tab:s2} summarizes complete Theorem~1B support violations across all silent-gene panels, and Table~\ref{tab:s3} compares \texttt{Raw}, \texttt{A4\_LTT}, and \texttt{Full\_WCRC} across all 13 calibrated models.
 
 \begin{table}[!htbp]\centering\scriptsize
 \caption{\textbf{Complete Theorem~1B (\texttt{A1}) cross-architecture silent-gene violation, $\ell_2^2$ contraction, and Top-$K$ audit.}}
@@ -121,7 +123,9 @@ Model & \texttt{X-At.\ H->K} Viol. & $\ell_2^2$ Contr. & \texttt{X-At.\ K->H} Vi
 \texttt{MLP SE-600M} & 870,244 $\to 0$ & 0.0398 & 916,359 $\to 0$ & 0.0218 & 14,697 $\to 0$ & 0.5300 & 0.541\%\\
 \texttt{CPA+ESM2} & 299,433 $\to 0$ & 0.0001 & 483,971 $\to 0$ & 0.0002 & 2,492 $\to 0$ & 0.0007 & 0.000\%\\
 \texttt{State-PB} & 667,937 $\to 0$ & 0.0046 & 967,627 $\to 0$ & 0.0065 & 2,956 $\to 0$ & 0.0018 & 0.017\%\\
-\texttt{scGPT-FT} & 281,511 $\to 0$ & 0.0001 & 542,247 $\to 0$ & 0.0005 & 2,010 $\to 0$ & 0.0008 & 0.000\%\\\bottomrule
+\texttt{scGPT-FT} & 281,511 $\to 0$ & 0.0001 & 542,247 $\to 0$ & 0.0005 & 2,010 $\to 0$ & 0.0008 & 0.000\%\\
+\texttt{Arc State ST} & 0 $\to 0$ & 0.0000 & 0 $\to 0$ & 0.0000 & 0 $\to 0$ & 0.0000 & 0.000\%\\
+\texttt{GEARS} & 1,772,302 $\to 0$ & 0.0237 & 2,575,982 $\to 0$ & 0.0328 & 5,588 $\to 0$ & 0.0032 & 0.018\%\\\bottomrule
 \end{tabular*}\end{table}
 
 \begin{table}[!htbp]\centering\scriptsize
@@ -133,20 +137,24 @@ Panel ($n_{\mathrm{far}}$) & Model & \texttt{Raw} Pl & \texttt{A4} Mn / Abs & \t
 \texttt{Rep.\ K->R} (465) & \texttt{Linear PCA / scGPT / SE} & .439/.455/.450 & .084/.065/.056 / .295/.462/.480 & .087/.074/.067 & .097/.136/.107 & .314/.490/.475 & 422/454/469\\
 \texttt{Rep.\ K->R} (465) & \texttt{RBF PCA / scGPT / SE} & .452/.621/.461 & .107/.062/.086 / .256/.501/.342 & .089/.065/.088 & .111/.126/.116 & .353/.520/.376 & 441/479/474\\
 \texttt{Rep.\ K->R} (465) & \texttt{MLP scGPT / MLP SE} & .461 / .454 & .066/.061 / .473/.484 & .073 / .067 & .134 / .103 & .497 / .460 & 459 / 471\\
-\texttt{Rep.\ K->R} (465) & \texttt{CPA / State-PB / scGPT-FT} & .463/.458/.459 & .000/.000/.000 / .987/.983/.996 & .009/.025/.051 & .056/.114/.182 & .841/.785/.712 & 464/430/463\\\midrule
+\texttt{Rep.\ K->R} (465) & \texttt{CPA / State-PB / scGPT-FT} & .463/.458/.459 & .000/.000/.000 / .987/.983/.996 & .009/.025/.051 & .056/.114/.182 & .841/.785/.712 & 464/430/463\\
+\texttt{Rep.\ K->R} (465) & \texttt{Arc State ST / GEARS} & .651 / .472 & .000/.106 / 1.00/.508 & .000 / .085 & .000 / .202 & 1.00 / .591 & 458 / 456\\\midrule
 \texttt{Rep.\ R->K} (295) & \texttt{Linear PCA / scGPT / SE} & .873/.894/.874 & .000/.000/.000 / 1.00/1.00/1.00 & .102/.062/.069 & .524/.630/.451 & .824/.908/.864 & 375/385/373\\
 \texttt{Rep.\ R->K} (295) & \texttt{RBF PCA / scGPT / SE} & .873/.891/.874 & .000/.000/.000 / 1.00/1.00/1.00 & .053/.019/.025 & .410/.214/.222 & .885/.949/.936 & 339/334/328\\
 \texttt{Rep.\ R->K} (295) & \texttt{MLP scGPT / MLP SE} & .896 / .877 & .000/.000 / 1.00/1.00 & .065 / .074 & .618 / .465 & .902 / .861 & 379 / 293\\
-\texttt{Rep.\ R->K} (295) & \texttt{CPA / State-PB / scGPT-FT} & .935/.935/.932 & .003/.000/.007 / .997/1.00/.993 & .052/.002/.063 & .613/.500/.625 & .915/.997/.898 & 286/290/251\\\midrule
+\texttt{Rep.\ R->K} (295) & \texttt{CPA / State-PB / scGPT-FT} & .935/.935/.932 & .003/.000/.007 / .997/1.00/.993 & .052/.002/.063 & .613/.500/.625 & .915/.997/.898 & 286/290/251\\
+\texttt{Rep.\ R->K} (295) & \texttt{Arc State ST / GEARS} & .977 / .907 & .000/.003 / 1.00/.997 & .000 / .072 & .000 / .872 & 1.00 / .915 & 212 / 286\\\midrule
 \texttt{X-At.\ H->K} (548) & \texttt{Linear PCA / scGPT / SE} & .986/.985/.985 & .004/.002/.012 / .995/.998/.984 & .150/.080/.121 & .938/.925/.947 & .841/.916/.874 & 632/594/630\\
 \texttt{X-At.\ H->K} (548) & \texttt{RBF PCA} & 0.9854 & 0.0061 / 0.9909 & 0.1704 & 0.9470 & 0.8230 & 628.5\\
 \texttt{X-At.\ H->K} (548) & \texttt{RBF scGPT/SE} & .984 / .982 & .000/.000 / 1.00/1.00 & .000 / .000 & .000 / .000 & 1.00 / 1.00 & 557 / 567\\
 \texttt{X-At.\ H->K} (548) & \texttt{MLP scGPT / MLP SE} & .985 / .986 & .002/.004 / .998/.996 & .121 / .121 & .940 / .963 & .874 / .874 & 626 / 631\\
-\texttt{X-At.\ H->K} (548) & \texttt{CPA / State-PB / scGPT-FT} & .979/.981/.980 & .000/.000/.000 / 1.00/1.00/1.00 & .000/.000/.000 & .000/.000/.000 & 1.00/1.00/1.00 & 627/624/451\\\midrule
+\texttt{X-At.\ H->K} (548) & \texttt{CPA / State-PB / scGPT-FT} & .979/.981/.980 & .000/.000/.000 / 1.00/1.00/1.00 & .000/.000/.000 & .000/.000/.000 & 1.00/1.00/1.00 & 627/624/451\\
+\texttt{X-At.\ H->K} (548) & \texttt{Arc State ST / GEARS} & .997 / .987 & .000/.001 / 1.00/.998 & .002 / .086 & 1.00 / .944 & .998 / .911 & 631 / 628\\\midrule
 \texttt{X-At.\ K->H} (463) & \texttt{Linear PCA / scGPT / SE} & .997/.998/.997 & .000/.002/.000 / 1.00/.998/1.00 & .093/.184/.177 & .881/.992/.984 & .905/.814/.821 & 505/534/527\\
 \texttt{X-At.\ K->H} (463) & \texttt{RBF PCA / scGPT / SE} & .997/.998/.995 & .000/.009/.000 / 1.00/.991/1.00 & .000/.274/.195 & .000/.999/.997 & 1.00/.726/.803 & 448/575/563\\
 \texttt{X-At.\ K->H} (463) & \texttt{MLP scGPT / MLP SE} & .998 / .997 & .067/.000 / .933/1.00 & .206 / .167 & .997 / .997 & .793 / .832 & 516 / 499\\
-\texttt{X-At.\ K->H} (463) & \texttt{CPA / State-PB / scGPT-FT} & .998/.998/.999 & .002/.004/.009 / .998/.996/.991 & .000/.000/.000 & .000/.000/.000 & 1.00/1.00/1.00 & 515/511/543\\\bottomrule
+\texttt{X-At.\ K->H} (463) & \texttt{CPA / State-PB / scGPT-FT} & .998/.998/.999 & .002/.004/.009 / .998/.996/.991 & .000/.000/.000 & .000/.000/.000 & 1.00/1.00/1.00 & 515/511/543\\
+\texttt{X-At.\ K->H} (463) & \texttt{Arc State ST / GEARS} & .999 / .999 & .000/.002 / 1.00/.998 & .000 / .069 & .000 / 1.00 & 1.00 / .931 & 517 / 503\\\bottomrule
 \end{tabular*}\end{table}
 
 \section{Segregated Stage~1 V3.6 and Historical Gate~0 V3.4 Records}
@@ -165,18 +173,19 @@ Stage~1 V3.6 preconditions + \texttt{A1} explicit + silent-gene red. & 19/24 pas
 
 \section{Stage~2 Cloud Compute Ledger and Zero-Local-Cache Provenance}
 \label{sec:s5}
-Table~\ref{tab:s5} documents all Stage~1 and Stage~2 SCNet DCU runs (\path{table5_stage2_compute_and_zero_cache_ledger.csv}), total Stage~2 GPUh ($3.783845 \le 50.0$), cryptographic manifest digests, and zero local large-cache compliance (\texttt{0} retained \texttt{.npz}, \texttt{.pt}, \texttt{.pth}, \texttt{.h5ad}, or \texttt{.sif} files locally).
+Table~\ref{tab:s5} documents all Stage~1 and Stage~2 SCNet DCU and Colab Tesla~T4 runs (\path{table5_stage2_compute_and_zero_cache_ledger.csv}), total Stage~2 GPUh ($4.417122 \le 50.0$), cryptographic manifest digests, and zero local large-cache compliance (\texttt{0} retained \texttt{.npz}, \texttt{.pt}, \texttt{.pth}, \texttt{.h5ad}, or \texttt{.sif} files locally, plus full ephemeral Colab Drive/runtime wipe).
 
 \begin{table}[!htbp]\centering\scriptsize
-\caption{\textbf{SCNet cloud compute ledger, Slurm job IDs, and zero-local-cache verification.}}
+\caption{\textbf{SCNet \& Colab cloud compute ledger, job IDs, and zero-local-cache verification.}}
 \label{tab:s5}
 \begin{tabularx}{\textwidth}{X l l r r r}\toprule
-Stage / Script & SCNet Slurm Job & Models Covered & Wall (s) & GPUh & Local Cache\\\midrule
+Stage / Script & Cloud Job / Device & Models Covered & Wall (s) & GPUh & Local Cache\\\midrule
 Stage~1 V3.6 extraction & \texttt{130149296}, \texttt{130149007} & \texttt{Mean-Delta} + 3 Linear Ridge & 3014.192 & 0.783870 & 0 B\\
 Stage~2 Job~A1 (\texttt{ws\_s2\_a1\_nonlin}) & \texttt{130188310} (\texttt{kshdtest01}) & 3 RBF Kernel + 2 Residual MLP & 1314.551 & 0.365153 & 0 B\\
 Stage~2 Job~A2 (\texttt{ws\_s2\_a2\_cpa\_stpb}) & \texttt{130188330} (\texttt{kshdtest01}) & \texttt{CPA+ESM2}, \texttt{State-PB} & 621.954 & 0.172765 & 0 B\\
-Stage~2 Job~A3 (\texttt{ws\_s2\_a3\_scgpt\_all}) & \texttt{130190511} (\texttt{kshdtest01}) & \texttt{scGPT-FT} (full; +190.65s smoke) & 11685.337 & 3.245927 & 0 B\\\midrule
-\textbf{Stage~2 Formal Total (A1+A2+A3)} & \textbf{3 completed SCNet jobs} & \textbf{12 models cumulative} & \textbf{13621.842} & \textbf{3.783845} & \textbf{0 B (\texttt{<=50~GPUh})}\\\midrule
+Stage~2 Job~A3 (\texttt{ws\_s2\_a3\_scgpt\_all}) & \texttt{130190511} (\texttt{kshdtest01}) & \texttt{scGPT-FT} (full; +190.65s smoke) & 11685.337 & 3.245927 & 0 B\\
+Stage~2 Track~B (\texttt{run\_colab\_trackb.py}) & \texttt{colab\_Tesla\_T4} (ephemeral) & \texttt{Arc State ST}, \texttt{GEARS} & 2279.797 & 0.633277 & 0 B\\\midrule
+\textbf{Stage~2 Formal Total (A1+A2+A3+Track~B)} & \textbf{3 SCNet + 1 Colab T4} & \textbf{14 models cumulative} & \textbf{15901.639} & \textbf{4.417122} & \textbf{0 B (\texttt{<=50~GPUh})}\\\midrule
 Manifest SHA256s & \multicolumn{5}{l}{\texttt{input\_manifest\_sha256 = }\hash{566c4a52...}\quad\texttt{model\_manifest\_sha256 = }\hash{11ff6486...}\quad\texttt{SIF = }\hash{65137da0...}}\\\bottomrule
 \end{tabularx}\end{table}
 

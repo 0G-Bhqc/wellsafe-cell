@@ -1,8 +1,8 @@
 # Companion Supplement: WellSafe-Cell V4.0 (Stage 2 Multi-Architecture Evaluation)
 
 - **Author:** Jihui Guo, School of Computer Science, Nanjing University of Information Science & Technology
-- **Scope:** Companion mathematical proofs, exact `tune`-selected hyperparameters, complete 12-model across 5-panel audits, segregated Stage 1 V3.6 (`PIVOT 19/24`) & Gate 0 V3.4 (`GO 6/6`) records, and SCNet cloud compute / zero-local-cache provenance.
-- **Stage 2 Cloud Compute:** `3.783845 GPUh` (`Jobs 130188310, 130188330, 130190511`, plus `0.052958 GPUh` A3 smoke and `0.78387 GPUh` Stage 1 extraction; budget cap `50.0 GPUh`), `0 B` retained large weights/arrays locally. Colab Track B (`Arc State ST`, `GEARS`) deferred.
+- **Scope:** Companion mathematical proofs, exact `tune`-selected hyperparameters, complete 14-model across 5-panel audits, segregated Stage 1 V3.6 (`PIVOT 19/24`) & Gate 0 V3.4 (`GO 6/6`) records, and SCNet + Colab cloud compute / zero-local-cache provenance.
+- **Stage 2 Cloud Compute:** `4.417122 GPUh` (`SCNet Jobs 130188310, 130188330, 130190511` [`3.783845 GPUh`] + `Colab Tesla T4 Track B` [`0.633277 GPUh`], plus `0.052958 GPUh` A3 smoke and `0.78387 GPUh` Stage 1 extraction; budget cap `50.0 GPUh`), `0 B` retained large weights/arrays locally and full ephemeral Colab workspace cleanup.
 
 ## S1. Complete Mathematical Proofs for Theorems 1A, 1B, and 1C (PRM-Verified)
 
@@ -12,15 +12,15 @@ Full step-by-step measure-theoretic and finite-sample proofs of Theorems 1A (co-
 
 All models fit strictly on `fit`, select hyperparameters solely on `tune` MSE, calibrate once on `cal`, and evaluate on `test`:
 
-| Panel (`fit/tune/cal/test`) | `RBF PCA / scGPT / SE` ($\gamma_{\mathrm{mult}}, \mathrm{reg}$) | `MLP scGPT / SE` ($h$, drop, wd) | `CPA+ESM2` ($h$, drop, $\mathrm{adv}$, wd) | `State-PB` ($h, L$, drop, wd) | `scGPT-FT` |
-|---|---|---|---|---|---|
-| `Replogle K->R` (`915/291/502/475`) | `(1,.1) / (.25,.1) / (.5,.1)` | `(512,.3,.01) / (512,.3,.01)` | `(512, 0.3, 0.1, 0.01)` | `(384, 4, 0.3, 0.01)` | `n_unfreeze=4` |
-| `Replogle R->K` (`939/281/448/515`) | `(1,1) / (.25,1) / (1,1)` | `(512,.3,.01) / (512,.3,.01)` | `(512, 0.3, 0.1, 0.01)` | `(384, 4, 0.3, 0.01)` | `n_unfreeze=2` |
-| `X-Atlas H->K` (`1721/374/634/548`) | `(.25,1) / (.25,10) / (.5,10)` | `(512,.3,.01) / (256,.2,1e-4)` | `(512, 0.3, 0.1, 0.01)` | `(384, 4, 0.3, 0.01)` | `n_unfreeze=2` |
-| `X-Atlas K->H` (`1667/440/635/535`) | `(.25,10) / (.25,100) / (.25,10)` | `(512,.3,.01) / (512,.3,.01)` | `(512, 0.3, 0.1, 0.01)` | `(384, 4, 0.3, 0.01)` | `n_unfreeze=2` |
-| `Arc VCC H1` (`89/26/31/44`) | `(.25,100) / (2,100) / (.25,1)` | `(512,.3,.01) / (512,.3,.01)` | `(384, 0.2, 0.05, 0.001)` | `(384, 4, 0.3, 0.01)` | `n_unfreeze=2` |
+| Panel (`fit/tune/cal/test`) | `RBF PCA / scGPT / SE` ($\gamma_{\mathrm{mult}}, \mathrm{reg}$) | `MLP scGPT / SE` ($h$, drop, wd) | `CPA+ESM2` ($h$, drop, $\mathrm{adv}$, wd) | `State-PB` ($h, L$, drop, wd) | `scGPT-FT` | Track B (`Arc State ST` / `GEARS`) |
+|---|---|---|---|---|---|---|
+| `Replogle K->R` (`915/291/502/475`) | `(1,.1) / (.25,.1) / (.5,.1)` | `(512,.3,.01) / (512,.3,.01)` | `(512, 0.3, 0.1, 0.01)` | `(384, 4, 0.3, 0.01)` | `n_unfreeze=4` | `(256,4,.01)` / `lr=1e-3` |
+| `Replogle R->K` (`939/281/448/515`) | `(1,1) / (.25,1) / (1,1)` | `(512,.3,.01) / (512,.3,.01)` | `(512, 0.3, 0.1, 0.01)` | `(384, 4, 0.3, 0.01)` | `n_unfreeze=2` | `(256,4,.01)` / `lr=1e-3` |
+| `X-Atlas H->K` (`1721/374/634/548`) | `(.25,1) / (.25,10) / (.5,10)` | `(512,.3,.01) / (256,.2,1e-4)` | `(512, 0.3, 0.1, 0.01)` | `(384, 4, 0.3, 0.01)` | `n_unfreeze=2` | `(192,4,.001)` / `lr=1e-3` |
+| `X-Atlas K->H` (`1667/440/635/535`) | `(.25,10) / (.25,100) / (.25,10)` | `(512,.3,.01) / (512,.3,.01)` | `(512, 0.3, 0.1, 0.01)` | `(384, 4, 0.3, 0.01)` | `n_unfreeze=2` | `(192,4,.001)` / `lr=5e-4` |
+| `Arc VCC H1` (`89/26/31/44`) | `(.25,100) / (2,100) / (.25,1)` | `(512,.3,.01) / (512,.3,.01)` | `(384, 0.2, 0.05, 0.001)` | `(384, 4, 0.3, 0.01)` | `n_unfreeze=2` | `(192,4,.001)` / `lr=5e-4` |
 
-## S3. Complete Stage 2 Audits Across All 5 Panels and 12 Models
+## S3. Complete Stage 2 Audits Across All 5 Panels and 14 Models
 
 Exact per-panel, per-model records live in:
 - [table1_stage2_5panel_cross_arch_leaderboard.csv](v4_stage2_wellsafe_tables/table1_stage2_5panel_cross_arch_leaderboard.csv)
@@ -36,9 +36,10 @@ Exact per-panel, per-model records live in:
 
 ## S5. Stage 2 Cloud Compute Ledger and Zero-Local-Cache Audit
 
-| Stage | SCNet Job ID | Device | Wall (s) | GPUh | Cumulative Stage 2 GPUh | Local Large Cache |
+| Stage | Cloud Job / ID | Device | Wall (s) | GPUh | Cumulative Stage 2 GPUh | Local Large Cache |
 |---|---|---|---:|---:|---:|---:|
 | Stage 1 V3.6 baseline | `scgpt:130149296, se600m:130149007` | SCNet DCU (`kshdtest01`) | 3014.192 | 0.783870 | 0.000000 | 0 B |
 | Stage 2 Job A1 (`ws_s2_a1_nonlin`) | `130188310` | SCNet DCU (`kshdtest01`) | 1314.551 | 0.365153 | 0.365153 | 0 B |
 | Stage 2 Job A2 (`ws_s2_a2_cpa_stpb`) | `130188330` | SCNet DCU (`kshdtest01`) | 621.954 | 0.172765 | 0.537918 | 0 B |
-| Stage 2 Job A3 (`ws_s2_a3_scgpt_all`, full; +190.65s smoke) | `130190511` | SCNet DCU (`kshdtest01`) | 11685.337 | 3.245927 | **3.783845** | 0 B |
+| Stage 2 Job A3 (`ws_s2_a3_scgpt_all`, full; +190.65s smoke) | `130190511` | SCNet DCU (`kshdtest01`) | 11685.337 | 3.245927 | 3.783845 | 0 B |
+| Stage 2 Track B (`run_colab_trackb.py`) | `colab_Tesla_T4` (ephemeral) | Colab `Tesla T4` (`cuda`) | 2279.797 | 0.633277 | **4.417122** | 0 B |

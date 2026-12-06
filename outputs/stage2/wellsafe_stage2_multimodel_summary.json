@@ -1,8 +1,8 @@
 {
   "stage": "wellsafe_cell_stage2_multimodel_summary",
   "budget_cap_gpuh": 50.0,
-  "cumulative_stage2_gpuh": 3.783845,
-  "n_models_evaluated": 12,
+  "cumulative_stage2_gpuh": 4.417122,
+  "n_models_evaluated": 14,
   "models_present": [
     "mean_delta",
     "linear_pca_hvg",
@@ -15,7 +15,9 @@
     "residual_mlp_se600m",
     "cpa_esm2",
     "state_pseudobulk",
-    "scgpt_ft"
+    "scgpt_ft",
+    "arc_state_st",
+    "gears"
   ],
   "best_per_panel_pooled_pearson": {
     "replogle_K562_to_RPE1": {
@@ -116,6 +118,24 @@
       ],
       "rel_gain_over_mean_delta": -0.020140175405696913,
       "rel_gain_over_se_st": -0.060608472351556295
+    },
+    "arc_state_st": {
+      "raw_jaccard": 0.06609890130183842,
+      "raw_jaccard_ci95": [
+        0.05205611809999553,
+        0.0796171290212313
+      ],
+      "rel_gain_over_mean_delta": -0.5237687874435049,
+      "rel_gain_over_se_st": -0.5434371784121849
+    },
+    "gears": {
+      "raw_jaccard": 0.13911136827358275,
+      "raw_jaccard_ci95": [
+        0.1099186503701006,
+        0.16702847818612146
+      ],
+      "rel_gain_over_mean_delta": 0.002273476389521463,
+      "rel_gain_over_se_st": -0.03912050634702287
     }
   },
   "zero_local_cache_verified": true,
@@ -169,6 +189,19 @@
       "n_models": 1,
       "models": "scgpt_ft",
       "cumulative_stage2_gpuh": 3.783845,
+      "budget_cap_50_gpuh": 50.0,
+      "local_large_cache_bytes": 0
+    },
+    {
+      "stage": "stage2_colab_trackb_state_st_and_gears",
+      "source_file": "stage2_colab_trackb_metrics.json",
+      "slurm_job_id": "colab_Tesla_T4",
+      "device": "cuda",
+      "wall_seconds": 2279.797,
+      "gpu_hours_used": 0.633277,
+      "n_models": 2,
+      "models": "arc_state_st;gears",
+      "cumulative_stage2_gpuh": 4.417122,
       "budget_cap_50_gpuh": 50.0,
       "local_large_cache_bytes": 0
     }
