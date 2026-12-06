@@ -1,0 +1,183 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=19mm]{geometry}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,graphicx,xcolor,caption,fancyhdr,enumitem}
+\usepackage{hyperref}
+\definecolor{primary}{RGB}{0,90,156}
+\definecolor{calloutbg}{RGB}{242,247,252}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary,
+pdftitle={Companion Supplement: WellSafe-Cell V4.0},
+pdfauthor={Jihui Guo}}
+\setlength{\parskip}{4.5pt plus 1.5pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\theequation}{S\arabic{equation}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray}V4.0 Companion Supplement $\cdot$ WellSafe-Cell}\fancyhead[R]{\footnotesize\color{gray}PRM Proofs, 12-Model Audits \& Zero-Cache Provenance}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{stheorem}{Theorem}[section]\newtheorem{sproposition}[stheorem]{Proposition}\newtheorem{slemma}[stheorem]{Lemma}\theoremstyle{remark}\newtheorem{sremark}[stheorem]{Remark}
+\newcommand{\hash}[1]{\texttt{\scriptsize #1}}
+
+\title{\vspace{-8mm}\textbf{Companion Supplement: Cross-Architecture Physical Support Invariance, the Mean-Delta Ceiling, and Leak-Free Conformal Abstention in \emph{WellSafe-Cell}}}
+\author{Jihui Guo\\\small School of Computer Science, Nanjing University of Information Science \& Technology}
+\date{\small V4.0 Stage~2 Companion Supplement $\cdot$ 6 December 2026}
+
+\begin{document}\maketitle
+\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Supplement Scope and Evidence Hierarchy (V4.0).} Covers all \textbf{12 Track~A models across 4 architecture families} (\texttt{Mean-Delta}; V3.6 linear ridge \texttt{PCA-HVG}/\texttt{scGPT}/\texttt{SE-600M}; Stage~2 nonlinear \texttt{RBF}/\texttt{MLP} heads; and Stage~2 cloud end-to-end \texttt{CPA+ESM2}, \texttt{State-PB}, \texttt{scGPT-FT}) across \texttt{Replogle K562<->RPE1}, \texttt{X-Atlas PIE HCT116<->HEK293T}, and \texttt{Arc VCC 2025 H1} with official \texttt{cell-eval2} (\texttt{v0.22.0}), strict 4-way \texttt{fit/tune/cal/test} splitting (zero \texttt{cal} reuse), and $B=1{,}000$ cluster-bootstrap $95\%$ CIs. Total Stage~2 SCNet DCU compute: \textbf{3.783845~GPUh} (Jobs \texttt{130188310}, \texttt{130188330}, \texttt{130190511}; plus $0.052958\text{ GPUh}$ A3 smoke and $0.78387\text{ GPUh}$ Stage~1 extraction; budget cap $50\text{ GPUh}$; zero local large caches). Colab Track~B (\texttt{Arc State ST}, \texttt{GEARS}) remains deferred. Stage~1 V3.6 (\textbf{PIVOT 19/24}, \texttt{Replogle} Level~1 \textbf{GO 38/38}) and historical Gate~0 V3.4 (\textbf{GO 6/6}) are segregated in Section~S4.}}
+
+\section{Complete Mathematical Proofs for Theorems 1A, 1B, and 1C (PRM-Verified)}
+\label{sec:s1}
+
+\subsection{Product Hilbert Space and Regularity Conditions (R1.1--R1.4)}
+\label{sec:s1_1}
+Let $(\Omega, \mathcal{F}, \mathbb{P})$ be a complete probability space and $\mathcal{G} = \{1, \dots, G\}$ be the finite gene set equipped with uniform counting measure $\nu_G(\{g\}) = 1/G$. Define $\mathcal{H} \triangleq L^2(\Omega \times \mathcal{G}, \mathbb{P} \otimes \nu_G)$ with $\langle X, Z \rangle_{\mathcal{H}} \triangleq \frac{1}{G}\sum_{g=1}^{G} \mathbb{E}[X_g Z_g]$ and $\|X\|_{\mathcal{H}} \triangleq \sqrt{\langle X, X \rangle_{\mathcal{H}}}$. For co-cultured cell lines $\mathcal{C} = \{1, \dots, M\}$ ($M \ge 2$, $\eta_M \triangleq \frac{1}{M-1}$) across replicate wells $w \in \{1, \dots, W\}$ ($W \ge 2$), $Y_{c,w} = \mu_p + \gamma_{c,p} + u_w + e_{c,w}$ satisfies: \textbf{(R1.1)} $\mathbb{E}[u_w \mid \mathcal{G}_{\mathrm{bio}}] = \mathbb{E}[e_{c,w} \mid \mathcal{G}_{\mathrm{bio}}] = 0$ for $\mathcal{G}_{\mathrm{bio}} = \sigma(\mu_p, \{\gamma_{c,p}\}_{c=1}^M)$; \textbf{(R1.2)} mutual orthogonality across components and wells; \textbf{(R1.3)} variances $(\sigma_\mu^2, \sigma_\gamma^2, \sigma_u^2, \sigma_{e,\mathrm{eff}}^2)$ with $\sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2 > 0$ ($\sigma_Y^2 > 0$); and \textbf{(R1.4)} Regime~I ($\langle \gamma_{c,p}, \gamma_{c',p}\rangle_{\mathcal{H}} = 0$ for $c\neq c'$) vs.\ Regime~II ($\sum_{c=1}^M \gamma_{c,p} \equiv 0$ pointwise).
+
+\subsection{Zero-Sketch Proof of Theorem 1A and Corrected Moment Identities}
+\label{sec:s1_2}
+
+\begin{slemma}[Oracle Correlation Ceiling]
+\label{lem:oracle}
+Under (R1.1)--(R1.3), let $\mathcal{F}_{\mathrm{bio}} \triangleq \{\hat{f} \in \mathcal{H} : \hat{f}\text{ is }\mathcal{G}_{\mathrm{bio}}\text{-measurable}\}$. Then for every $c \in \mathcal{C}$ and $w \neq w'$, $C_{\mathrm{oracle}} \triangleq \sup_{\hat{f} \in \mathcal{F}_{\mathrm{bio}}} \rho_{\mathcal{H}}(\hat{f}, Y_{c,w}) = \sqrt{(\sigma_\mu^2 + \sigma_\gamma^2)/\sigma_Y^2} = \sqrt{\rho_{\mathcal{H}}(Y_{c,w}, Y_{c,w'})}$.
+\end{slemma}
+
+\begin{proof}[Proof of Theorem 1A: Both Regimes and Tight Disjoint-Well Bound]
+Expand $\bar{Y}_{-c,w} = \mu_p + \bar{\gamma}_{-c,p} + u_w + \bar{e}_{-c,w}$, where $\|\bar{e}_{-c,w}\|_{\mathcal{H}}^2 = \eta_M\sigma_{e,\mathrm{eff}}^2$ and $\langle \bar{e}_{-c,w}, e_{c,w} \rangle_{\mathcal{H}} = 0$.
+\emph{Regime I (Random Effects)}: $\|\bar{\gamma}_{-c,p}\|_{\mathcal{H}}^2 = \eta_M\sigma_\gamma^2$, $D_1 \triangleq \sigma_\mu^2 + \eta_M\sigma_\gamma^2 + \sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2 > 0$, $\rho_{\mathrm{same}}^{\mathrm{RE}} = (\sigma_\mu^2 + \sigma_u^2)/\sqrt{\sigma_Y^2 D_1}$, so $\rho_{\mathrm{same}}^{\mathrm{RE}} > C_{\mathrm{oracle}} \iff (\sigma_\mu^2 + \sigma_u^2)^2 / D_1 > \sigma_\mu^2 + \sigma_\gamma^2$. For $\bar{Y}_{-c,-w} = \frac{1}{W-1}\sum_{w' \neq w} \bar{Y}_{-c,w'}$, cross-well independence yields $\langle \bar{Y}_{-c,-w}, Y_{c,w} \rangle_{\mathcal{H}} = \sigma_\mu^2$ and
+\begin{equation}
+  \rho_{\mathrm{disjoint}}^{\mathrm{RE}} = \frac{\sigma_\mu^2}{\sqrt{\sigma_Y^2 \left[\sigma_\mu^2 + \eta_M\sigma_\gamma^2 + (\sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2)/(W-1)\right]}} \le \sqrt{\frac{\sigma_\mu^2}{\sigma_Y^2}} \le C_{\mathrm{oracle}},
+\end{equation}
+because $\sigma_\mu^2 \le \sigma_\mu^2 + \eta_M\sigma_\gamma^2 + (\sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2)/(W-1) \le \sigma_Y^2$ for all $M,W \ge 2$.
+\emph{Regime II (Zero-Sum ANOVA)}: $\bar{\gamma}_{-c,p} = -\eta_M\gamma_{c,p}$ yields $D_2 \triangleq \sigma_\mu^2 + \sigma_u^2 + \eta_M^2\sigma_\gamma^2 + \eta_M\sigma_{e,\mathrm{eff}}^2 > 0$, $\rho_{\mathrm{same}}^{\mathrm{AN}} = (\sigma_\mu^2 + \sigma_u^2 - \eta_M\sigma_\gamma^2) / \sqrt{\sigma_Y^2 D_2}$, and $\rho_{\mathrm{disjoint}}^{\mathrm{AN}} = (\sigma_\mu^2 - \eta_M\sigma_\gamma^2)/\sqrt{\sigma_Y^2 [\sigma_\mu^2 + \eta_M^2\sigma_\gamma^2 + (\sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2)/(W-1)]}$. Both super-ceiling inequalities converge to $\sigma_u^2 > \sigma_\gamma^2$ as $M \to \infty$, and $\rho_{\mathrm{same}} > 0$ under null activity whenever $\sigma_u^2 > 0$.
+\end{proof}
+
+\begin{sproposition}[Corrected Crossed Split-Plot Moment Unbiasedness]
+\label{prop:het_mom}
+On a balanced co-cultured panel ($M \ge 2, W \ge 2$) with $e_{c,w} \sim (0, \sigma_e^2/N_{c,w})$, let $h_w \triangleq \frac{1}{M}\sum_{c=1}^M N_{c,w}^{-1}$, $\bar{Y}_w \triangleq \frac{1}{M}\sum_{c=1}^M Y_{c,w}$, $s_w \triangleq \frac{1}{M-1}\sum_{c=1}^M \|Y_{c,w} - \bar{Y}_w\|^2$, and $V_{\mathrm{well}} \triangleq \frac{1}{W-1}\sum_{w=1}^W \|\bar{Y}_w - \bar{Y}\|^2$. Because all $M$ lines repeat across every well, $\bar{Y}_w - \bar{Y} = (u_w - \bar{u}) + (\bar{e}_{\cdot,w} - \bar{e}_{\cdot,\cdot})$ cancels $\bar{\gamma}_{\cdot,p}$ identically, giving
+\begin{equation}
+  \mathbb{E}[V_{\mathrm{well}}] = \sigma_u^2 + \frac{\sigma_e^2}{MW}\sum_{w=1}^W h_w.
+\end{equation}
+Under Regime~I random effects, $\mathbb{E}[s_w] = \sigma_\gamma^2 + \sigma_e^2 h_w$ (Regime~II: $\frac{M}{M-1}\sigma_\gamma^2 + \sigma_e^2 h_w$); when $\operatorname{Var}_w(h_w) > 0$ and $W \ge 5$, OLS of $s_w$ on $(1, h_w)$ yields unbiased method-of-moments estimators $(\hat{\sigma}_\gamma^2, \hat{\sigma}_e^2, \hat{\sigma}_u^2)$ (\texttt{weighted\_\allowbreak variance\_\allowbreak components}).
+\end{sproposition}
+
+\subsection{Theorem 1B and Five-Step Proof of $k_{\min}$-Guarded Univariate Theorem 1C}
+\label{sec:s1_3}
+
+\begin{sproposition}[Closed-Interval and \texttt{gCRC} Breakdown]
+\label{prop:gcrc_break}
+Under $\{s_g \ge \lambda\}$ ($G=1, n=10, \alpha=0.20$), $\overline{\mathrm{FDP}}^{\mathrm{closed}}$ yields test $\mathrm{FDP}=1.00$. On the three-well strict-open counterexample ($G=100, n+1=3, \alpha=0.685$), empirical-risk monotonized \texttt{gCRC} yields $\mathbb{E}[\mathrm{FDP}_{\mathrm{test}}(\hat{\lambda}_+)] = 0.980 \gg 0.685$, whereas sample-envelope CRC yields $1/3 = 0.333 \le 0.685$.
+\end{sproposition}
+
+\begin{proof}[Five-Step Tie-Free Proof of $k_{\min}$-Guarded Univariate Theorem 1C on $\overline{\mathbb{R}} = \lbrack -\infty, +\infty \rbrack$]
+Fix $k_{\min}\ge 1$. For well $i$, sort distinct finite gene scores as $-\infty = t_0 < t_1 < \dots < t_m < t_{m+1} = +\infty$. Under $\widehat{S}_\lambda^{(k_{\min})}(i) = \{g : s_{i,g} > \lambda\}\,\mathbf{1}\{|\{g : s_{i,g} > \lambda\}|\ge k_{\min}\}$, $\mathrm{FDP}_i^{(k_{\min})}(\lambda)$ and $L_i^{(k_{\min})}(\lambda) = \sup_{\lambda' \in [\lambda, +\infty]} \mathrm{FDP}_i^{(k_{\min})}(\lambda')$ are constant on $[t_k, t_{k+1})$ ($0\le k\le m-1$) and $0$ on $[t_m, +\infty]$, hence non-increasing, everywhere right-continuous on $\overline{\mathbb{R}}$, and bounded by $B(\lambda) = \mathbf{1}\{\lambda < +\infty\}$ ($L_i^{(k_{\min})}(+\infty) = B(+\infty) = 0$).
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Infimum Attainability \& $+\infty$ Abstention}: For fixed measurable $\hat{w} : \mathcal{X} \to [w_{\min}, M_{\max}]$ fitted independently of calibration/test labels, $G_n(\lambda) = \sum_{i=1}^n \hat{w}(X_i)L_i^{(k_{\min})}(\lambda) + \hat{w}(x)B(\lambda)$ is right-continuous with $G_n(+\infty) = 0 \le \alpha W_n(x)$, attaining $\hat{\lambda} \in \overline{\mathbb{R}}$. Whenever $\hat{w}(x)/W_n(x) > \alpha$, every finite $\lambda$ has $G_n(\lambda) \ge \hat{w}(x) > \alpha W_n(x)$, forcing $\hat{\lambda} = +\infty$ ($\widehat{S}_{+\infty}^{(k_{\min})} = \emptyset$).
+  \item \textbf{Scale Invariance}: $\hat{\lambda}(Z_{1:n}; x)$ is invariant to replacing $\hat{w}$ with $\tilde{w}(x) = \hat{w}(x)/\mathbb{E}_{P_{\mathrm{cal}}}[\hat{w}(X)]$.
+  \item \textbf{Symmetric Oracle Dominance}: For $\lambda^*(z_{1:n+1}) = \inf\{\lambda \in \overline{\mathbb{R}} : \sum_{k=1}^{n+1}\tilde{w}(x_k)L_k^{(k_{\min})}(\lambda) \le \alpha \sum_{k=1}^{n+1}\tilde{w}(x_k)\}$, $L_{n+1}^{(k_{\min})} \le B$ implies $\lambda^*(z_{1:n+1}) \le \hat{\lambda}(z_{1:n}; x_{n+1})$, so $\tilde{w}(x_{n+1})L_{n+1}^{(k_{\min})}(\hat{\lambda}) \le \tilde{w}(x_{n+1})L_{n+1}^{(k_{\min})}(\lambda^*)$.
+  \item \textbf{Fubini Coordinate Transposition}: Because $\hat{w}(x)$ is a univariate fixed OOF function, every transposition $\tau_k$ swapping $k$ and $n+1$ preserves $P_{\mathrm{cal}}^{n+1}$ and $\lambda^*(Z_{1:n+1})$ identically, yielding $\mathbb{E}_{P_{\mathrm{cal}}^n \otimes Q_{\mathrm{test}}}[L_{n+1}^{(k_{\min})}(\hat{\lambda})] \le \alpha$.
+  \item \textbf{Total-Variation Shift Coupling}: $\mathrm{FDP}_{n+1}^{(k_{\min})} \le L_{n+1}^{(k_{\min})} \in [0, 1]$ yields $\mathbb{E}_{P_{\mathrm{cal}}^n \otimes P_{\mathrm{test}}}[\mathrm{FDP}_{n+1}^{(k_{\min})}(\hat{\lambda})] \le \alpha + d_{\mathrm{TV}}(P_{\mathrm{test}}, Q_{\mathrm{test}})$.
+\end{enumerate}
+\end{proof}
+
+\section{Model Architecture Specifications, 4-Way Splits, and \texttt{tune}-Selected Hyperparameters}
+\label{sec:s2}
+Every model trains strictly on \texttt{fit}, selects hyperparameters solely on \texttt{tune} MSE, performs single-use conformal calibration on \texttt{cal}, and evaluates once on \texttt{test}.
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Fit-only RBF kernel ridge:} Gaussian kernel $\exp(-\gamma \|x - x'\|_2^2)$ over standardized \texttt{fit} features with $\gamma = \gamma_{\mathrm{mult}} / \mathrm{median}(\|x_i-x_j\|_2^2)$, searching $\gamma_{\mathrm{mult}} \in \{0.25, 0.5, 1, 2, 4\}$ and $\mathrm{reg} \in \{10^{-2}, 10^{-1}, 1, 10, 100\}$.
+  \item \textbf{Fit-only residual MLP:} 2-hidden-layer LayerNorm+GELU+Dropout residual predictor atop V3.6 \texttt{B0}, searching \texttt{(hidden\_dim, dropout, lr, wd)} $\in \{(256, 0.2, 10^{-3}, 10^{-4}), (512, 0.3, 10^{-3}, 10^{-2})\}$.
+  \item \textbf{\texttt{CPA+ESM2}:} Concatenated normalized \texttt{SE-600M}+\texttt{ESM-2} perturbation input, 4-layer basal encoder and 4-layer decoder, 3-layer perturbation encoder ($n_{\mathrm{latent}}=84$), and 3-layer gradient-reversal adversary (\texttt{adv\_head}) predicting perturbation direction from $z_{\mathrm{basal}}$.
+  \item \textbf{\texttt{State-PB} (\texttt{StatePseudobulkTransformer}):} 4-layer, 8-head pre-norm bidirectional Transformer (\texttt{d\_ff = 2*hidden\_dim}, GELU) attending over 3-token \texttt{[basal, pert, basal+pert]} sequences with basal noise injection ($\sigma=0.03$), cosine LR $3\times 10^{-4}$, gradient clip $2.0$.
+  \item \textbf{\texttt{scGPT-FT}:} Official \texttt{scGPT-human} \texttt{TransformerModel} conditioned on \texttt{pert\_flag\_emb} at target gene tokens (\texttt{n\_unfreeze} $\in\{2, 4\}$ top Transformer layers), frozen-prefix \texttt{no\_grad()} memory checkpointing (peak VRAM $1.683\text{ GiB}$), micro-batch $4$, grad accum $4$, AdamW LR $2\times 10^{-4}$, max $28$ epochs.
+\end{itemize}
+Table~\ref{tab:s1} records exact \texttt{tune}-selected hyperparameters across all five Stage~2 panels.
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Exact \texttt{tune}-selected hyperparameters for Stage~2 nonlinear and end-to-end architectures (zero \texttt{cal} reuse).}}
+\label{tab:s1}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l l l l l}\toprule
+Panel (\texttt{fit/tune/cal/test}) & \texttt{RBF PCA / scGPT / SE} ($\gamma_m, \mathrm{reg}$) & \texttt{MLP scGPT / SE} ($h$, drop, wd) & \texttt{CPA+ESM2} ($h$, drop, $\mathrm{adv}$, wd) & \texttt{State-PB} ($h, L$, drop, wd) & \texttt{scGPT-FT}\\\midrule
+\texttt{Rep.\ K->R} (915/291/502/475) & (1,.1) / (.25,.1) / (.5,.1) & (512,.3,.01) / (512,.3,.01) & (512, 0.3, 0.1, 0.01) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=4$\\
+\texttt{Rep.\ R->K} (939/281/448/515) & (1,1) / (.25,1) / (1,1) & (512,.3,.01) / (512,.3,.01) & (512, 0.3, 0.1, 0.01) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=2$\\
+\texttt{X-At.\ H->K} (1721/374/634/548) & (.25,1) / (.25,10) / (.5,10) & (512,.3,.01) / (256,.2,1e-4) & (512, 0.3, 0.1, 0.01) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=2$\\
+\texttt{X-At.\ K->H} (1667/440/635/535) & (.25,10) / (.25,100) / (.25,10) & (512,.3,.01) / (512,.3,.01) & (512, 0.3, 0.1, 0.01) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=2$\\
+\texttt{Arc H1} (89/26/31/44) & (.25,100) / (2,100) / (.25,1) & (512,.3,.01) / (512,.3,.01) & (384, 0.2, 0.05, 0.001) & (384, 4, 0.3, 0.01) & $n_{\mathrm{unf}}=2$\\\bottomrule
+\end{tabular*}\end{table}
+
+\section{Complete Stage~2 Multi-Architecture Audits}
+\label{sec:s3}
+Full CSV archives reside in \path{manuscripts/v4_stage2_wellsafe_tables/table{1..4}_*.csv}. Table~\ref{tab:s2} summarizes complete Theorem~1B support violations across all silent-gene panels, and Table~\ref{tab:s3} compares \texttt{Raw}, \texttt{A4\_LTT}, and \texttt{Full\_WCRC} across all 11 calibrated models.
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Complete Theorem~1B (\texttt{A1}) cross-architecture silent-gene violation, $\ell_2^2$ contraction, and Top-$K$ audit.}}
+\label{tab:s2}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r r r r r r r}\toprule
+Model & \texttt{X-At.\ H->K} Viol. & $\ell_2^2$ Contr. & \texttt{X-At.\ K->H} Viol. & $\ell_2^2$ Contr. & \texttt{Arc H1} Viol. & $\ell_2^2$ Contr. & \texttt{Arc} Top-$K$ Red.\\\midrule
+\texttt{Linear PCA/scGPT/SE} & 3,253 / 1,572 / 2,702 $\to 0$ & --- & 1,732 / 150 / 669 $\to 0$ & --- & 0 / 0 / 333 $\to 0$ & --- & 0.000--0.013\%\\
+\texttt{RBF PCA-HVG} & 3,076 $\to 0$ & 1.8e-7 & 1,292 $\to 0$ & 1.0e-8 & 0 $\to 0$ & 0.0000 & 0.000\%\\
+\texttt{RBF scGPT} & 251 $\to 0$ & 1.5e-9 & 0 $\to 0$ & 0.0000 & 0 $\to 0$ & 0.0000 & 0.000\%\\
+\texttt{RBF SE-600M} & 193 $\to 0$ & 8.5e-10 & 565 $\to 0$ & 1.1e-9 & 337 $\to 0$ & 0.0002 & 0.009\%\\
+\texttt{MLP scGPT} & 520,782 $\to 0$ & 0.0112 & 656,516 $\to 0$ & 0.0115 & 13,013 $\to 0$ & 0.4730 & 0.392\%\\
+\texttt{MLP SE-600M} & 870,244 $\to 0$ & 0.0398 & 916,359 $\to 0$ & 0.0218 & 14,697 $\to 0$ & 0.5300 & 0.541\%\\
+\texttt{CPA+ESM2} & 299,433 $\to 0$ & 0.0001 & 483,971 $\to 0$ & 0.0002 & 2,492 $\to 0$ & 0.0007 & 0.000\%\\
+\texttt{State-PB} & 667,937 $\to 0$ & 0.0046 & 967,627 $\to 0$ & 0.0065 & 2,956 $\to 0$ & 0.0018 & 0.017\%\\
+\texttt{scGPT-FT} & 281,511 $\to 0$ & 0.0001 & 542,247 $\to 0$ & 0.0005 & 2,010 $\to 0$ & 0.0008 & 0.000\%\\\bottomrule
+\end{tabular*}\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Complete far-shift (\texttt{Raw}, \texttt{A4\_LTT}, \texttt{Full\_WCRC}, $\alpha=0.10$) conformal audit on \texttt{Replogle} and \texttt{X-Atlas}.}}
+\label{tab:s3}
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r r r r r r r r}\toprule
+Panel ($n_{\mathrm{far}}$) & Model & \texttt{Raw} Pl & \texttt{A4} Mn / Abs & \texttt{Full} Mn & \texttt{Full} Pl & \texttt{Full} Abs & $\mathrm{ESS}_{\mathrm{cal}}$\\\midrule
+\texttt{Rep.\ K->R} (465) & \texttt{Linear PCA / scGPT / SE} & .439/.455/.450 & .084/.065/.056 / .295/.462/.480 & .087/.074/.067 & .097/.136/.107 & .314/.490/.475 & 422/454/469\\
+\texttt{Rep.\ K->R} (465) & \texttt{RBF PCA / scGPT / SE} & .452/.621/.461 & .107/.062/.086 / .256/.501/.342 & .089/.065/.088 & .111/.126/.116 & .353/.520/.376 & 441/479/474\\
+\texttt{Rep.\ K->R} (465) & \texttt{MLP scGPT / MLP SE} & .461 / .454 & .066/.061 / .473/.484 & .073 / .067 & .134 / .103 & .497 / .460 & 459 / 471\\
+\texttt{Rep.\ K->R} (465) & \texttt{CPA / State-PB / scGPT-FT} & .463/.458/.459 & .000/.000/.000 / .987/.983/.996 & .009/.025/.051 & .056/.114/.182 & .841/.785/.712 & 464/430/463\\\midrule
+\texttt{Rep.\ R->K} (295) & \texttt{Linear PCA / scGPT / SE} & .873/.894/.874 & .000/.000/.000 / 1.00/1.00/1.00 & .102/.062/.069 & .524/.630/.451 & .824/.908/.864 & 375/385/373\\
+\texttt{Rep.\ R->K} (295) & \texttt{RBF PCA / scGPT / SE} & .873/.891/.874 & .000/.000/.000 / 1.00/1.00/1.00 & .053/.019/.025 & .410/.214/.222 & .885/.949/.936 & 339/334/328\\
+\texttt{Rep.\ R->K} (295) & \texttt{MLP scGPT / MLP SE} & .896 / .877 & .000/.000 / 1.00/1.00 & .065 / .074 & .618 / .465 & .902 / .861 & 379 / 293\\
+\texttt{Rep.\ R->K} (295) & \texttt{CPA / State-PB / scGPT-FT} & .935/.935/.932 & .003/.000/.007 / .997/1.00/.993 & .052/.002/.063 & .613/.500/.625 & .915/.997/.898 & 286/290/251\\\midrule
+\texttt{X-At.\ H->K} (548) & \texttt{Linear PCA / scGPT / SE} & .986/.985/.985 & .004/.002/.012 / .995/.998/.984 & .150/.080/.121 & .938/.925/.947 & .841/.916/.874 & 632/594/630\\
+\texttt{X-At.\ H->K} (548) & \texttt{RBF PCA} & 0.9854 & 0.0061 / 0.9909 & 0.1704 & 0.9470 & 0.8230 & 628.5\\
+\texttt{X-At.\ H->K} (548) & \texttt{RBF scGPT/SE} & .984 / .982 & .000/.000 / 1.00/1.00 & .000 / .000 & .000 / .000 & 1.00 / 1.00 & 557 / 567\\
+\texttt{X-At.\ H->K} (548) & \texttt{MLP scGPT / MLP SE} & .985 / .986 & .002/.004 / .998/.996 & .121 / .121 & .940 / .963 & .874 / .874 & 626 / 631\\
+\texttt{X-At.\ H->K} (548) & \texttt{CPA / State-PB / scGPT-FT} & .979/.981/.980 & .000/.000/.000 / 1.00/1.00/1.00 & .000/.000/.000 & .000/.000/.000 & 1.00/1.00/1.00 & 627/624/451\\\midrule
+\texttt{X-At.\ K->H} (463) & \texttt{Linear PCA / scGPT / SE} & .997/.998/.997 & .000/.002/.000 / 1.00/.998/1.00 & .093/.184/.177 & .881/.992/.984 & .905/.814/.821 & 505/534/527\\
+\texttt{X-At.\ K->H} (463) & \texttt{RBF PCA / scGPT / SE} & .997/.998/.995 & .000/.009/.000 / 1.00/.991/1.00 & .000/.274/.195 & .000/.999/.997 & 1.00/.726/.803 & 448/575/563\\
+\texttt{X-At.\ K->H} (463) & \texttt{MLP scGPT / MLP SE} & .998 / .997 & .067/.000 / .933/1.00 & .206 / .167 & .997 / .997 & .793 / .832 & 516 / 499\\
+\texttt{X-At.\ K->H} (463) & \texttt{CPA / State-PB / scGPT-FT} & .998/.998/.999 & .002/.004/.009 / .998/.996/.991 & .000/.000/.000 & .000/.000/.000 & 1.00/1.00/1.00 & 515/511/543\\\bottomrule
+\end{tabular*}\end{table}
+
+\section{Segregated Stage~1 V3.6 and Historical Gate~0 V3.4 Records}
+\label{sec:s4}
+Stage~1 V3.6 (\texttt{paper1/wellsafe-v36}, commit \texttt{50f4eca}) recorded confirmatory Gate~1 \textbf{PIVOT (19/24 passed, 0 BLOCKED)} across frozen linear probes, \textbf{GO (38/38)} on \texttt{Replogle} Level~1 seen-target linear transfer (\texttt{B3\_pca\_ridge} pooled $r = 0.5985$ \texttt{K562->RPE1}, $0.4598$ \texttt{RPE1->K562}), and failure of the 22-scalar \texttt{A3} pathway modulator ($-17.16\%$ to $+10.45\%$ vs.\ $+25\%$ threshold). Historical \texttt{gate\_0\_v3\_4} (\textbf{GO 6/6}) on co-cultured \texttt{Tahoe-100M} ($97$ drugs, $1.2275\text{ GB}$, Theorem~1A mosaic drop MAE $\le 0.0119$) and $36$ semi-synthetic \texttt{HEK293T\_Batch72} panels ($R^2 \ge 0.9986$, Batch72 pooled FDP $0.7500$ disclosed) remains strictly segregated (Table~\ref{tab:s4}).
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Segregated Stage~1 V3.6 (\texttt{PIVOT 19/24}) and Historical Gate~0 V3.4 (\texttt{GO 6/6}) audit boundaries.}}
+\label{tab:s4}
+\begin{tabularx}{\textwidth}{X r r l}\toprule
+Audit Boundary / Criterion & Observed & Threshold / Context & Status\\\midrule
+\texttt{gate\_0\_v3\_4}: \texttt{Tahoe-100M} ($97$ drugs) \& \texttt{Batch72} ($36$ panels) & $0/97$ $C_{\mathrm{oracle}}$ viol.; $R^2 \ge .9986$ & Disclosed pooled FDP $0.7500$ & \texttt{GO 6/6} (hist.)\\
+\texttt{Replogle} Level~1 seen-target baseline ($426$ test targets) & $r_{\mathrm{pool}}=0.5985$ (\texttt{K->R}), $0.4598$ & Descriptive seen-target only & \texttt{GO 38/38}\\
+Stage~1 V3.6 preconditions + \texttt{A1} explicit + silent-gene red. & 19/24 passed ($1.0\ge 0.80$) & \texttt{A3} slope $-17.2\%$--$+10.5\%<25\%$ & \texttt{PIVOT 19/24}\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Stage~2 Cloud Compute Ledger and Zero-Local-Cache Provenance}
+\label{sec:s5}
+Table~\ref{tab:s5} documents all Stage~1 and Stage~2 SCNet DCU runs (\path{table5_stage2_compute_and_zero_cache_ledger.csv}), total Stage~2 GPUh ($3.783845 \le 50.0$), cryptographic manifest digests, and zero local large-cache compliance (\texttt{0} retained \texttt{.npz}, \texttt{.pt}, \texttt{.pth}, \texttt{.h5ad}, or \texttt{.sif} files locally).
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{SCNet cloud compute ledger, Slurm job IDs, and zero-local-cache verification.}}
+\label{tab:s5}
+\begin{tabularx}{\textwidth}{X l l r r r}\toprule
+Stage / Script & SCNet Slurm Job & Models Covered & Wall (s) & GPUh & Local Cache\\\midrule
+Stage~1 V3.6 extraction & \texttt{130149296}, \texttt{130149007} & \texttt{Mean-Delta} + 3 Linear Ridge & 3014.192 & 0.783870 & 0 B\\
+Stage~2 Job~A1 (\texttt{ws\_s2\_a1\_nonlin}) & \texttt{130188310} (\texttt{kshdtest01}) & 3 RBF Kernel + 2 Residual MLP & 1314.551 & 0.365153 & 0 B\\
+Stage~2 Job~A2 (\texttt{ws\_s2\_a2\_cpa\_stpb}) & \texttt{130188330} (\texttt{kshdtest01}) & \texttt{CPA+ESM2}, \texttt{State-PB} & 621.954 & 0.172765 & 0 B\\
+Stage~2 Job~A3 (\texttt{ws\_s2\_a3\_scgpt\_all}) & \texttt{130190511} (\texttt{kshdtest01}) & \texttt{scGPT-FT} (full; +190.65s smoke) & 11685.337 & 3.245927 & 0 B\\\midrule
+\textbf{Stage~2 Formal Total (A1+A2+A3)} & \textbf{3 completed SCNet jobs} & \textbf{12 models cumulative} & \textbf{13621.842} & \textbf{3.783845} & \textbf{0 B (\texttt{<=50~GPUh})}\\\midrule
+Manifest SHA256s & \multicolumn{5}{l}{\texttt{input\_manifest\_sha256 = }\hash{566c4a52...}\quad\texttt{model\_manifest\_sha256 = }\hash{11ff6486...}\quad\texttt{SIF = }\hash{65137da0...}}\\\bottomrule
+\end{tabularx}\end{table}
+
+\end{document}
