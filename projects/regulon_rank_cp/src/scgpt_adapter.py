@@ -8,6 +8,7 @@ and `wanglab/scGPT-human` (`a24c237737a40f3720f75abb555489e9fe753be6`) weights.
 
 from __future__ import annotations
 
+import importlib.machinery
 import json
 import logging
 import sys
@@ -25,15 +26,18 @@ def _import_scgpt_transformer(scgpt_repo: Path):
         raise FileNotFoundError(f"Official scGPT package dir not found: {scgpt_pkg_dir}")
     pkg = types.ModuleType("scgpt")
     pkg.__path__ = [str(scgpt_pkg_dir)]
+    pkg.__spec__ = importlib.machinery.ModuleSpec("scgpt", None, is_package=True)
     pkg.logger = logging.getLogger("scGPT")
     sys.modules["scgpt"] = pkg
     mpkg = types.ModuleType("scgpt.model")
     mpkg.__path__ = [str(scgpt_pkg_dir / "model")]
+    mpkg.__spec__ = importlib.machinery.ModuleSpec("scgpt.model", None, is_package=True)
     sys.modules["scgpt.model"] = mpkg
     try:
         import tqdm  # noqa: F401
     except ImportError:
         tqdm_mod = types.ModuleType("tqdm")
+        tqdm_mod.__spec__ = importlib.machinery.ModuleSpec("tqdm", None)
         tqdm_mod.trange = range
         tqdm_mod.tqdm = lambda iterable=None, *a, **kw: iterable
         sys.modules["tqdm"] = tqdm_mod
