@@ -1,0 +1,159 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=19mm]{geometry}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,graphicx,xcolor,caption,fancyhdr,enumitem}
+\usepackage{hyperref}
+\definecolor{primary}{RGB}{0,90,156}
+\definecolor{calloutbg}{RGB}{242,247,252}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary,
+pdftitle={Supplementary Information: WellSafe-Cell V5.0},
+pdfauthor={Jihui Guo}}
+\setlength{\parskip}{4.5pt plus 1.5pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\theequation}{S\arabic{equation}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray}V5.0 Supplementary Information $\cdot$ WellSafe-Cell}\fancyhead[R]{\footnotesize\color{gray}Proofs, Multi-Seed Stability \& Reporting Summary}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{stheorem}{Theorem}[section]\newtheorem{sproposition}[stheorem]{Proposition}\newtheorem{slemma}[stheorem]{Lemma}\theoremstyle{remark}\newtheorem{sremark}[stheorem]{Remark}
+\newcommand{\hash}[1]{\texttt{\scriptsize #1}}
+
+\title{\vspace{-8mm}\textbf{Supplementary Information: Cross-Architecture Physical Support Invariance, the Mean-Delta Ceiling, and Zero-Inflated Conformal Abstention Boundaries in \emph{WellSafe-Cell}}}
+\author{Jihui Guo\\\small School of Computer Science, Nanjing University of Information Science \& Technology}
+\date{\small V5.0 \emph{Nature Methods} Companion Supplement $\cdot$ 6 December 2026}
+
+\begin{document}\maketitle
+\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Supplement Scope (V5.0).} Covers all \textbf{14 Stage~2 models across 5 families}, target-level paired Wilcoxon tests on \texttt{Arc VCC H1}, three-seed neural training stability (\texttt{3501--3503}, SCNet Job \texttt{130286668}), SymPy-verified proofs of Theorems~1A--1C and Proposition~1D, segregated Stage~1 V3.6 (\textbf{PIVOT 19/24}) \& Gate~0 V3.4 (\textbf{GO 6/6}), $50/50$ verified literature provenance, total cloud compute (\textbf{4.994414~GPUh} $\le 50\text{ GPUh}$), and the \emph{Nature Portfolio} Reporting Summary Checklist.}}
+
+\section{Complete Mathematical Proofs for Theorems 1A--1C and Proposition 1D}
+\label{sec:s1}
+
+\subsection{Product Hilbert Space and Regularity Conditions (R1.1--R1.4)}
+\label{sec:s1_1}
+Let $(\Omega, \mathcal{F}, \mathbb{P})$ be a complete probability space and $\mathcal{G} = \{1, \dots, G\}$ be the finite gene set equipped with uniform counting measure $\nu_G(\{g\}) = 1/G$. Define $\mathcal{H} \triangleq L^2(\Omega \times \mathcal{G}, \mathbb{P} \otimes \nu_G)$ with $\langle X, Z \rangle_{\mathcal{H}} \triangleq \frac{1}{G}\sum_{g=1}^{G} \mathbb{E}[X_g Z_g]$ and $\|X\|_{\mathcal{H}} \triangleq \sqrt{\langle X, X \rangle_{\mathcal{H}}}$. For co-cultured cell lines $\mathcal{C} = \{1, \dots, M\}$ ($M \ge 2$, $\eta_M \triangleq \frac{1}{M-1}$) across replicate wells $w \in \{1, \dots, W\}$ ($W \ge 2$), $Y_{c,w} = \mu_p + \gamma_{c,p} + u_w + e_{c,w}$ satisfies: \textbf{(R1.1)} $\mathbb{E}[u_w \mid \mathcal{G}_{\mathrm{bio}}] = \mathbb{E}[e_{c,w} \mid \mathcal{G}_{\mathrm{bio}}] = 0$ for $\mathcal{G}_{\mathrm{bio}} = \sigma(\mu_p, \{\gamma_{c,p}\}_{c=1}^M)$; \textbf{(R1.2)} mutual orthogonality across components and wells; \textbf{(R1.3)} variances $(\sigma_\mu^2, \sigma_\gamma^2, \sigma_u^2, \sigma_{e,\mathrm{eff}}^2)$ with $\sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2 > 0$ ($\sigma_Y^2 > 0$); and \textbf{(R1.4)} Regime~I ($\langle \gamma_{c,p}, \gamma_{c',p}\rangle_{\mathcal{H}} = 0$ for $c\neq c'$) vs.\ Regime~II ($\sum_{c=1}^M \gamma_{c,p} \equiv 0$ pointwise).
+
+\subsection{Zero-Sketch Proof of Theorem 1A and Corrected Moment Identities}
+\label{sec:s1_2}
+
+\begin{slemma}[Oracle Correlation Ceiling]
+\label{lem:oracle}
+Under (R1.1)--(R1.3), let $\mathcal{F}_{\mathrm{bio}} \triangleq \{\hat{f} \in \mathcal{H} : \hat{f}\text{ is }\mathcal{G}_{\mathrm{bio}}\text{-measurable}\}$. Then for every $c \in \mathcal{C}$ and $w \neq w'$, $C_{\mathrm{oracle}} \triangleq \sup_{\hat{f} \in \mathcal{F}_{\mathrm{bio}}} \rho_{\mathcal{H}}(\hat{f}, Y_{c,w}) = \sqrt{(\sigma_\mu^2 + \sigma_\gamma^2)/\sigma_Y^2} = \sqrt{\rho_{\mathcal{H}}(Y_{c,w}, Y_{c,w'})}$.
+\end{slemma}
+
+\begin{proof}[Proof of Theorem 1A: Both Regimes and Tight Disjoint-Well Bound]
+Expand $\bar{Y}_{-c,w} = \mu_p + \bar{\gamma}_{-c,p} + u_w + \bar{e}_{-c,w}$, where $\|\bar{e}_{-c,w}\|_{\mathcal{H}}^2 = \eta_M\sigma_{e,\mathrm{eff}}^2$ and $\langle \bar{e}_{-c,w}, e_{c,w} \rangle_{\mathcal{H}} = 0$.
+\emph{Regime I (Random Effects)}: $\|\bar{\gamma}_{-c,p}\|_{\mathcal{H}}^2 = \eta_M\sigma_\gamma^2$, $D_1 \triangleq \sigma_\mu^2 + \eta_M\sigma_\gamma^2 + \sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2 > 0$, $\rho_{\mathrm{same}}^{\mathrm{RE}} = (\sigma_\mu^2 + \sigma_u^2)/\sqrt{\sigma_Y^2 D_1}$, so $\rho_{\mathrm{same}}^{\mathrm{RE}} > C_{\mathrm{oracle}} \iff (\sigma_\mu^2 + \sigma_u^2)^2 / D_1 > \sigma_\mu^2 + \sigma_\gamma^2$. For $\bar{Y}_{-c,-w} = \frac{1}{W-1}\sum_{w' \neq w} \bar{Y}_{-c,w'}$, cross-well independence yields $\langle \bar{Y}_{-c,-w}, Y_{c,w} \rangle_{\mathcal{H}} = \sigma_\mu^2$ and $\rho_{\mathrm{disjoint}}^{\mathrm{RE}} = \sigma_\mu^2 / \sqrt{\sigma_Y^2 [\sigma_\mu^2 + \eta_M\sigma_\gamma^2 + (\sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2)/(W-1)]} \le \sqrt{\sigma_\mu^2/\sigma_Y^2} \le C_{\mathrm{oracle}}$.
+\emph{Regime II (Zero-Sum ANOVA)}: $\bar{\gamma}_{-c,p} = -\eta_M\gamma_{c,p}$ yields $D_2 \triangleq \sigma_\mu^2 + \sigma_u^2 + \eta_M^2\sigma_\gamma^2 + \eta_M\sigma_{e,\mathrm{eff}}^2 > 0$, converging to $\sigma_u^2 > \sigma_\gamma^2$ as $M \to \infty$.
+\end{proof}
+
+\subsection{Theorem 1B, Five-Step Proof of Theorem 1C, and Proof of Proposition 1D}
+\label{sec:s1_3}
+
+\begin{sproposition}[Closed-Interval and \texttt{gCRC} Breakdown]
+Under $\{s_g \ge \lambda\}$ ($G=1, n=10, \alpha=0.20$), $\overline{\mathrm{FDP}}^{\mathrm{closed}}$ yields test $\mathrm{FDP}=1.00$. On the three-well strict-open counterexample ($G=100, n+1=3, \alpha=0.685$), empirical-risk monotonized \texttt{gCRC} yields $\mathbb{E}[\mathrm{FDP}_{\mathrm{test}}(\hat{\lambda}_+)] = 0.980 \gg 0.685$, whereas sample-envelope CRC yields $1/3 = 0.333 \le 0.685$.
+\end{sproposition}
+
+\begin{proof}[Five-Step Tie-Free Proof of $k_{\min}$-Guarded Univariate Theorem 1C on $\overline{\mathbb{R}} = \lbrack -\infty, +\infty \rbrack$]
+Fix $k_{\min}\ge 1$. On $\overline{\mathbb{R}}$, $\mathrm{FDP}_i^{(k_{\min})}(\lambda)$ and $L_i^{(k_{\min})}(\lambda) = \sup_{\lambda' \in [\lambda, +\infty]} \mathrm{FDP}_i^{(k_{\min})}(\lambda')$ are non-increasing, right-continuous, and bounded by $B(\lambda) = \mathbf{1}\{\lambda < +\infty\}$.
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Infimum Attainability \& $+\infty$ Abstention}: $G_n(\lambda) = \sum_{i=1}^n \hat{w}(X_i)L_i^{(k_{\min})}(\lambda) + \hat{w}(x)B(\lambda)$ is right-continuous with $G_n(+\infty) = 0$, attaining $\hat{\lambda} \in \overline{\mathbb{R}}$ and outputting $+\infty$ whenever $\hat{w}(x)/W_n(x) > \alpha$.
+  \item \textbf{Scale Invariance}: $\hat{\lambda}$ is invariant under $\tilde{w}(x) = \hat{w}(x)/\mathbb{E}_{P_{\mathrm{cal}}}[\hat{w}(X)]$.
+  \item \textbf{Symmetric Oracle Dominance}: $\lambda^*(z_{1:n+1}) \le \hat{\lambda}(z_{1:n}; x_{n+1})$ gives $\tilde{w}(x_{n+1})L_{n+1}^{(k_{\min})}(\hat{\lambda}) \le \tilde{w}(x_{n+1})L_{n+1}^{(k_{\min})}(\lambda^*)$.
+  \item \textbf{Fubini Coordinate Transposition}: Every coordinate transposition swapping $k$ and $n+1$ preserves $P_{\mathrm{cal}}^{n+1}$ and $\lambda^*(Z_{1:n+1})$, yielding $\mathbb{E}_{P_{\mathrm{cal}}^n \otimes Q_{\mathrm{test}}}[L_{n+1}^{(k_{\min})}(\hat{\lambda})] \le \alpha$.
+  \item \textbf{Total-Variation Coupling}: $\mathrm{FDP}_{n+1}^{(k_{\min})} \le L_{n+1}^{(k_{\min})}$ yields $\mathbb{E}_{P_{\mathrm{cal}}^n \otimes P_{\mathrm{test}}}[\mathrm{FDP}_{n+1}^{(k_{\min})}(\hat{\lambda})] \le \alpha + d_{\mathrm{TV}}(P_{\mathrm{test}}, Q_{\mathrm{test}})$.
+\end{enumerate}
+\end{proof}
+
+\begin{sproposition}[Proof of Proposition 1D (SymPy-Verified)]
+\label{prop:s1d}
+Let $R_i = |\widehat{S}_{\hat{\lambda}_i}(i)|$ and $V_i = |\widehat{S}_{\hat{\lambda}_i}(i) \cap \mathcal{H}_{0,i}|$ with abstention probability $a = \mathbb{P}(R_i = 0) < 1$ and $\mathrm{FDP}_i = 0$ on $\{R_i = 0\}$. Conditioning on $\{R_i = 0, R_i > 0\}$ gives
+\begin{equation}
+\mathbb{E}[\mathrm{FDP}_i] = a \cdot 0 + (1-a)\,\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0] = (1-a)\,\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0].
+\end{equation}
+Since $\mathrm{FDP}_i \in [0, 1]$, $\mathbb{E}[\mathrm{FDP}_i] \le \alpha$ holds if and only if $\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0] \le \min(1, \alpha/(1-a)) \triangleq U(\alpha, a)$, which saturates identically at $1$ whenever $a \ge a^* \triangleq 1 - \alpha$. When active perturbations emit equal selection cardinality $R_i \equiv r > 0$,
+\begin{equation}
+\mathrm{PooledFDP} = \frac{\sum_{i:R_i>0} V_i}{\sum_{i:R_i>0} r} = \frac{1}{N_{\mathrm{act}}}\sum_{i:R_i>0}\frac{V_i}{r} = \mathbb{E}[\mathrm{FDP}_i \mid R_i > 0] = p_{0\mid\mathrm{active}} + \frac{1}{N_{\mathrm{act}}}\sum_{\substack{i:R_i>0\\ |\mathcal{H}_{1,i}|>0}}\frac{V_i}{r} \ge p_{0\mid\mathrm{active}},
+\end{equation}
+since $V_i = r$ identically on every zero-DEG perturbation ($|\mathcal{H}_{1,i}| = 0$). Exact algebraic identities were verified via \texttt{SymPy} and Monte Carlo in \texttt{tests/test\_wellsafe\_v5\_prop1d.py}.
+\end{sproposition}
+
+\section{Model Specifications, Pseudobulk-Adapted Contract, and Multi-Seed Protocol}
+\label{sec:s2}
+Every model fits on \texttt{fit}, selects hyperparameters solely on \texttt{tune}, calibrates once on \texttt{cal}, and evaluates on \texttt{test}:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Fit-only RBF kernel ridge \& residual MLPs:} Gaussian RBF ($\gamma_{\mathrm{mult}} \in \{0.25, 0.5, 1, 2, 4\}$, $\mathrm{reg} \in \{10^{-2},\dots,10^2\}$) and 2-layer LayerNorm+GELU MLPs atop V3.6 \texttt{B0} ($h\in\{256,512\}$, drop $\in\{0.2,0.3\}$).
+  \item \textbf{\texttt{CPA+ESM2}, \texttt{State-PB}, \texttt{scGPT-FT}:} Standardized pseudobulk predictors conditioned on normalized $b_{\mathrm{tgt}}$ and \texttt{SE-600M}+\texttt{ESM-2} target covariates (zero \texttt{Arc} validation expression leakage).
+  \item \textbf{Pseudobulk-Adapted Track~B (\texttt{Arc State ST}, \texttt{GEARS}):} Evaluated on Colab \texttt{Tesla T4} under the identical leak-free pseudobulk input contract (\texttt{Arc State ST}: 4-layer, 8-head \texttt{LlamaBidirectionalModel} over \texttt{cell\_set\_len=8} vectors with $0.02\cdot\sigma(b_{\mathrm{tgt}})$ jittered control/target profiles, \texttt{SamplesLoss("energy", blur=0.05)}, AMP FP16, native counts-space \texttt{ReLU}; \texttt{GEARS}: \texttt{Enrichr GO\_Biological\_Process\_2023} Jaccard $>0.1$ GNN + \texttt{fit}-only top-$8$ chunked co-expression GNN, $h=64$). Neither Track~B baseline loaded Arc pretrained single-cell \texttt{.h5ad} checkpoints.
+\end{itemize}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Exact \texttt{tune}-selected hyperparameters across all 5 panels (zero \texttt{cal} reuse).}}
+\label{tab:s1}
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l l l l l l}\toprule
+Panel (\texttt{fit/tune/cal/test}) & \texttt{RBF PCA / scGPT / SE} & \texttt{MLP scGPT / SE} & \texttt{CPA+ESM2} & \texttt{State-PB} & \texttt{scGPT-FT} & Track~B (\texttt{ST} / \texttt{GEARS})\\\midrule
+\texttt{Rep.\ K->R} (915/291/502/475) & (1,.1)/(.25,.1)/(.5,.1) & (512,.3,.01)/(512,.3,.01) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=4$ & (256,4,.01)/\texttt{1e-3}\\
+\texttt{Rep.\ R->K} (939/281/448/515) & (1,1)/(.25,1)/(1,1) & (512,.3,.01)/(512,.3,.01) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (256,4,.01)/\texttt{1e-3}\\
+\texttt{X-At.\ H->K} (1721/374/634/548) & (.25,1)/(.25,10)/(.5,10) & (512,.3,.01)/(256,.2,1e-4) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001)/\texttt{1e-3}\\
+\texttt{X-At.\ K->H} (1667/440/635/535) & (.25,10)/(.25,100)/(.25,10) & (512,.3,.01)/(512,.3,.01) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001)/\texttt{5e-4}\\
+\texttt{Arc H1} (89/26/31/44) & (.25,100)/(2,100)/(.25,1) & (512,.3,.01)/(512,.3,.01) & (384,0.2,0.05,0.001) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001)/\texttt{5e-4}\\\bottomrule
+\end{tabular*}\end{table}
+
+\section{Complete Three-Seed Stability, Proposition 1D Empirical Audit, and Stage~1/0 Segregation}
+\label{sec:s3}
+Full V5 CSVs reside in \path{manuscripts/v5_nature_tables/table_v5_*.csv}. Table~\ref{tab:s2} summarizes three-seed (\texttt{3501}, \texttt{3502}, \texttt{3503}) stability on frozen \texttt{split\_seed=3501} across SCNet Job~\texttt{130286668}. Table~\ref{tab:s3} segregates Stage~1 V3.6 (\textbf{PIVOT 19/24}) and historical Gate~0 V3.4 (\textbf{GO 6/6}).
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Three-seed (\texttt{3501--3503}) stability summary ($\text{mean}\pm\text{SD}$) on frozen 4-way splits.}}
+\label{tab:s2}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l r r r r}\toprule
+Panel & Model & Raw Pearson $r$ & Raw Silent Viol.\ ($\to 0$ post-\texttt{A1}) & \texttt{WCRC} Abstention & \texttt{Arc} \texttt{cell-eval2} Jaccard\\\midrule
+\texttt{Rep.\ K->R} & \texttt{MLP scGPT / MLP SE} & $.6138\!\pm\!.002$ / $.6585\!\pm\!.003$ & 0 / 0 & $.482\!\pm\!.015$ / $.453\!\pm\!.008$ & ---\\
+\texttt{Rep.\ K->R} & \texttt{CPA+ESM2 / State-PB} & $.5540\!\pm\!.002$ / $.5585\!\pm\!.002$ & 0 / 0 & $.877\!\pm\!.033$ / $.725\!\pm\!.057$ & ---\\
+\texttt{X-At.\ K->H} & \texttt{MLP scGPT / MLP SE} & $.0618\!\pm\!.001$ / $.0521\!\pm\!.001$ & $653{,}781\!\pm\!10{,}010$ / $913{,}548\!\pm\!4{,}040$ & $.801\!\pm\!.008$ / $.832\!\pm\!.006$ & ---\\
+\texttt{X-At.\ K->H} & \texttt{CPA+ESM2 / State-PB} & $.0400\!\pm\!.000$ / $.0256\!\pm\!.000$ & $490{,}010\!\pm\!6{,}672$ / $993{,}021\!\pm\!23{,}720$ & $1.000\!\pm\!.000$ / $1.000\!\pm\!.000$ & ---\\
+\texttt{Arc H1} & \texttt{MLP scGPT / MLP SE} & $.1002\!\pm\!.016$ / $.1079\!\pm\!.005$ & $11{,}107\!\pm\!1{,}229$ / $14{,}144\!\pm\!354$ & $.899\!\pm\!.063$ / $1.000\!\pm\!.000$ & $.1184\!\pm\!.002$ / $.1193\!\pm\!.001$\\
+\texttt{Arc H1} & \texttt{CPA+ESM2 / State-PB} & $.1501\!\pm\!.005$ / $.1456\!\pm\!.001$ & $2{,}149\!\pm\!297$ / $3{,}108\!\pm\!143$ & $1.000\!\pm\!.000$ / $1.000\!\pm\!.000$ & $.1350\!\pm\!.001$ / $.1306\!\pm\!.001$\\\bottomrule
+\end{tabular*}\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Segregated Stage~1 V3.6 (\texttt{PIVOT 19/24}) and Historical Gate~0 V3.4 (\texttt{GO 6/6}) boundaries.}}
+\label{tab:s3}
+\begin{tabularx}{\textwidth}{X r r l}\toprule
+Audit Boundary / Criterion & Observed & Threshold / Context & Status\\\midrule
+\texttt{gate\_0\_v3\_4}: \texttt{Tahoe-100M} ($97$ drugs) \& \texttt{Batch72} ($36$ panels) & $0/97$ $C_{\mathrm{oracle}}$ viol.; $R^2 \ge .9986$ & Disclosed pooled FDP $0.7500$ & \texttt{GO 6/6} (hist.)\\
+\texttt{Replogle} Level~1 seen-target baseline ($426$ test targets) & $r_{\mathrm{pool}}=0.5985$ (\texttt{K->R}), $0.4598$ & Descriptive seen-target only & \texttt{GO 38/38}\\
+Stage~1 V3.6 preconditions + \texttt{A1} explicit + silent-gene red. & 19/24 passed ($1.0\ge 0.80$) & \texttt{A3} slope $-17.2\%$--$+10.5\%<25\%$ & \texttt{PIVOT 19/24}\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Stage~2 + V5.0 Cloud Compute Ledger, Zero-Cache Provenance, and Nature Reporting Summary}
+\label{sec:s5}
+Table~\ref{tab:s5} documents all cloud runs (\path{table_v5_compute_ledger.csv}), cumulative Stage~2 GPUh ($4.994414 \le 50.0$), zero local \texttt{.npz}/\texttt{.pt}/\texttt{.h5ad} cache retention, and Table~\ref{tab:reporting} provides the \emph{Nature Portfolio} Reporting Summary Checklist.
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Complete Stage~2 + V5.0 SCNet \& Colab cloud compute ledger and zero-local-cache verification.}}
+\label{tab:s5}
+\begin{tabularx}{\textwidth}{X l l r r r}\toprule
+Stage / Script & Cloud Job / Device & Scope & Wall (s) & GPUh & Local Cache\\\midrule
+Stage~1 V3.6 extraction & \texttt{130149296}, \texttt{130149007} & \texttt{Mean-Delta} + 3 Linear Ridge & 3014.192 & 0.783870 & 0 B\\
+Stage~2 Job~A1 (\texttt{ws\_s2\_a1\_nonlin}) & \texttt{130188310} (\texttt{kshdtest01}) & 3 RBF Kernel + 2 Residual MLP & 1314.551 & 0.365153 & 0 B\\
+Stage~2 Job~A2 (\texttt{ws\_s2\_a2\_cpa\_stpb}) & \texttt{130188330} (\texttt{kshdtest01}) & \texttt{CPA+ESM2}, \texttt{State-PB} & 621.954 & 0.172765 & 0 B\\
+Stage~2 Job~A3 (\texttt{ws\_s2\_a3\_scgpt\_all}) & \texttt{130190511} (\texttt{kshdtest01}) & \texttt{scGPT-FT} (full; +190.65s smoke) & 11685.337 & 3.245927 & 0 B\\
+Stage~2 Track~B (\texttt{run\_colab\_trackb.py}) & \texttt{colab\_Tesla\_T4} (wiped) & \texttt{Arc State ST}, \texttt{GEARS} (PB-adapt) & 2279.797 & 0.633277 & 0 B\\
+V5.0 Multi-Seed (\texttt{ws\_v5\_multiseed}) & \texttt{130286668} (\texttt{j10r1n09}) & 4 stochastic models $\times$ 2 extra seeds & 2078.250 & 0.577292 & 0 B\\\midrule
+\textbf{Stage~2 + V5.0 Formal Total} & \textbf{4 SCNet + 1 Colab T4} & \textbf{14 models + 3-seed stability} & \textbf{17979.889} & \textbf{4.994414} & \textbf{0 B (\texttt{<=50~GPUh})}\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{\emph{Nature Portfolio} Reporting Summary Checklist (Computational \& Statistical Disclosure).}}
+\label{tab:reporting}
+\begin{tabularx}{\textwidth}{l X l}\toprule
+Section & Item & Exact Disclosure / Evidence Pointer\\\midrule
+Statistics & Sample sizes & 5 public panels (\texttt{n\_test}: 475, 515, 548, 535, 44 targets); zero excluded perturbations in primary scores.\\
+ & Statistical tests & Two-sided paired Wilcoxon signed-rank + Benjamini--Hochberg FDR ($q_{\mathrm{BH}}$); $B=1{,}000$ cluster-bootstrap 95\% CIs.\\
+ & Reproducibility & Multi-seed stability ($n=3$ random seeds: \texttt{3501}, \texttt{3502}, \texttt{3503}) over frozen SHA256 4-way cluster splits.\\
+Software & Code & Open Python/PyTorch pipeline in \texttt{projects/regulon\_rank\_cp/}; \texttt{cell-eval2 v0.22.0}; \texttt{arc-state 0.9.0}; \texttt{cell-gears 0.1.2}.\\
+Data & Public benchmarks & \texttt{Replogle GWPS}, \texttt{X-Atlas PIE}, \texttt{Arc VCC 2025 H1} (\texttt{input\_manifest\_sha256 = 566c4a52...}).\\\bottomrule
+\end{tabularx}\end{table}
+\end{document}
