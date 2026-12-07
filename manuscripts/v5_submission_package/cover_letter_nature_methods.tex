@@ -1,0 +1,53 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=15.5mm]{geometry}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor,fancyhdr,enumitem,microtype}
+\usepackage{hyperref}
+\definecolor{primary}{RGB}{0,90,156}
+\hypersetup{colorlinks=true,linkcolor=primary,urlcolor=primary,
+pdftitle={Cover Letter — WellSafe-Cell V5.0 (Nature Methods Analysis)},
+pdfauthor={Jihui Guo}}
+\setlength{\parskip}{3.5pt plus 0.5pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray}Cover Letter $\cdot$ \emph{Nature Methods} (Analysis)}
+\fancyhead[R]{\footnotesize\color{gray}WellSafe-Cell V5.0 $\cdot$ 6 December 2026}
+\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\noindent\textbf{Jihui Guo} $\cdot$ School of Computer Science, Nanjing University of Information Science \& Technology, Nanjing, China $\cdot$ 6 December 2026
+
+\vspace{1.5mm}
+\noindent\textbf{To: Senior Editor, \emph{Nature Methods}}\\
+\textbf{Manuscript Type:} Analysis\\
+\textbf{Title:} \emph{Cross-Architecture Physical Support Invariance, the Mean-Delta Ceiling, and Zero-Inflated Conformal Abstention Boundaries in Virtual-Cell Modeling}
+
+\vspace{2mm}
+\noindent Dear Senior Editor,
+
+\noindent We submit our Analysis manuscript, \emph{``Cross-Architecture Physical Support Invariance, the Mean-Delta Ceiling, and Zero-Inflated Conformal Abstention Boundaries in Virtual-Cell Modeling''} (\textbf{WellSafe-Cell V5.0}), for consideration in \emph{Nature Methods}.
+
+Recent landmark evaluations in \emph{Nature Methods} (Ahlmann-Eltze \emph{et al.}, 2025) and community benchmarks such as the Arc Institute Virtual Cell Challenge (\emph{Cell}, 2025) demonstrated that deep single-cell perturbation predictors often struggle to outperform simple linear or constant mean baselines. However, how architectural complexity, evaluation leakage, biological support constraints, training stochasticity, and finite-sample distribution-free calibration interact across modern virtual-cell model families has lacked a unified theoretical and empirical audit.
+
+In \textbf{WellSafe-Cell V5.0}, we enforce a strictly leak-free \textbf{4-way cluster-disjoint evaluation protocol} (\texttt{fit}/\texttt{tune}/\texttt{cal}/\texttt{test}) with zero calibration reuse and benchmark \textbf{14 architectures across 5 model families}---constant \texttt{Mean-Delta}, linear ridge probes (\texttt{PCA-HVG}, \texttt{scGPT}, \texttt{SE-600M}), fit-only Gaussian \texttt{RBF} kernel ridge and residual \texttt{MLP} heads, end-to-end neural decoders (\texttt{CPA+ESM2}, \texttt{State-PB}, \texttt{scGPT-FT}), and pseudobulk-adapted community predictors (\texttt{Arc State ST}, \texttt{GEARS})---across five cross-context Perturb-seq panels (\texttt{Replogle K562<->RPE1}, \texttt{X-Atlas PIE HCT116<->HEK293T}, and \texttt{Arc VCC 2025 H1}) under a fully audited cloud compute ledger ($4.994414\text{ GPUh} \le 50\text{ GPUh}$, \texttt{0 B} retained large caches). Our work makes four generalizable contributions:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Nonparametric paired resolution of the Mean-Delta ceiling (\texttt{Arc VCC 2025 H1}, 44 targets, official \texttt{cell-eval2 v0.22.0}):} Nonlinear \texttt{RBF SE-600M} significantly outperforms \texttt{Linear SE-600M} (paired Wilcoxon DE Jaccard $+0.0043$, $p=0.0164$, Benjamini--Hochberg $q_{\mathrm{BH}}=0.0301$), yet fails paired rank significance above \texttt{Mean-Delta} ($0.1491$ vs.\ $0.1388$, $+0.0103$ $[+0.0024,+0.0203]$, $p=0.0884$, $q_{\mathrm{BH}}=0.1389$). Crucially, all five parameterized stochastic neural architectures (\texttt{scGPT-FT}, \texttt{CPA+ESM2}, \texttt{State-PB}, \texttt{MLP SE-600M}, \texttt{MLP scGPT}) significantly \emph{underperform} both \texttt{Mean-Delta} and \texttt{Linear SE-600M} ($q_{\mathrm{BH}}\le 2.87\times 10^{-5}$).
+  \item \textbf{Three-seed neural training stability:} Training independent random initializations (seeds \texttt{3501}--\texttt{3503}) across all five panels on frozen cluster-disjoint splits confirms tight variance (\texttt{Arc VCC H1} \texttt{cell-eval2} Jaccard $\mathrm{SD}\le 0.0021$), ruling out optimization luck as an explanation for neural underperformance.
+  \item \textbf{Theorem~1B (\texttt{A1}) universal convex physical support invariance:} Unconstrained additive neural and graph-residual decoders predict up to $2{,}575{,}982$ (\texttt{GEARS}) and $967{,}627$ (\texttt{State-PB}) unphysical negative expression values on silent genes ($b_{\mathrm{tgt}}\le 0.05$) per panel. Parameter-free Euclidean projection $\mathcal{P}_{\ge -b_{\mathrm{tgt}}}$ eliminates \textbf{100\%} of violations across every architecture with guaranteed $\ell_2^2$ contraction and $\le 0.54\%$ Top-$K$ false-DEG change.
+  \item \textbf{Theorem~1C \& SymPy-verified Proposition~1D zero-inflated conformal abstention boundary:} Univariate out-of-fold weighted conformal risk control (\texttt{WCRC}, $\alpha=0.10$) suppresses pooled false discovery on high-SNR \texttt{Replogle} ($0.44\to 0.06\text{--}0.20$), yet exposes an exact boundary $U(\alpha,a)=\min(1,\alpha/(1-a))$ saturating vacuously at $a^*=1-\alpha=0.90$ on sparse \texttt{X-Atlas} screens with $38.0\%\text{--}48.9\%$ zero-DEG targets (empirical identity reconstruction $4.16\times 10^{-17}$ across all 65 calibrated audits).
+\end{enumerate}
+
+\textbf{Methodological Scope \& Open-Science Compliance:} We explicitly disclose that \texttt{CPA+ESM2}, \texttt{State-PB}, \texttt{Arc State ST}, and \texttt{GEARS} were evaluated as pseudobulk-adapted from-scratch baselines under the identical zero-leakage pseudobulk contract rather than loading Arc's native single-cell \texttt{.h5ad} checkpoints; paired Wilcoxon tests cover all 12 SCNet architectures, whereas Track~B is reported with marginal cluster-bootstrap CIs because temporary predictions were purged immediately post-scoring. All 50 references were independently verified against CrossRef/OpenAlex/arXiv, accompanied by a complete \emph{Nature Portfolio} Reporting Summary Checklist (Table~S5), panel-by-panel Source Data SHA256 index (\texttt{source\_data\_index\_v5.csv}), and deterministic \texttt{SymPy}/\texttt{pytest} verification suite.
+
+This manuscript is original, has not been published elsewhere, and is not under consideration by another journal. The author declares no competing financial or non-financial interests. Appropriate referee expertise includes single-cell Perturb-seq benchmarking and foundation-model evaluation, statistical conformal inference under distribution shift, and deep generative modeling of cellular perturbations.
+
+\noindent Thank you for your consideration.\\
+\noindent Sincerely, \textbf{Jihui Guo} (School of Computer Science, Nanjing University of Information Science \& Technology)
+
+\end{document}

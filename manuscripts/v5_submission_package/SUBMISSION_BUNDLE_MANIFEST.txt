@@ -1,0 +1,48 @@
+# WellSafe-Cell V5.0 — Nature Methods Submission Bundle Manifest
+Archive: WellSafe_Cell_V5_0_Nature_Methods_Submission.zip
+Archive Size (bytes): 1598651
+Archive SHA256: 2255890f69f766fe9740ec063c0b5aa9a1a27e49e9d39ac56b2c68ce4e583a2e
+Total Files: 40
+
+     Bytes  SHA256                                                            Archive Path
+----------  ----------------------------------------------------------------  ------------------------------------------------------------
+      3129  ad68520b9a26145a0f6491defbbf9554fb959511271355250c8957097e4840c3  00_README_UPLOAD_GUIDE.md
+      5373  54ed8eda03af420f9fb633072f7b8f6db454ab3bb4de0ed822fa9c0396991117  01_Manuscript/cover_letter_nature_methods.md
+    153433  261a216983b14f9fc2880fd6d3b3ddc52b70580d939d7a027daa5776058903a5  01_Manuscript/cover_letter_nature_methods.pdf
+    668537  f1fbf0b9aa25f14bddf1fe0bfe14b79a453bbe817ec6e61ec1415e362dac6676  01_Manuscript/wellsafe_cell_v5_0.pdf
+     47073  7ef585dfb37f284732b09e685c63992d113c030f35d424bd0a797e9567524688  01_Manuscript/wellsafe_cell_v5_0.tex
+    300702  00491a14688470c6a24d8efd64fd59fc6db32ecee0ed1a58757174bb8bc61785  02_Supplementary_Information/supplementary_wellsafe_v5_0.pdf
+     19724  9c452d9b188ebd8a1acb380376b3d0b46f4b85382d07990212dd40cfc58df4a8  02_Supplementary_Information/supplementary_wellsafe_v5_0.tex
+     48280  a12851bc1b44826cf7d2d10006305445e857f6d21a1ae993827b8f41e4b1e267  03_Figures_Vector/ED_Fig1_multiseed_stability.pdf
+     40872  337362ed61ee59b33208295cf16464069e6b34d4870389b82ebe2b1b6c2eb4cb  03_Figures_Vector/ED_Fig1_multiseed_stability.svg
+     74610  c3e3208e8e08d48d9b8ecc681d71d530d6311f68fdbcb73726a3095db1f2beda  03_Figures_Vector/ED_Fig2_paired_and_prop1d.pdf
+     65822  b8e57f07b69439df79e240dc7ee762fbc89703311222a74c0a6942cf04bd6da5  03_Figures_Vector/ED_Fig2_paired_and_prop1d.svg
+     78040  9e5da54cc7a9d3e6378d8ed7cabf9aa3a7de1a5ed4b85d4f24b6f60675fc32a5  03_Figures_Vector/Fig1_overview_schematic.pdf
+     53117  79adb229e137756efd2d746b5ed5e737aaa8931b19c805fcd7625432c155bcfa  03_Figures_Vector/Fig1_overview_schematic.svg
+     45958  011c1ff7c80775dea868ccc62a00b189e61aef8fb344c9625aa3ffaeabdef9f5  03_Figures_Vector/Fig2_cross_arch_performance.pdf
+    166128  011018f1b79b23085597ce9c78e9179bcf4fa3085337b84fed7a020dacf728fc  03_Figures_Vector/Fig2_cross_arch_performance.svg
+     40368  f8fcfd01486b4378be89f39c26303ea077afec21577555365c4d673ed59ec51a  03_Figures_Vector/Fig3_arc_cell_eval2_ci.pdf
+    119267  967dc7389c24ed4ad95ec92b7e96ffc4c51664198f41600d78b91f49010538bf  03_Figures_Vector/Fig3_arc_cell_eval2_ci.svg
+     60694  fd6031e51c25f4bf7f74ab011f76b589f216f4329ebbf4a5ab7154c4d4d1442d  03_Figures_Vector/Fig4_a1_and_wcrc_invariance.pdf
+     53564  d8218308c02275d6c6854e82f6d9c59b6b92cdcb7d693ce4d03aad879553dcb1  03_Figures_Vector/Fig4_a1_and_wcrc_invariance.svg
+      4718  593dc92469db1b8a5f7cd7c6bf2b8e910e6b9f751f348385362739711ae6f50f  04_Source_Data/source_data_index_v5.csv
+      4662  a10e63c4e7f43fab8e9ade89d9d2a5e7ecc659a46740c99f19148b7961fda8bf  04_Source_Data/source_data_index_v5.md
+     77230  1f0cb2e257e60c97b83718657dc40fc5c499c4c3bbfc379a53022052d2ed5ff8  04_Source_Data/stage2_json/stage2_arc_cell_eval2.json
+    128326  44f40a836cd4ed50d9d7a131507fcf431b35d76870da5ac8c97f2fb7d4e6e4d3  04_Source_Data/stage2_json/stage2_colab_trackb_metrics.json
+    127737  b0c60a13a547f81b51a54b8ad24e02822f4bb45f86566db6bdd9d8a746222ef4  04_Source_Data/stage2_json/stage2_cpa_state_pb_metrics.json
+     34948  dd8375d5a6206e3b29a2d9f263f59d8fa3c758fd66c9141e14d7712dd4943070  04_Source_Data/stage2_json/stage2_multiseed_stability.json
+    320845  77113fcb8ef40d4ff93ee73382064eba265a97975f7eac3b3f1689dc29f2aa17  04_Source_Data/stage2_json/stage2_nonlinear_heads_metrics.json
+     64055  830e06c17ccb49f738fe92338689b9b2a3d7aac5ab5782cc83047b44fad8ec78  04_Source_Data/stage2_json/stage2_scgpt_ft_metrics.json
+     96171  74b95baa60eb8249e7c8519cd39fc39cb11aac43c302c57beed9080a4aea705d  04_Source_Data/stage2_json/stage2_v5_paired_and_multiseed.json
+     30359  6172e6ccbcac575d6bf628cf8edd87b8d35ca0a279de718db71723b15add0c49  04_Source_Data/stage2_json/v5_verified_references.json
+      6435  cc687fc308dbdbf49e4acc31b02690036c11c35c9b818ed5286ea269b75b7427  04_Source_Data/stage2_json/wellsafe_stage2_multimodel_summary.json
+     20832  14e40f7f584a4d91d8e39ce01c90f0672b5800f5809562288af2520aa586ed12  04_Source_Data/v4_stage2_wellsafe_tables/table1_stage2_5panel_cross_arch_leaderboard.csv
+      5488  bb3314f875b8c28ac8df90b680182a9078fa1baf2b50a9d46f5c966978e5a2fc  04_Source_Data/v4_stage2_wellsafe_tables/table2_stage2_arc_vcc_cell_eval2_vs_meandelta.csv
+     10553  3c24c7a63e422575a1b37f547ac524fa57091d8e84b97e6e5caff1c5e26f3ded  04_Source_Data/v4_stage2_wellsafe_tables/table3_stage2_theorem1b_a1_cross_arch_invariance.csv
+     62753  ca7add8aeff4399bda397a5efb88efa635cc2534b4eaee8e344b1fe2be7605ed  04_Source_Data/v4_stage2_wellsafe_tables/table4_stage2_theorem1c_wcrc_cross_arch_audit.csv
+       954  82c6c9d8848bb491ceec6e30250479b4d7891f8ec54675a1531683b051ddf15a  04_Source_Data/v4_stage2_wellsafe_tables/table5_stage2_compute_and_zero_cache_ledger.csv
+      2954  63b77edd5b8a4f156d80d5a4109d22d18c8245d034fab32892c0b50c32859853  04_Source_Data/v5_nature_tables/table_v5_arc_paired_wilcoxon.csv
+      1168  305478fb2ca18bab3b4bdbd0fc15e978df22fb9be6b2203f5b08f99374ef9d60  04_Source_Data/v5_nature_tables/table_v5_compute_ledger.csv
+      3269  69bfdc8edb9b9d8d426633d955a9398db38f0e1fc195774a72efdbbb610d450a  04_Source_Data/v5_nature_tables/table_v5_multiseed_stability.csv
+     13375  d4434af5ebff39020b634deba33d106f933f7d103406d65e6abfc8ffcd9aa071  04_Source_Data/v5_nature_tables/table_v5_prop1d_zero_deg_audit.csv
+      6827  08185bc1d1aee84780b5a32b355efa34117e0b057c1ff263320031059ec2502e  05_Reviewer_PreRebuttal/reviewer2_pre_rebuttal_faq.md
