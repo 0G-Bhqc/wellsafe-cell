@@ -1,4 +1,6 @@
 \documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage[letterpaper,margin=19mm]{geometry}
 \renewcommand{\rmdefault}{ptm}
 \usepackage{amsmath,amssymb,amsthm}
@@ -23,7 +25,7 @@ pdfauthor={Jihui Guo}}
 \date{\small V5.0 \emph{Nature Methods} Companion Supplement $\cdot$ 6 December 2026}
 
 \begin{document}\maketitle
-\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Supplement Scope (V5.0).} Covers all \textbf{14 Stage~2 models across 5 families}, target-level paired Wilcoxon tests on \texttt{Arc VCC H1}, three-seed neural training stability (\texttt{3501--3503}, SCNet Job \texttt{130286668}), SymPy-verified proofs of Theorems~1A--1C and Proposition~1D, segregated Stage~1 V3.6 (\textbf{PIVOT 19/24}) \& Gate~0 V3.4 (\textbf{GO 6/6}), $50/50$ verified literature provenance, total cloud compute (\textbf{4.994414~GPUh} $\le 50\text{ GPUh}$), and the \emph{Nature Portfolio} Reporting Summary Checklist.}}
+\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Supplement Scope (V5.0).} Covers all \textbf{14 Stage~2 models across 5 families}, target-level paired Wilcoxon tests on \texttt{Arc VCC H1}, three-seed neural training stability (\texttt{3501}--\texttt{3503}, SCNet Job \texttt{130286668}), SymPy-verified proofs of Theorems~1A--1C and Proposition~1D, segregated Stage~1 V3.6 (\textbf{PIVOT 19/24}) \& Gate~0 V3.4 (\textbf{GO 6/6}), $50/50$ verified literature provenance, total cloud compute (\textbf{4.994414~GPUh} $\le 50\text{ GPUh}$), and the \emph{Nature Portfolio} Reporting Summary Checklist.}}
 
 \section{Complete Mathematical Proofs for Theorems 1A--1C and Proposition 1D}
 \label{sec:s1}
@@ -104,13 +106,17 @@ Panel (\texttt{fit/tune/cal/test}) & \texttt{RBF PCA / scGPT / SE} & \texttt{MLP
 Full V5 CSVs reside in \path{manuscripts/v5_nature_tables/table_v5_*.csv}. Table~\ref{tab:s2} summarizes three-seed (\texttt{3501}, \texttt{3502}, \texttt{3503}) stability on frozen \texttt{split\_seed=3501} across SCNet Job~\texttt{130286668}. Table~\ref{tab:s3} segregates Stage~1 V3.6 (\textbf{PIVOT 19/24}) and historical Gate~0 V3.4 (\textbf{GO 6/6}).
 
 \begin{table}[!htbp]\centering\scriptsize
-\caption{\textbf{Three-seed (\texttt{3501--3503}) stability summary ($\text{mean}\pm\text{SD}$) on frozen 4-way splits.}}
+\caption{\textbf{Three-seed (\texttt{3501}--\texttt{3503}) stability summary ($\text{mean}\pm\text{SD}$) across all 5 panels on frozen 4-way splits.}}
 \label{tab:s2}
 \setlength{\tabcolsep}{2.4pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l r r r r}\toprule
 Panel & Model & Raw Pearson $r$ & Raw Silent Viol.\ ($\to 0$ post-\texttt{A1}) & \texttt{WCRC} Abstention & \texttt{Arc} \texttt{cell-eval2} Jaccard\\\midrule
 \texttt{Rep.\ K->R} & \texttt{MLP scGPT / MLP SE} & $.6138\!\pm\!.002$ / $.6585\!\pm\!.003$ & 0 / 0 & $.482\!\pm\!.015$ / $.453\!\pm\!.008$ & ---\\
 \texttt{Rep.\ K->R} & \texttt{CPA+ESM2 / State-PB} & $.5540\!\pm\!.002$ / $.5585\!\pm\!.002$ & 0 / 0 & $.877\!\pm\!.033$ / $.725\!\pm\!.057$ & ---\\
+\texttt{Rep.\ R->K} & \texttt{MLP scGPT / MLP SE} & $.3517\!\pm\!.002$ / $.4034\!\pm\!.003$ & 0 / 0 & $.902\!\pm\!.003$ / $.863\!\pm\!.004$ & ---\\
+\texttt{Rep.\ R->K} & \texttt{CPA+ESM2 / State-PB} & $.2453\!\pm\!.004$ / $.2119\!\pm\!.004$ & 0 / 0 & $.914\!\pm\!.069$ / $.956\!\pm\!.068$ & ---\\
+\texttt{X-At.\ H->K} & \texttt{MLP scGPT / MLP SE} & $.1715\!\pm\!.002$ / $.1375\!\pm\!.003$ & $502{,}367\!\pm\!16{,}534$ / $857{,}867\!\pm\!21{,}326$ & $.877\!\pm\!.003$ / $.864\!\pm\!.011$ & ---\\
+\texttt{X-At.\ H->K} & \texttt{CPA+ESM2 / State-PB} & $.1640\!\pm\!.001$ / $.1468\!\pm\!.001$ & $310{,}589\!\pm\!19{,}071$ / $670{,}284\!\pm\!2{,}914$ & $1.000\!\pm\!.000$ / $1.000\!\pm\!.000$ & ---\\
 \texttt{X-At.\ K->H} & \texttt{MLP scGPT / MLP SE} & $.0618\!\pm\!.001$ / $.0521\!\pm\!.001$ & $653{,}781\!\pm\!10{,}010$ / $913{,}548\!\pm\!4{,}040$ & $.801\!\pm\!.008$ / $.832\!\pm\!.006$ & ---\\
 \texttt{X-At.\ K->H} & \texttt{CPA+ESM2 / State-PB} & $.0400\!\pm\!.000$ / $.0256\!\pm\!.000$ & $490{,}010\!\pm\!6{,}672$ / $993{,}021\!\pm\!23{,}720$ & $1.000\!\pm\!.000$ / $1.000\!\pm\!.000$ & ---\\
 \texttt{Arc H1} & \texttt{MLP scGPT / MLP SE} & $.1002\!\pm\!.016$ / $.1079\!\pm\!.005$ & $11{,}107\!\pm\!1{,}229$ / $14{,}144\!\pm\!354$ & $.899\!\pm\!.063$ / $1.000\!\pm\!.000$ & $.1184\!\pm\!.002$ / $.1193\!\pm\!.001$\\
@@ -153,7 +159,10 @@ Section & Item & Exact Disclosure / Evidence Pointer\\\midrule
 Statistics & Sample sizes & 5 public panels (\texttt{n\_test}: 475, 515, 548, 535, 44 targets); zero excluded perturbations in primary scores.\\
  & Statistical tests & Two-sided paired Wilcoxon signed-rank + Benjamini--Hochberg FDR ($q_{\mathrm{BH}}$); $B=1{,}000$ cluster-bootstrap 95\% CIs.\\
  & Reproducibility & Multi-seed stability ($n=3$ random seeds: \texttt{3501}, \texttt{3502}, \texttt{3503}) over frozen SHA256 4-way cluster splits.\\
+Design & Data exclusions & Zero perturbations excluded; biological silent-gene threshold $b_{\mathrm{tgt}}\le 0.05$ pre-registered.\\
+ & Randomization \& blinding & SHA256-pinned 4-way cluster-disjoint hashing; blind \texttt{test} evaluation with zero \texttt{cal} reuse.\\
 Software & Code & Open Python/PyTorch pipeline in \texttt{projects/regulon\_rank\_cp/}; \texttt{cell-eval2 v0.22.0}; \texttt{arc-state 0.9.0}; \texttt{cell-gears 0.1.2}.\\
-Data & Public benchmarks & \texttt{Replogle GWPS}, \texttt{X-Atlas PIE}, \texttt{Arc VCC 2025 H1} (\texttt{input\_manifest\_sha256 = 566c4a52...}).\\\bottomrule
+Data & Public benchmarks & \texttt{Replogle GWPS}, \texttt{X-Atlas PIE}, \texttt{Arc VCC 2025 H1} (\texttt{input\_manifest\_sha256 = 566c4a52...}).\\
+ & Source Data & Complete panel-to-CSV/JSON SHA256 manifest in \texttt{manuscripts/v5\_submission\_package/source\_data\_index\_v5.csv}.\\\bottomrule
 \end{tabularx}\end{table}
 \end{document}

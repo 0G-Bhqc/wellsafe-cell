@@ -1,4 +1,6 @@
 \documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage[letterpaper,margin=19mm]{geometry}
 \renewcommand{\rmdefault}{ptm}
 \usepackage{amsmath,amssymb,amsthm}
@@ -16,7 +18,7 @@ pdfauthor={Jihui Guo (WellSafe-Cell V5.0)}}
 \fancyhead[L]{\footnotesize\color{gray}WellSafe-Cell V5.0 $\cdot$ \emph{Nature Methods} Analysis Submission}
 \fancyhead[R]{\footnotesize\color{gray}14 Models $\cdot$ 5 Families $\cdot$ 50 Verified Refs}
 \fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0.4pt}
-\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}
+\newtheorem*{theorem1a}{Theorem 1A}\newtheorem*{theorem1b}{Theorem 1B}\newtheorem*{theorem1c}{Theorem 1C}\newtheorem*{prop1d}{Proposition 1D}
 \title{\vspace{-9mm}\textbf{Cross-Architecture Physical Support Invariance, the Mean-Delta Ceiling, and Zero-Inflated Conformal Abstention Boundaries in Virtual-Cell Modeling}}
 \author{Jihui Guo$^{1}$\\\small $^{1}$School of Computer Science, Nanjing University of Information Science \& Technology, Nanjing, China}
 \date{\small V5.0 Submission Manuscript $\cdot$ 6 December 2026 $\cdot$ Prepared for \emph{Nature Methods} (Analysis)}
@@ -37,7 +39,7 @@ To test whether Stage~1's linear accuracy ceiling (\texttt{WellSafe-Cell V3.6}: 
 \section*{Results}
 
 \subsection*{A zero-leakage 4-way framework across 14 models and 5 cross-context panels}
-WellSafe-Cell separates co-cultured multi-line split-plot designs (Theorem~\ref{thm:1a}, segregated strictly to historical Stage~0 on \texttt{Tahoe-100M} and \texttt{HEK293T\_Batch72}, Supplement~S4) from physically disjoint single-line-per-well screens (\textbf{Fig.~1a}). Every Stage~2 model is evaluated under one SHA256-pinned manifest (\texttt{input\_\allowbreak manifest\_\allowbreak sha256 = 566c4a52...}) on five unseen-target panels: \texttt{Replogle K562<->RPE1} ($7{,}049$ genes; $0$ silent genes; proxy top-5\% $|\Delta|$ DEG truth)~\cite{replogle2022}, \texttt{X-Atlas PIE HCT116<->HEK293T} ($10{,}524$ and $11{,}729$ silent genes; sparse official \texttt{fdr < 0.05} DEGs with median $1.0$ DEG and $48.9\%$/$38.0\%$ zero-DEG targets)~\cite{xatlas2025}, and \texttt{Arc VCC 2025 H1} ($146$ training targets hashed $89/26/31$ into \texttt{fit/tune/cal} vs.\ $44$ \texttt{ARC\_H1\_VAL} validation targets; $1{,}848$ silent genes; official \texttt{cell-eval2} \texttt{v0.22.0})~\cite{roohani2025,adduri2025} (\textbf{Fig.~1b}). To prevent hyperparameter overfitting and calibration reuse, target clusters split strictly into \texttt{fit} (parameter training), \texttt{tune} (hyperparameter and Top-$K$ selection plus 5-fold OOF weight tuning), \texttt{cal} (single-use conformal calibration), and \texttt{test} ($B=1{,}000$ cluster-bootstrap CIs), while enforcing Theorem~\ref{thm:1b} convex physical projection (\textbf{Fig.~1c}) and Theorem~\ref{thm:1c}/Proposition~\ref{prop:1d} conformal risk control (\textbf{Fig.~1d}).
+WellSafe-Cell separates co-cultured multi-line split-plot designs (Theorem~1A, segregated strictly to historical Stage~0 on \texttt{Tahoe-100M} and \texttt{HEK293T\_Batch72}, Supplement~S4) from physically disjoint single-line-per-well screens (\textbf{Fig.~1a}). Every Stage~2 model is evaluated under one SHA256-pinned manifest (\texttt{input\_\allowbreak manifest\_\allowbreak sha256 = 566c4a52...}) on five unseen-target panels: \texttt{Replogle K562<->RPE1} ($7{,}049$ genes; $0$ silent genes; proxy top-5\% $|\Delta|$ DEG truth)~\cite{replogle2022}, \texttt{X-Atlas PIE HCT116<->HEK293T} ($10{,}524$ and $11{,}729$ silent genes; sparse official \texttt{fdr < 0.05} DEGs with median $1.0$ DEG and $48.9\%$/$38.0\%$ zero-DEG targets)~\cite{xatlas2025}, and \texttt{Arc VCC 2025 H1} ($146$ training targets hashed $89/26/31$ into \texttt{fit/tune/cal} vs.\ $44$ \texttt{ARC\_H1\_VAL} validation targets; $1{,}848$ silent genes; official \texttt{cell-eval2} \texttt{v0.22.0})~\cite{roohani2025,adduri2025} (\textbf{Fig.~1b}). To prevent hyperparameter overfitting and calibration reuse, target clusters split strictly into \texttt{fit} (parameter training), \texttt{tune} (hyperparameter and Top-$K$ selection plus 5-fold OOF weight tuning), \texttt{cal} (single-use conformal calibration), and \texttt{test} ($B=1{,}000$ cluster-bootstrap CIs), while enforcing Theorem~1B convex physical projection (\textbf{Fig.~1c}) and Theorem~1C/Proposition~1D conformal risk control (\textbf{Fig.~1d}).
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\textwidth]{../outputs/figures/fig0_wellsafe_v5_overview_schematic.pdf}
@@ -108,10 +110,10 @@ Model & Jaccard (95\% CI) & Paired $\Delta_{\mathrm{MD}}$ (95\% CI) & $q_{\mathr
 To verify that neural underperformance and massive physical support violations were not artifacts of a single random seed, we trained three independent initializations and mini-batch trajectories (seeds \texttt{3501}, \texttt{3502}, \texttt{3503}) across all five panels on the frozen \texttt{split\_seed=3501} partition for \texttt{MLP scGPT}, \texttt{MLP SE-600M}, \texttt{CPA+ESM2}, and \texttt{State-PB} (SCNet Job \texttt{130286668}, $0.577292\text{ GPUh}$; \textbf{Extended Data Fig.~1}, Supplement Table~S2). Across all 20 model-panel pairs, pooled Pearson standard deviations remain tightly bounded ($\mathrm{SD}\in[0.0001, 0.0049]$, except \texttt{MLP scGPT} on small \texttt{Arc VCC H1}: $0.1002\pm 0.0163$), and 3-seed \texttt{Arc VCC H1} \texttt{cell-eval2} Jaccard scores replicate cleanly below \texttt{Mean-Delta} (\texttt{CPA+ESM2}: $0.1350\pm 0.0013$; \texttt{State-PB}: $0.1306\pm 0.0008$; \texttt{MLP SE-600M}: $0.1193\pm 0.0009$; \texttt{MLP scGPT}: $0.1184\pm 0.0021$). Pre-\texttt{A1} silent-gene violations recur persistently in every seed (\texttt{State-PB} on \texttt{X-Atlas K->H}: $993{,}021\pm 23{,}720$; \texttt{MLP SE-600M}: $913{,}548\pm 4{,}040$), dropping to $0.0\pm 0.0$ post-\texttt{A1} in every run.
 
 \subsection*{Parameter-free physical support projection is universally invariant across architectures}
-Unlike heavily regularized linear ridge probes ($150\text{--}3{,}253$ violations on \texttt{X-Atlas}) and \texttt{Arc State ST} (whose native counts-space \texttt{ReLU} output layer yields $0$ violations), unconstrained additive neural and graph-residual decoders generate up to \textbf{three orders of magnitude more silent-gene violations} (\textbf{Table~3}, \textbf{Fig.~4a}): on \texttt{X-Atlas HEK293T->HCT116} ($11{,}729$ silent genes), \texttt{GEARS} emits \textbf{2,575,982} violations, followed by \texttt{State-PB} ($967{,}627$), \texttt{MLP SE-600M} ($916{,}359$), \texttt{MLP scGPT} ($656{,}516$), \texttt{scGPT-FT} ($542{,}247$), and \texttt{CPA+ESM2} ($483{,}971$). Applying Theorem~\ref{thm:1b} zero-parameter projection $\mathcal{P}_{\ge -b_{\mathrm{tgt}}}$ (\texttt{A1}) eliminates \textbf{100\%} of silent-gene violations across all 14 models and panels while keeping Top-$K$ false-DEG change bounded at $0.0\%\text{--}0.54\%$ and guaranteeing non-negative Euclidean contraction (up to $0.5300$ on \texttt{Arc VCC H1}; improving \texttt{GEARS} \texttt{X-Atlas H->K} Pearson from $0.1362\to 0.1396$).
+Unlike heavily regularized linear ridge probes ($150\text{--}3{,}253$ violations on \texttt{X-Atlas}) and \texttt{Arc State ST} (whose native counts-space \texttt{ReLU} output layer yields $0$ violations), unconstrained additive neural and graph-residual decoders generate up to \textbf{three orders of magnitude more silent-gene violations} (\textbf{Table~3}, \textbf{Fig.~4a}): on \texttt{X-Atlas HEK293T->HCT116} ($11{,}729$ silent genes), \texttt{GEARS} emits \textbf{2,575,982} violations, followed by \texttt{State-PB} ($967{,}627$), \texttt{MLP SE-600M} ($916{,}359$), \texttt{MLP scGPT} ($656{,}516$), \texttt{scGPT-FT} ($542{,}247$), and \texttt{CPA+ESM2} ($483{,}971$). Applying Theorem~1B zero-parameter projection $\mathcal{P}_{\ge -b_{\mathrm{tgt}}}$ (\texttt{A1}) eliminates \textbf{100\%} of silent-gene violations across all 14 models and panels while keeping Top-$K$ false-DEG change bounded at $0.0\%\text{--}0.54\%$ and guaranteeing non-negative Euclidean contraction (up to $0.5300$ on \texttt{Arc VCC H1}; improving \texttt{GEARS} \texttt{X-Atlas H->K} Pearson from $0.1362\to 0.1396$).
 
 \begin{table}[!htbp]\centering\scriptsize
-\caption{\textbf{Theorem~\ref{thm:1b} (\texttt{A1}) silent-gene physical support elimination across 14 models in 5 families.}}
+\caption{\textbf{Theorem~1B (\texttt{A1}) silent-gene physical support elimination across 14 models in 5 families.}}
 \label{tab:t3}
 \setlength{\tabcolsep}{3.0pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r r r r r}\toprule
@@ -128,17 +130,18 @@ Model & \texttt{X-At.\ H->K} Viol.\ ($\to 0$) & \texttt{X-At.\ K->H} Viol.\ ($\t
 \end{tabular*}\end{table}
 
 \subsection*{Weighted conformal risk control and Proposition~1D explain sparse-DEG divergence}
-On high-SNR \texttt{Replogle K562->RPE1}, Theorem~\ref{thm:1c} univariate OOF \texttt{WCRC} ($\alpha=0.10$) suppresses raw Top-$K$ pooled FDP ($0.4387\text{--}0.6506$) down to $0.0000\text{--}0.2022$ (per-perturbation Mean FDP $0.0000\text{--}0.0887\le \alpha$), automatically escalating abstention from top \texttt{RBF/Linear} heads ($31.4\%\text{--}52.0\%$) to weaker end-to-end and Track~B predictors ($59.1\%\text{--}100.0\%$; \textbf{Table~4}, \textbf{Fig.~4b}). On low-SNR/sparse \texttt{X-Atlas} and small-$n_{\mathrm{cal}}$ \texttt{Arc VCC H1}, \texttt{WCRC} enforces $100\%$ abstention on end-to-end models and \texttt{Arc State ST} (\texttt{Arc}/\texttt{X-At.\ K->H}), yet flags pooled-FDP spikes ($0.8810\text{--}1.0000$) whenever sparse \texttt{X-Atlas} perturbations pass calibration.
+On high-SNR \texttt{Replogle K562->RPE1}, Theorem~1C univariate OOF \texttt{WCRC} ($\alpha=0.10$) suppresses raw Top-$K$ pooled FDP ($0.4387\text{--}0.6506$) down to $0.0000\text{--}0.2022$ (per-perturbation Mean FDP $0.0000\text{--}0.0887\le \alpha$), automatically escalating abstention from top \texttt{RBF/Linear} heads ($31.4\%\text{--}52.0\%$) to weaker end-to-end and Track~B predictors ($59.1\%\text{--}100.0\%$; \textbf{Table~4}, \textbf{Fig.~4b}). On low-SNR/sparse \texttt{X-Atlas} and small-$n_{\mathrm{cal}}$ \texttt{Arc VCC H1}, \texttt{WCRC} enforces $100\%$ abstention on end-to-end models and \texttt{Arc State ST} (\texttt{Arc}/\texttt{X-At.\ K->H}), yet flags pooled-FDP spikes ($0.8810\text{--}1.0000$) whenever sparse \texttt{X-Atlas} perturbations pass calibration.
 
-Proposition~\ref{prop:1d} (SymPy-verified, Supplement~S1) resolves this divergence: because $\mathrm{FDP}_i=0$ on abstained perturbations ($R_i=0$), marginal risk satisfies $\mathbb{E}[\mathrm{FDP}_i] = (1-a)\mathbb{E}[\mathrm{FDP}_i \mid R_i>0]$. Controlling marginal Mean FDP at $\alpha$ therefore imposes only an active-call ceiling $U(\alpha,a) = \min(1,\alpha/(1-a))$ that \textbf{saturates vacuously at $1.0$} for any abstention rate $a \ge a^* = 1-\alpha = 0.90$, while equal-cardinality active calls obey $\mathrm{PooledFDP} = \mathbb{E}[\mathrm{FDP}_i \mid R_i>0] \ge p_{0\mid\mathrm{active}}$. Across all 65 calibrated \texttt{(model, panel)} audits (\textbf{Extended Data Fig.~2b}), algebraic reconstruction \texttt{(1-a)*CondFDP == MeanFDP} holds to $4.16\times 10^{-17}$, directly explaining how zero-DEG prevalence ($p_0 = 48.9\%$ and $38.0\%$ on \texttt{X-Atlas}) combined with finite-sample shift ($d_{\mathrm{TV}}>0$) separates controlled per-perturbation risk from near-unity pooled FDP ($0.951\text{--}0.981$ mean pooled FDP across active callers).
+Proposition~1D (SymPy-verified, Supplement~S1) resolves this divergence: because $\mathrm{FDP}_i=0$ on abstained perturbations ($R_i=0$), marginal risk satisfies $\mathbb{E}[\mathrm{FDP}_i] = (1-a)\mathbb{E}[\mathrm{FDP}_i \mid R_i>0]$. Controlling marginal Mean FDP at $\alpha$ therefore imposes only an active-call ceiling $U(\alpha,a) = \min(1,\alpha/(1-a))$ that \textbf{saturates vacuously at $1.0$} for any abstention rate $a \ge a^* = 1-\alpha = 0.90$, while equal-cardinality active calls obey $\mathrm{PooledFDP} = \mathbb{E}[\mathrm{FDP}_i \mid R_i>0] \ge p_{0\mid\mathrm{active}}$. Across all 65 calibrated \texttt{(model, panel)} audits (\textbf{Extended Data Fig.~2b}), algebraic reconstruction \texttt{(1-a)*CondFDP == MeanFDP} holds to $4.16\times 10^{-17}$, directly explaining how zero-DEG prevalence ($p_0 = 48.9\%$ and $38.0\%$ on \texttt{X-Atlas}) combined with finite-sample shift ($d_{\mathrm{TV}}>0$) separates controlled per-perturbation risk from near-unity pooled FDP ($0.951\text{--}0.981$ mean pooled FDP across active callers).
 
 \begin{table}[!htbp]\centering\scriptsize
-\caption{\textbf{Theorem~\ref{thm:1c} (\texttt{Full\_WCRC}, $\alpha=0.10$) far-shift risk control summary across 13 calibrated models.}}
+\caption{\textbf{Theorem~1C (\texttt{Full\_WCRC}, $\alpha=0.10$) far-shift risk control summary across all 13 calibrated models.}}
 \label{tab:t4}
 \setlength{\tabcolsep}{2.4pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r r r r r r}\toprule
 Model & \texttt{Rep.\ K->R} Raw Pl & \texttt{Rep.\ K->R} Mn / Pl / Abs & \texttt{Rep.\ R->K} Mn / Pl / Abs & \texttt{X-At.\ H->K} Pl / Abs & \texttt{X-At.\ K->H} Pl / Abs & \texttt{Arc H1} Pl / Abs\\\midrule
 \texttt{Linear PCA-HVG} & 0.4387 & 0.0871 / 0.0966 / 31.4\% & 0.1019 / 0.5244 / 82.4\% & 0.9385 / 84.1\% & 0.8810 / 90.5\% & 0.0000 / 100.0\%\\
+\texttt{Linear scGPT} & 0.4548 & 0.0741 / 0.1358 / 49.0\% & 0.0617 / 0.6296 / 90.8\% & 0.9247 / 91.6\% & 0.9915 / 81.4\% & 0.0000 / 100.0\%\\
 \texttt{Linear SE-600M} & 0.4501 & 0.0667 / 0.1074 / 47.5\% & 0.0690 / 0.4505 / 86.4\% & 0.9470 / 87.4\% & 0.9840 / 82.1\% & 0.0556 / 93.9\%\\
 \texttt{RBF PCA-HVG} & 0.4518 & 0.0887 / 0.1113 / 35.3\% & 0.0532 / 0.4103 / 88.5\% & 0.9470 / 82.3\% & 0.0000 / 100.0\% & 0.0000 / 100.0\%\\
 \texttt{RBF scGPT} & 0.6210 & 0.0651 / 0.1264 / 52.0\% & 0.0189 / 0.2143 / 94.9\% & 0.0000 / 100.0\% & 0.9994 / 72.6\% & 0.2258 / 81.8\%\\
@@ -153,8 +156,8 @@ Model & \texttt{Rep.\ K->R} Raw Pl & \texttt{Rep.\ K->R} Mn / Pl / Abs & \texttt
 \end{tabular*}\end{table}
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=\textwidth]{../outputs/figures/fig3_wellsafe_stage2_a1_and_wcrc_invariance.pdf}
-\caption{\textbf{Cross-architecture invariance of Theorem~\ref{thm:1b} (\texttt{A1}) and Theorem~\ref{thm:1c} (\texttt{WCRC}).} \textbf{a}, Parameter-free floor projection zeros up to $2.58\times 10^6$ silent-gene violations per panel. \textbf{b}, \texttt{WCRC} drives high-SNR Top-$K$ pooled FDP near $\alpha=0.10$ with SNR-adaptive abstention.}
+\includegraphics[width=\textwidth]{../outputs/figures/fig4_wellsafe_v5_a1_and_wcrc_invariance.pdf}
+\caption{\textbf{Cross-architecture invariance of Theorem~1B (\texttt{A1}) and Theorem~1C (\texttt{WCRC}).} \textbf{a}, Parameter-free floor projection zeros up to $2.58\times 10^6$ silent-gene violations per panel ($4.35\times 10^6$ cumulative across 5 panels). \textbf{b}, \texttt{WCRC} drives high-SNR Top-$K$ pooled FDP near $\alpha=0.10$ across all 13 calibrated models with SNR-adaptive abstention.}
 \label{fig:s2_3}\end{figure}
 
 \section*{Discussion}
@@ -165,40 +168,42 @@ Two scope boundaries merit explicit disclosure. First, to isolate architectural 
 \section*{Methods}
 
 \subsection*{Theoretical framework: Theorems 1A--1C and Proposition 1D}
-\begin{theorem}[Super-ceiling paradox and disjoint-well correlation drop]\label{thm:1a}
+\begin{theorem1a}[Super-ceiling paradox and disjoint-well correlation drop]\label{thm:1a}
 In $\mathcal{H} = L^2(\Omega \times \mathcal{G}, \mathbb{P}\otimes \nu_G)$ for co-cultured multi-line split-plot screens ($M\ge 2$ lines, $\eta_M \triangleq \frac{1}{M-1}$, $W\ge 2$ wells; conditions R1.1--R1.4, Supplement~S1), $Y_{c,w} = \mu_p + \gamma_{c,p} + u_w + e_{c,w}$ yields biological ceiling $C_{\mathrm{oracle}} = \sqrt{(\sigma_\mu^2 + \sigma_\gamma^2)/\sigma_Y^2} = \sqrt{\rho_{\mathcal{H}}(Y_{c,w}, Y_{c,w'})}$. Co-cultured $\bar{Y}_{-c,w}$ exceeds $C_{\mathrm{oracle}}$ iff $(\sigma_\mu^2 + \sigma_u^2)^2 / [\sigma_\mu^2 + \sigma_u^2 + \eta_M(\sigma_\gamma^2 + \sigma_{e,\mathrm{eff}}^2)] > \sigma_\mu^2 + \sigma_\gamma^2$ under random effects (converging to $\sigma_u^2 > \sigma_\gamma^2$ as $M\to\infty$), whereas disjoint wells satisfy $\rho_{\mathrm{disjoint}}^{\mathrm{RE}} \le \sqrt{\sigma_\mu^2/\sigma_Y^2} \le C_{\mathrm{oracle}}$.
-\end{theorem}
+\end{theorem1a}
 
-\begin{theorem}[Staircase rank lower bound and convex floor contraction]\label{thm:1b}
+\begin{theorem1b}[Staircase rank lower bound and convex floor contraction]\label{thm:1b}
 Let $\Delta_{c,p,g} = \max(-b_{c,g}, \alpha_c(p)\delta_{p,g})$ with $b_{c,g}\ge 0$, $\alpha_c(p)\in[0,1]$, and $\Gamma^{(p)} = (I_M-\frac{1}{M}\mathbf{1}_M\mathbf{1}_M^\top)\Delta^{(p)}$. Forward row-differencing on $K$ lines yields $\operatorname{rank}(\Gamma^{(p)}) \ge K-1$, while zero-parameter floor projection $(\mathcal{P}_{\ge -b_{c^*}}(\hat{z}))_g = \max(-b_{c^*,g}, \hat{z}_g)$ contracts Euclidean error by $\|\hat{z}-\Delta_{c^*,p}\|_2^2 - \|\mathcal{P}_{\ge -b_{c^*}}(\hat{z})-\Delta_{c^*,p}\|_2^2 \ge \sum_{g:\,\hat{z}_g < -b_{c^*,g}} (-b_{c^*,g}-\hat{z}_g)^2$ and eliminates all physical support violations ($b_{c^*,g}+\hat{z}_g < 0$).
-\end{theorem}
+\end{theorem1b}
 
-\begin{theorem}[Compactified $k_{\min}$-guarded univariate weighted CRC]\label{thm:1c}
+\begin{theorem1c}[Compactified $k_{\min}$-guarded univariate weighted CRC]\label{thm:1c}
 Fix $k_{\min}\ge 1$. On $\overline{\mathbb{R}}=[-\infty,+\infty]$, define $\widehat{S}_\lambda^{(k_{\min})}(i)=\{g\in\mathcal{G}: s_{i,g}>\lambda\}\mathbf{1}\{|\{g: s_{i,g}>\lambda\}|\ge k_{\min}\}$, right-continuous sample envelope $L_i^{(k_{\min})}(\lambda)=\sup_{\lambda'\in[\lambda,+\infty]}\mathrm{FDP}_i^{(k_{\min})}(\lambda')$, and $B(\lambda)=\mathbf{1}\{\lambda<+\infty\}$. For measurable OOF weight $\hat{w}:\mathcal{X}\to[w_{\min},M_{\max}]$ and $W_n(x)=\sum_{i=1}^n\hat{w}(X_i)+\hat{w}(x)$, $\hat{\lambda}(Z_{1:n}; x) = \inf\{\lambda\in\overline{\mathbb{R}} : \sum_{i=1}^n\hat{w}(X_i)L_i^{(k_{\min})}(\lambda)+\hat{w}(x)B(\lambda) \le \alpha W_n(x)\}$ satisfies $\mathbb{E}[\mathrm{FDP}_{n+1}^{(k_{\min})}(\hat{\lambda})] \le \alpha + d_{\mathrm{TV}}(P_{\mathrm{test}}, Q_{\mathrm{test}})$ and triggers exact abstention ($\hat{\lambda}=+\infty$) whenever $\hat{w}(x)/W_n(x)>\alpha$.
-\end{theorem}
+\end{theorem1c}
 
-\begin{proposition}[Zero-inflated active-call amplification and pooled-FDP separation]\label{prop:1d}
+\begin{prop1d}[Zero-inflated active-call amplification and pooled-FDP separation]\label{prop:1d}
 Let $a = \mathbb{P}(R_i = 0) \in [0, 1)$ denote abstention rate and $p_{0\mid\mathrm{active}} = \mathbb{P}(|\mathcal{H}_{1,i}|=0 \mid R_i > 0)$ the zero-DEG prevalence among active calls. Then (1) $\mathbb{E}[\mathrm{FDP}_i] = (1-a)\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0]$, so marginal $\alpha$-control is equivalent to $\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0] \le U(\alpha, a) \triangleq \min(1, \alpha/(1-a))$, saturating at $U(\alpha,a)=1$ for all $a \ge a^* = 1-\alpha$; and (2) for equal active selection sizes $R_i \equiv r > 0$, $\mathrm{PooledFDP} = \mathbb{E}[\mathrm{FDP}_i \mid R_i > 0] \ge p_{0\mid\mathrm{active}}$. Complete proofs appear in Supplement~S1.
-\end{proposition}
+\end{prop1d}
 
 \subsection*{Models, multi-seed stability, paired testing, and cloud compute}
 All 14 architectures (\texttt{Mean-Delta}; V3.6 linear ridge \texttt{PCA-HVG}/\texttt{scGPT}/\texttt{SE-600M}; dual RBF kernel ridge regressions; 2-hidden-layer LayerNorm+GELU residual MLPs atop V3.6 \texttt{B0}; \texttt{CPA+ESM2}; 4-layer \texttt{State-PB}; top-layer fine-tuned \texttt{scGPT-FT}; pseudobulk-adapted \texttt{Arc State ST} [\texttt{arc-state 0.9.0}, AMP FP16, \texttt{SamplesLoss("energy", blur=0.05)}]; and \texttt{GEARS} [\texttt{cell-gears 0.1.2}, \texttt{Enrichr GO\_Biological\_Process\_2023} Jaccard $>0.1$ GO-GNN + \texttt{fit}-only top-$8$ chunked co-expression GNN]) fit strictly on \texttt{fit} with hyperparameters and Top-$K$ selected on \texttt{tune} (\texttt{wellsafe\_stage2\_eval.py}). Three-seed stability (\texttt{3501}, \texttt{3502}, \texttt{3503}) held \texttt{split\_seed=3501} fixed across SCNet DCU Job~\texttt{130286668} ($2078.25\text{ s}$, $0.577292\text{ GPUh}$), bringing cumulative Stage~2 cloud compute to $4.994414\text{ GPUh}\le 50\text{ GPUh}$. On \texttt{Arc VCC H1}, \texttt{score\_arc\_paired\_v5\_local.py} computed target-level paired bootstrap 95\% difference CIs ($B=1{,}000$), two-sided Wilcoxon signed-rank $p$-values, and Benjamini--Hochberg $q_{\mathrm{BH}}$ values relative to \texttt{Mean-Delta} and \texttt{Linear SE-600M}. Ephemeral Colab Track~B runtime/Drive workspaces and temporary local \texttt{.npz} caches were wiped immediately post-scoring (\texttt{0 B} local large-cache retention; Supplement~S4 Reporting Summary).
 
 \subsection*{Data and Code Availability}
-All Stage~2/V5.0 scripts (\texttt{run\_colab\_trackb.py}, \texttt{run\_multiseed\_stability\_scnet.py}, \texttt{score\_arc\_paired\_v5\_local.py}, \texttt{wellsafe\_prop1d.py}, \texttt{render\_wellsafe\_v5\_nature\_assets.py}, \texttt{verify\_v5\_bibliography.py}), CSV tables (\path{manuscripts/v4_stage2_wellsafe_tables/}, \path{manuscripts/v5_nature_tables/}), compact JSON ledgers (\path{outputs/stage2/}), vector figures (\path{outputs/figures/}), and \texttt{pytest} suites (including \texttt{sympy} Proposition~1D proofs in \texttt{test\_wellsafe\_v5\_prop1d.py}) reside on branch \texttt{paper1/wellsafe-stage2}. Public data follow original repositories (\texttt{Replogle GWPS}, \texttt{X-Atlas PIE}, \texttt{Arc VCC 2025 H1}).
+All Stage~2/V5.0 scripts (\texttt{run\_\allowbreak colab\_\allowbreak trackb.py}, \texttt{run\_\allowbreak multiseed\_\allowbreak stability\_\allowbreak scnet.py}, \texttt{score\_\allowbreak arc\_\allowbreak paired\_\allowbreak v5\_\allowbreak local.py}, \texttt{wellsafe\_\allowbreak prop1d.py}, \texttt{render\_\allowbreak wellsafe\_\allowbreak v5\_\allowbreak nature\_\allowbreak assets.py}, \texttt{verify\_\allowbreak v5\_\allowbreak bibliography.py}, \texttt{audit\_\allowbreak v5\_\allowbreak manuscript\_\allowbreak integrity.py}), CSV tables (\path{manuscripts/v4_stage2_wellsafe_tables/}, \path{manuscripts/v5_nature_tables/}), \emph{Nature Methods} submission artifacts (\path{manuscripts/v5_submission_package/}: \texttt{source\_\allowbreak data\_\allowbreak index\_\allowbreak v5.csv}, Cover Letter, and Reviewer~\#2 FAQ), compact JSON ledgers (\path{outputs/stage2/}), vector figures (\path{outputs/figures/}), and \texttt{pytest} suites (including \texttt{sympy} Proposition~1D proofs in \texttt{test\_\allowbreak wellsafe\_\allowbreak v5\_\allowbreak prop1d.py}) reside on branch \texttt{paper1/wellsafe-stage2}. Public data follow original repositories (\texttt{Replogle GWPS}, \texttt{X-Atlas PIE}, \texttt{Arc VCC 2025 H1}).
 
 \subsection*{Author Contributions \& Competing Interests}
 J.G.\ conceived WellSafe-Cell, derived all theorems and Proposition~1D, implemented evaluation and cloud pipelines, verified all statistical audits and literature metadata, and wrote the manuscript. The author declares no competing interests.
 
 \section*{Extended Data}
+\setcounter{figure}{0}
+\renewcommand{\figurename}{Extended Data Fig.}
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\textwidth]{../outputs/figures/ed_fig1_wellsafe_v5_multiseed_stability.pdf}
-\caption{\textbf{Extended Data Fig.~1 $\mid$ Three-seed neural training stability across all five panels.} Mean $\pm$ SD across random seeds \texttt{3501--3503} on the frozen \texttt{split\_seed=3501} partition for \textbf{a}, raw pooled Pearson $r$ and \textbf{b}, pre-\texttt{A1} silent-gene violations ($\log_{10}$ scale; $0.0\pm 0.0$ post-\texttt{A1} in every run).}
+\caption{\textbf{Three-seed neural training stability across all five panels.} Mean $\pm$ SD across random seeds \texttt{3501}--\texttt{3503} on the frozen \texttt{split\_seed=3501} partition for \textbf{a}, raw pooled Pearson $r$ and \textbf{b}, pre-\texttt{A1} silent-gene violations ($\log_{10}$ scale; $0.0\pm 0.0$ post-\texttt{A1} in every run).}
 \label{fig:ed1}\end{figure}
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\textwidth]{../outputs/figures/ed_fig2_wellsafe_v5_paired_and_prop1d.pdf}
-\caption{\textbf{Extended Data Fig.~2 $\mid$ Paired Wilcoxon inference on \texttt{Arc VCC H1} and Proposition~1D empirical phase boundary.} \textbf{a}, Paired Jaccard difference relative to \texttt{Mean-Delta} ($95\%$ bootstrap CI, BH-corrected $q_{\mathrm{BH}}$). \textbf{b}, Active-call conditional FDP across 65 calibrated \texttt{(model, panel)} pairs relative to Proposition~1D zero-shift ceiling $U(0.10, a)$ and saturation boundary $a^*=0.90$.}
+\caption{\textbf{Paired Wilcoxon inference on \texttt{Arc VCC H1} and Proposition~1D empirical phase boundary.} \textbf{a}, Paired Jaccard difference relative to \texttt{Mean-Delta} ($95\%$ bootstrap CI, BH-corrected $q_{\mathrm{BH}}$). \textbf{b}, Active-call conditional FDP across 65 calibrated \texttt{(model, panel)} pairs relative to Proposition~1D zero-shift ceiling $U(0.10, a)$ and saturation boundary $a^*=0.90$.}
 \label{fig:ed2}\end{figure}
 
 \begin{thebibliography}{50}\footnotesize
@@ -239,18 +244,18 @@ J.G.\ conceived WellSafe-Cell, derived all theorems and Proposition~1D, implemen
 \bibitem{zhang2026}Zhang, Z., Huang, Y., Feng, F. \& Liu, J. A low-rank decoder bottleneck bounds reliability in foundation-model perturbation prediction. \emph{arXiv:2611.05849} (2026).
 \bibitem{benjamini1995}Benjamini, Y. \& Hochberg, Y. Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing. \emph{J.\ R.\ Stat.\ Soc.\ B} \textbf{57}, 289--300 (1995). DOI: 10.1111/j.2517-6161.1995.tb02031.x.
 \bibitem{vovk2005}Vovk, V., Gammerman, A. \& Shafer, G. Algorithmic Learning in a Random World. \emph{Springer} (2005). DOI: 10.1007/b106715.
-\bibitem{romano2019}Romano, Y., Patterson, E. \& Cand\`es, E.~J. Conformalized Quantile Regression. \emph{arXiv:1905.03222} (2019).
+\bibitem{romano2019}Romano, Y., Patterson, E. \& Cand\`{e}s, E.~J. Conformalized Quantile Regression. \emph{arXiv:1905.03222} (2019).
 \bibitem{bates2021}Bates, S. \emph{et al.} Distribution-free, Risk-controlling Prediction Sets. \emph{Journal of the ACM} \textbf{68}, 1--34 (2021). DOI: 10.1145/3478535.
 \bibitem{barber2023}Barber, R.~F. \emph{et al.} Conformal prediction beyond exchangeability. \emph{The Annals of Statistics} \textbf{51}, 816--845 (2023). DOI: 10.1214/23-aos2276.
-\bibitem{tibshirani2019}Tibshirani, R.~J., Barber, R.~F., Cand\`es, E.~J. \& Ramdas, A. Conformal Prediction Under Covariate Shift. \emph{arXiv:1904.06019} (2019).
+\bibitem{tibshirani2019}Tibshirani, R.~J., Barber, R.~F., Cand\`{e}s, E.~J. \& Ramdas, A. Conformal Prediction Under Covariate Shift. \emph{arXiv:1904.06019} (2019).
 \bibitem{guan2023}Guan, L. Localized conformal prediction: a generalized inference framework for conformal prediction. \emph{Biometrika} \textbf{110}, 33--50 (2023). DOI: 10.1093/biomet/asac040.
-\bibitem{jin2023}Jin, Y. \& Cand\`es, E.~J. Selection by Prediction with Conformal p-values. \emph{arXiv:2210.01408} (2022).
+\bibitem{jin2023}Jin, Y. \& Cand\`{e}s, E.~J. Selection by Prediction with Conformal p-values. \emph{arXiv:2210.01408} (2022).
 \bibitem{gui2024}Gui, Y., Jin, Y. \& Ren, Z. Conformal Alignment: Knowing When to Trust Foundation Models with Guarantees. \emph{Advances in Neural Information Processing Systems} \textbf{37}, 73884--73919 (2024). DOI: 10.52202/079017-2350.
 \bibitem{angelopoulos2024}Angelopoulos, A.~N. \emph{et al.} Conformal Risk Control. \emph{arXiv:2208.02814} (2022).
-\bibitem{angelopoulos2025}Angelopoulos, A.~N., Bates, S., Cand\`es, E.~J., Jordan, M.~I. \& Lei, L. Learn then test: Calibrating predictive algorithms to achieve risk control. \emph{The Annals of Applied Statistics} \textbf{19}, 1641--1662 (2025). DOI: 10.1214/24-aoas1998.
+\bibitem{angelopoulos2025}Angelopoulos, A.~N., Bates, S., Cand\`{e}s, E.~J., Jordan, M.~I. \& Lei, L. Learn then test: Calibrating predictive algorithms to achieve risk control. \emph{The Annals of Applied Statistics} \textbf{19}, 1641--1662 (2025). DOI: 10.1214/24-aoas1998.
 \bibitem{angelopoulos2026}Angelopoulos, A.~N. Conformal Risk Control for Non-Monotonic Losses. \emph{arXiv:2602.20151} (2026).
 \bibitem{prinster2026}Prinster, D., Fannjiang, C., Park, J.~W., Cho, K. \& Liu, A. Conformal Policy Control. \emph{arXiv:2603.02196} (2026).
 \bibitem{podkopaev2021}Podkopaev, A. \& Ramdas, A. Distribution-free uncertainty quantification for classification under label shift. \emph{arXiv:2103.03323} (2021).
-\bibitem{song2026}Song, Z., Jin, Y. \& Cand\`es, E.~J. Everywhere Valid Bounds on False Discovery Proportions in Conformal Inference. \emph{arXiv:2605.20726} (2026).
+\bibitem{song2026}Song, Z., Jin, Y. \& Cand\`{e}s, E.~J. Everywhere Valid Bounds on False Discovery Proportions in Conformal Inference. \emph{arXiv:2605.20726} (2026).
 \end{thebibliography}
 \end{document}

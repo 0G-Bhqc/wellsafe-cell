@@ -124,3 +124,15 @@ def test_v5_paired_and_multiseed_schema() -> None:
             assert len(m_blk["seeds"]) == 3
             assert m_blk["false_down_a1"]["mean"] == 0.0
 
+
+def test_v5_manuscript_and_source_data_integrity() -> None:
+    """Verify V5.0 citation coverage (50/50), Table 4/S2 completeness, figures, and Source Data index."""
+    from scripts.audit_v5_manuscript_integrity import run_v5_integrity_audit
+
+    res = run_v5_integrity_audit(REPO_ROOT, write_source_data_index=False)
+    assert res["passed"], f"V5 integrity audit failed: {res['errors']}"
+    assert res["n_bibitems"] == 50
+    assert res["n_cited"] == 50
+    assert res["n_t4_models"] == 13
+    assert res["source_data_csv_exists"] is True
+

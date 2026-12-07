@@ -496,11 +496,12 @@ def render_ed_figures_and_tables(
         elif q >= 0.05:
             col = C_MUTED
         axp.errorbar(d, yi, xerr=[[d - lo], [hi - d]], fmt="o", color=col, ecolor=col, elinewidth=1.4, capsize=3, markersize=5)
-        axp.text(0.055, yi, f"q={q:.3f}", va="center", ha="left", fontsize=7.2, color=C_DARK)
+        q_str = f"q={q:.1e}" if q < 1e-3 else f"q={q:.3f}"
+        axp.text(0.052, yi, q_str, va="center", ha="left", fontsize=7.0, color=C_DARK)
 
     axp.set_yticks(y_pos)
     axp.set_yticklabels([labels[m] for m in comp_keys_rev])
-    axp.set_xlim(-0.070, 0.078)
+    axp.set_xlim(-0.070, 0.090)
     axp.set_xlabel("Paired Jaccard Delta vs. Mean-Delta (95% cluster-pair CI)")
     axp.set_title("a   Arc VCC H1 (44 targets): Paired Wilcoxon & BH-q", loc="left", fontweight="bold")
     axp.scatter([], [], color=C_MUTED, s=36, label="NS vs. Mean-Delta (q >= 0.05)")
@@ -524,12 +525,12 @@ def render_ed_figures_and_tables(
     axd.annotate(
         r"Residual shift ($d_{\mathrm{TV}}>0$) + $p_0=$ 38–49%",
         xy=(0.76, 0.97),
-        xytext=(0.30, 0.80),
+        xytext=(0.28, 0.80),
         fontsize=7.2,
         color="#991B1B",
         arrowprops=dict(arrowstyle="->", color="#991B1B", lw=1.0),
     )
-    # Legend proxies
+    # Legend proxies positioned in empty upper-mid-left white space away from data points
     axd.scatter([], [], marker="^", color=C_VERM, s=40, label=r"X-Atlas PIE ($p_0=$ 38–49% zero-DEG)")
     axd.scatter([], [], marker="o", color=C_BLUE, s=40, label=r"Replogle / Arc VCC ($p_0=0\%$)")
     axd.set_xlim(0.25, 1.02)
@@ -537,7 +538,15 @@ def render_ed_figures_and_tables(
     axd.set_xlabel("WCRC abstention rate (a)")
     axd.set_ylabel("Conditional active-call FDP E[FDP | R > 0]")
     axd.set_title("b   Prop. 1D active-call amplification across 5 panels", loc="left", fontweight="bold")
-    axd.legend(loc="lower right", frameon=False, fontsize=7.0)
+    axd.legend(
+        loc="center left",
+        bbox_to_anchor=(0.01, 0.54),
+        frameon=True,
+        facecolor="white",
+        framealpha=0.92,
+        edgecolor="none",
+        fontsize=7.0,
+    )
     axd.spines[["top", "right"]].set_visible(False)
 
     for ext in ("pdf", "svg"):
@@ -546,6 +555,128 @@ def render_ed_figures_and_tables(
         fig2.savefig(preview_dir / "ed_fig2_preview.png", dpi=200, bbox_inches="tight")
     plt.close(fig2)
     print(f"[PASS] Rendered Extended Data Figs 1–2 and 4 V5 CSV tables -> {v5_tables_dir}", flush=True)
+
+
+def render_fig4_v5_a1_and_wcrc(
+    table3_csv: Path,
+    table4_csv: Path,
+    fig_dir: Path,
+    preview_dir: Path | None = None,
+) -> None:
+    """Render clean V5 Figure 4 (Theorem 1B A1 + Theorem 1C OOF WCRC across all 13 models)."""
+    short_labels = {
+        "linear_pca_hvg": "Linear PCA-HVG",
+        "linear_scgpt": "Linear scGPT",
+        "linear_se600m": "Linear SE-600M",
+        "rbf_kernel_pca_hvg": "RBF PCA-HVG",
+        "rbf_kernel_scgpt": "RBF scGPT",
+        "rbf_kernel_se600m": "RBF SE-600M",
+        "residual_mlp_scgpt": "MLP scGPT",
+        "residual_mlp_se600m": "MLP SE-600M",
+        "cpa_esm2": "CPA+ESM2",
+        "state_pseudobulk": "State-PB",
+        "scgpt_ft": "scGPT-FT",
+        "arc_state_st": "Arc State ST",
+        "gears": "GEARS",
+    }
+
+    with table3_csv.open(encoding="utf-8") as fh:
+        r3 = list(csv.DictReader(fh))
+    models_a1 = [
+        "rbf_kernel_pca_hvg", "rbf_kernel_scgpt", "rbf_kernel_se600m",
+        "residual_mlp_scgpt", "residual_mlp_se600m", "cpa_esm2",
+        "state_pseudobulk", "scgpt_ft", "arc_state_st", "gears",
+    ]
+    raw_totals = []
+    a1_totals = []
+    for m in models_a1:
+        sub = [r for r in r3 if r["model_key"] == m]
+        raw_totals.append(sum(int(float(r["all_support_violations_raw"])) for r in sub))
+        a1_totals.append(sum(int(float(r["all_support_violations_a1"])) for r in sub))
+
+    with table4_csv.open(encoding="utf-8") as fh:
+        r4 = list(csv.DictReader(fh))
+    rep_sub = [r for r in r4 if r["panel_id"] == "replogle_K562_to_RPE1"]
+    models_wcrc = []
+    for r in rep_sub:
+        if r["model_key"] not in models_wcrc:
+            models_wcrc.append(r["model_key"])
+
+    raw_fdp, wcrc_fdp, abs_pct = [], [], []
+    for m in models_wcrc:
+        r_raw = [r for r in rep_sub if r["model_key"] == m and r["method_row"] == "Raw"][0]
+        r_wc = [r for r in rep_sub if r["model_key"] == m and r["method_row"] == "Full_WCRC"][0]
+        raw_fdp.append(float(r_raw["far_pooled_fdp"]))
+        wcrc_fdp.append(float(r_wc["far_pooled_fdp"]))
+        abs_pct.append(float(r_wc["far_abstention_rate"]) * 100.0)
+
+    fig4, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(12.2, 4.7))
+    plt.subplots_adjust(left=0.06, right=0.98, top=0.87, bottom=0.25, wspace=0.20)
+
+    # Panel (a): Theorem 1B A1 violations
+    xa = np.arange(len(models_a1))
+    log_raw = [np.log10(v + 1.0) for v in raw_totals]
+    log_a1 = [np.log10(v + 1.0) for v in a1_totals]
+    bw = 0.38
+    ax_a.bar(xa - bw / 2, log_raw, width=bw, color=C_ORANGE, edgecolor="white", lw=0.6, label=r"Raw Violations + 1 ($\log_{10}$)")
+    ax_a.bar(xa + bw / 2, log_a1, width=bw, color=C_GREEN, edgecolor="white", lw=0.6, label=r"Post-A1 Violations + 1 ($\log_{10}$)")
+    for idx, (val, lv) in enumerate(zip(raw_totals, log_raw)):
+        lbl = "0" if val == 0 else f"{val:,}"
+        ax_a.text(
+            idx - bw / 2,
+            lv + 0.14,
+            lbl,
+            ha="center",
+            va="bottom",
+            fontsize=6.6,
+            rotation=32 if val >= 1000 else 0,
+            color=C_DARK,
+        )
+    ax_a.set_xticks(xa)
+    ax_a.set_xticklabels([short_labels[m] for m in models_a1], rotation=35, ha="right", fontsize=7.6)
+    ax_a.set_ylim(0.0, 8.3)
+    ax_a.set_ylabel(r"$\log_{10}$(Support-Floor Violations + 1) across 5 panels")
+    ax_a.set_title("(a) Theorem 1B (A1) Physical Support-Floor Invariance", loc="left", fontweight="bold", fontsize=9.5)
+    ax_a.legend(loc="upper left", frameon=False, ncol=1, fontsize=7.5)
+    ax_a.spines[["top", "right"]].set_visible(False)
+
+    # Panel (b): Theorem 1C OOF WCRC across all 13 calibrated models
+    xb = np.arange(len(models_wcrc))
+    ax_b.axhline(0.10, color=C_VERM, ls="--", lw=1.2, label=r"Target FDP $\alpha = 0.10$")
+    ax_b.scatter(xb, raw_fdp, marker="x", s=48, color=C_MUTED, lw=1.5, label="Raw Uncalibrated Top-K FDP", zorder=3)
+    for i in range(len(models_wcrc)):
+        m = models_wcrc[i]
+        col = C_PURPLE if m in ("arc_state_st", "gears") else (C_GREEN if m in ("cpa_esm2", "state_pseudobulk", "scgpt_ft") else C_BLUE)
+        ax_b.scatter(i, wcrc_fdp[i], s=52, color=col, edgecolors="white", linewidths=0.7, zorder=4)
+        # Non-overlapping staggered annotations
+        if abs(wcrc_fdp[i]) < 1e-6:
+            y_txt = 0.042
+            va = "bottom"
+        elif i % 2 == 0:
+            y_txt = wcrc_fdp[i] + 0.036
+            va = "bottom"
+        else:
+            y_txt = wcrc_fdp[i] - 0.046
+            va = "top"
+        ax_b.text(i, y_txt, f"{abs_pct[i]:.0f}%", ha="center", va=va, fontsize=6.8, color=C_DARK)
+
+    ax_b.scatter([], [], s=48, color=C_BLUE, label="WCRC Linear / RBF / MLP Heads")
+    ax_b.scatter([], [], s=48, color=C_GREEN, label="WCRC End-to-End Neural Models")
+    ax_b.scatter([], [], s=48, color=C_PURPLE, label="WCRC Track B (PB-Adapted)")
+    ax_b.set_xticks(xb)
+    ax_b.set_xticklabels([short_labels[m] for m in models_wcrc], rotation=38, ha="right", fontsize=7.5)
+    ax_b.set_ylim(-0.07, 0.94)
+    ax_b.set_ylabel("Far-Shift Pooled FDP (Replogle K562->RPE1)")
+    ax_b.set_title("(b) Theorem 1C OOF WCRC Risk Control (% = Abstention)", loc="left", fontweight="bold", fontsize=9.5)
+    ax_b.legend(loc="upper right", ncol=2, frameon=True, facecolor="white", framealpha=0.92, edgecolor="none", fontsize=6.8)
+    ax_b.spines[["top", "right"]].set_visible(False)
+
+    for ext in ("pdf", "svg"):
+        fig4.savefig(fig_dir / f"fig4_wellsafe_v5_a1_and_wcrc_invariance.{ext}", bbox_inches="tight")
+    if preview_dir is not None:
+        fig4.savefig(preview_dir / "fig4_v5_preview.png", dpi=200, bbox_inches="tight")
+    plt.close(fig4)
+    print(f"[PASS] Rendered V5 Figure 4 -> {fig_dir}", flush=True)
 
 
 def main() -> int:
@@ -560,9 +691,11 @@ def main() -> int:
 
     if args.mode == "full":
         v5_json = REPO_ROOT / "outputs/stage2/stage2_v5_paired_and_multiseed.json"
+        table3_csv = REPO_ROOT / "manuscripts/v4_stage2_wellsafe_tables/table3_stage2_theorem1b_a1_cross_arch_invariance.csv"
         table4_csv = REPO_ROOT / "manuscripts/v4_stage2_wellsafe_tables/table4_stage2_theorem1c_wcrc_cross_arch_audit.csv"
         v5_tables = REPO_ROOT / "manuscripts/v5_nature_tables"
         render_ed_figures_and_tables(v5_json, table4_csv, fig_dir, v5_tables, preview_dir=args.preview_dir)
+        render_fig4_v5_a1_and_wcrc(table3_csv, table4_csv, fig_dir, preview_dir=args.preview_dir)
     return 0
 
 
