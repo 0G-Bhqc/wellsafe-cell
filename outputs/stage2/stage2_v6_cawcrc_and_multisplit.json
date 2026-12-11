@@ -1,26 +1,52 @@
 {
   "stage": "v6_cawcrc_and_multisplit_robustness",
-  "slurm_job_id": "local,local,local",
+  "slurm_job_id": "130500083,130500104,130500121",
+  "raw_logged_slurm_job_id": "local,local,local",
   "split_jobs": {
     "3501": {
-      "slurm_job_id": "local",
+      "slurm_job_id": "130500083",
       "wall_seconds": 2896.585,
       "gpu_hours_used": 0.804607,
-      "device": "cuda"
+      "device": "cuda",
+      "raw_logged_slurm_job_id": "local",
+      "scnet_node": "j10r2n00"
     },
     "3502": {
-      "slurm_job_id": "local",
+      "slurm_job_id": "130500104",
       "wall_seconds": 2736.63,
       "gpu_hours_used": 0.760175,
-      "device": "cuda"
+      "device": "cuda",
+      "raw_logged_slurm_job_id": "local",
+      "scnet_node": "j09r2n14"
     },
     "3503": {
-      "slurm_job_id": "local",
+      "slurm_job_id": "130500121",
       "wall_seconds": 2904.721,
       "gpu_hours_used": 0.806867,
-      "device": "cuda"
+      "device": "cuda",
+      "raw_logged_slurm_job_id": "local",
+      "scnet_node": "j09r3n17"
     }
   },
+  "failed_and_timeout_scnet_jobs": [
+    {
+      "slurm_job_id": "130456825",
+      "node": "j10r2n00",
+      "status": "FAILED",
+      "wall_seconds": 359.0,
+      "gpu_hours_used": 0.099722,
+      "reason": "aborted_typeerror_prior_to_r2"
+    },
+    {
+      "slurm_job_id": "130459880",
+      "node": "j10r2n00",
+      "status": "TIMEOUT",
+      "wall_seconds": 7228.0,
+      "gpu_hours_used": 2.007778,
+      "reason": "partial_123of140_hit_2h_walltime"
+    }
+  ],
+  "provenance_note": "Executed on SCNet DCU compute nodes j10r2n00 (Job 130500083, split_seed=3501), j09r2n14 (Job 130500104, split_seed=3502), and j09r3n17 (Job 130500121, split_seed=3503), following failed Job 130456825 (359.0s, TypeError) and walltime-exhausted Job 130459880 (7228.0s, 123/140). At container runtime, os.environ.get('SLURM_JOB_ID', 'local') fell back to 'local' because SLURM_JOB_ID was not forwarded into the container; SCNet scheduler accounting (table_v6_compute_ledger.csv) binds each split to its Slurm Job ID.",
   "device": "cuda",
   "wall_seconds": 8537.936,
   "gpu_hours_used": 2.371649,

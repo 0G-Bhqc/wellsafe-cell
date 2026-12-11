@@ -364,6 +364,60 @@ def write_native_state_csv(native_json: Path, tables_dir: Path) -> list[dict[str
     return recs
 
 
+def sync_supplementary_table_s4(repo_root: Path) -> Path:
+    """Deterministically rewrite Table S4 rows in supplementary_wellsafe_v6_0.tex from V6 CSV & JSON."""
+    csv_path = repo_root / "manuscripts/v6_nature_tables/table_v6_official_native_state_audit.csv"
+    json_path = repo_root / "outputs/stage2/stage2_v6_official_native_state_audit.json"
+    tex_path = repo_root / "manuscripts/supplementary_wellsafe_v6_0.tex"
+
+    with csv_path.open("r", newline="", encoding="utf-8") as fh:
+        csv_rows = list(csv.DictReader(fh))
+    native_json = json.loads(json_path.read_text(encoding="utf-8"))
+    json_lookup = {(r["model_label"], r["cell_line"]): r for r in native_json["records"]}
+    if len(csv_rows) != 8 or len(json_lookup) != 8:
+        raise RuntimeError(f"Expected 8 native State audit rows, got csv={len(csv_rows)}, json={len(json_lookup)}")
+
+    cell_disp = {"k562": "K562", "rpe1": "RPE1", "hepg2": "HepG2", "jurkat": "Jurkat"}
+    tex_lines: list[str] = []
+    for idx, r in enumerate(csv_rows):
+        jr = json_lookup[(r["model_label"], r["cell_line"])]
+        assert jr["splits"]["fit"] == int(r["n_fit"])
+        assert jr["splits"]["tune"] == int(r["n_tune"])
+        assert jr["splits"]["cal"] == int(r["n_cal"])
+        assert jr["splits"]["test"] == int(r["n_test"])
+        assert abs(jr["native_de_jaccard"] - float(r["native_de_jaccard"])) < 1e-5
+
+        short_mod = "ST-SE" if "ST-SE" in r["model_label"] else "ST-HVG"
+        c_lbl = cell_disp[r["cell_line"]]
+        splits_str = f"({r['n_fit']}/{r['n_tune']}/{r['n_cal']}/{r['n_test']})"
+        jacc_str = f"{float(r['native_de_jaccard']):.4f}"
+        wcrc_all_cond = f"{float(r['full_wcrc_all_cond_fdp']):.4f}"
+        wcrc_far_cond = f"{float(r['full_wcrc_far_cond_fdp']):.4f}"
+        wcrc_far_pl = f"{float(r['full_wcrc_far_pooled_fdp']):.4f}"
+        far_abs = f"{float(r['full_wcrc_far_abstention']) * 100.0:.1f}\\%"
+        k_gate = str(int(r["k_gate"]))
+        ca10_all_p = f"{float(r['cawcrc_all_a10_p_bet']):.4f}"
+        ca20_far_p = f"{float(r['cawcrc_far_a20_p_bet']):.4f}"
+        row_end = "\\\\\\midrule" if idx == 3 else "\\\\"
+        tex_lines.append(
+            f"\\texttt{{{short_mod}}} & \\texttt{{{c_lbl}}} {splits_str} & {jacc_str} & {wcrc_all_cond} & "
+            f"{wcrc_far_cond} / {wcrc_far_pl} & {far_abs} & {k_gate} & {ca10_all_p} & {ca20_far_p}{row_end}"
+        )
+
+    tex = tex_path.read_text(encoding="utf-8")
+    begin_tok = "% BEGIN AUTO-GENERATED TABLE S4"
+    end_tok = "% END AUTO-GENERATED TABLE S4"
+    b_idx = tex.find(begin_tok)
+    e_idx = tex.find(end_tok)
+    if b_idx < 0 or e_idx < 0 or e_idx <= b_idx:
+        raise RuntimeError("Missing AUTO-GENERATED TABLE S4 markers in supplementary_wellsafe_v6_0.tex")
+    new_block = begin_tok + "\n" + "\n".join(tex_lines) + "\n"
+    updated = tex[:b_idx] + new_block + tex[e_idx:]
+    tex_path.write_text(updated, encoding="utf-8")
+    print(f"[PASS] Synced Table S4 (8 rows) -> {tex_path}", flush=True)
+    return tex_path
+
+
 def render_scnet_tables_and_figures(
     native_recs: list[dict[str, Any]],
     scnet_json: Path,
@@ -706,9 +760,13 @@ def render_scnet_tables_and_figures(
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--mode", choices=("pre_scnet", "full"), required=True)
+    ap.add_argument("--mode", choices=("pre_scnet", "full", "sync_table_s4"), required=True)
     ap.add_argument("--preview-dir", type=Path, default=None)
     args = ap.parse_args()
+
+    if args.mode == "sync_table_s4":
+        sync_supplementary_table_s4(REPO_ROOT)
+        return 0
 
     fig_dir = REPO_ROOT / "outputs/figures"
     tables_dir = REPO_ROOT / "manuscripts/v6_nature_tables"
@@ -729,6 +787,7 @@ def main() -> int:
             fig_dir,
             preview_dir=args.preview_dir,
         )
+    sync_supplementary_table_s4(REPO_ROOT)
     return 0
 
 

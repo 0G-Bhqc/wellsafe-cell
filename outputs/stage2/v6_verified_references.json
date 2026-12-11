@@ -735,7 +735,7 @@
       "year": 2026,
       "volume": "656",
       "pages": "183--191",
-      "doi": "10.1101/2023.11.28.568918",
+      "doi": "10.1038/s41586-026-10689-z",
       "arxiv_id": ""
     },
     "piran2024": {
@@ -1079,17 +1079,17 @@
       "arxiv_id": "2103.03323"
     },
     "waudbysmith2024": {
-      "source": "CrossRef",
+      "source": "OpenAlex",
       "title": "Estimating means of bounded random variables by betting",
       "authors": [
-        "Waudby-Smith, Ian",
-        "Ramdas, Aaditya"
+        "Ian Waudby-Smith",
+        "Aaditya Ramdas"
       ],
-      "first_author": "Waudby-Smith, Ian",
-      "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
-      "year": 2024,
+      "first_author": "Ian Waudby-Smith",
+      "venue": "Journal of the Royal Statistical Society Series B (Statistical Methodology)",
+      "year": 2023,
       "volume": "86",
-      "pages": "1-27",
+      "pages": "1--27",
       "doi": "10.1093/jrsssb/qkad009",
       "arxiv_id": ""
     }

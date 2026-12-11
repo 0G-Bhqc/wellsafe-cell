@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.22)  11 DEC 2026 16:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.22)  11 DEC 2026 21:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -448,88 +448,108 @@ LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
  [1
 
 {/Users/guojihui/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/guojihui/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}]
-<../outputs/figures/fig0_wellsafe_v6_overview_schematic.pdf, id=127, 810.86943pt x 495.61348pt>
+<../outputs/figures/fig0_wellsafe_v6_overview_schematic.pdf, id=130, 810.86943pt x 495.61348pt>
 File: ../outputs/figures/fig0_wellsafe_v6_overview_schematic.pdf Graphic file (type pdf)
 <use ../outputs/figures/fig0_wellsafe_v6_overview_schematic.pdf>
 Package pdftex.def Info: ../outputs/figures/fig0_wellsafe_v6_overview_schematic.pdf  used on input line 45.
 (pdftex.def)             Requested size: 506.17455pt x 309.3871pt.
  [2 <../outputs/figures/fig0_wellsafe_v6_overview_schematic.pdf>]
-<../outputs/figures/fig1_wellsafe_stage2_cross_arch_performance.pdf, id=175, 1186.85277pt x 377.80748pt>
+<../outputs/figures/fig1_wellsafe_stage2_cross_arch_performance.pdf, id=177, 1186.85277pt x 377.80748pt>
 File: ../outputs/figures/fig1_wellsafe_stage2_cross_arch_performance.pdf Graphic file (type pdf)
 <use ../outputs/figures/fig1_wellsafe_stage2_cross_arch_performance.pdf>
-Package pdftex.def Info: ../outputs/figures/fig1_wellsafe_stage2_cross_arch_performance.pdf  used on input line 75.
+Package pdftex.def Info: ../outputs/figures/fig1_wellsafe_stage2_cross_arch_performance.pdf  used on input line 53.
 (pdftex.def)             Requested size: 506.17455pt x 161.12813pt.
-LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <7> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 93.
-<../outputs/figures/fig2_wellsafe_stage2_arc_cell_eval2_ci.pdf, id=176, 861.63783pt x 344.33443pt>
+<../outputs/figures/fig2_wellsafe_stage2_arc_cell_eval2_ci.pdf, id=178, 861.63783pt x 344.33443pt>
 File: ../outputs/figures/fig2_wellsafe_stage2_arc_cell_eval2_ci.pdf Graphic file (type pdf)
 <use ../outputs/figures/fig2_wellsafe_stage2_arc_cell_eval2_ci.pdf>
-Package pdftex.def Info: ../outputs/figures/fig2_wellsafe_stage2_arc_cell_eval2_ci.pdf  used on input line 104.
+Package pdftex.def Info: ../outputs/figures/fig2_wellsafe_stage2_arc_cell_eval2_ci.pdf  used on input line 60.
 (pdftex.def)             Requested size: 506.17455pt x 202.28337pt.
- [3 <../outputs/figures/fig1_wellsafe_stage2_cross_arch_performance.pdf>] [4 <../outputs/figures/fig2_wellsafe_stage2_arc_cell_eval2_ci.pdf>]
-<../outputs/figures/fig4_wellsafe_v5_a1_and_wcrc_invariance.pdf, id=406, 850.15732pt x 285.90453pt>
+ [3 <../outputs/figures/fig1_wellsafe_stage2_cross_arch_performance.pdf> <../outputs/figures/fig2_wellsafe_stage2_arc_cell_eval2_ci.pdf>]
+<../outputs/figures/fig4_wellsafe_v5_a1_and_wcrc_invariance.pdf, id=399, 850.15732pt x 285.90453pt>
 File: ../outputs/figures/fig4_wellsafe_v5_a1_and_wcrc_invariance.pdf Graphic file (type pdf)
 <use ../outputs/figures/fig4_wellsafe_v5_a1_and_wcrc_invariance.pdf>
-Package pdftex.def Info: ../outputs/figures/fig4_wellsafe_v5_a1_and_wcrc_invariance.pdf  used on input line 154.
+Package pdftex.def Info: ../outputs/figures/fig4_wellsafe_v5_a1_and_wcrc_invariance.pdf  used on input line 93.
 (pdftex.def)             Requested size: 506.17455pt x 170.22655pt.
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 158.
- [5]
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 163.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 97.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 102.
  (/Users/guojihui/Library/TinyTeX/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-)
-<../outputs/figures/fig5_wellsafe_v6_native_state_and_cawcrc.pdf, id=421, 851.48032pt x 578.94038pt>
+) [4]
+<../outputs/figures/fig5_wellsafe_v6_native_state_and_cawcrc.pdf, id=415, 851.48032pt x 578.94038pt>
 File: ../outputs/figures/fig5_wellsafe_v6_native_state_and_cawcrc.pdf Graphic file (type pdf)
 <use ../outputs/figures/fig5_wellsafe_v6_native_state_and_cawcrc.pdf>
-Package pdftex.def Info: ../outputs/figures/fig5_wellsafe_v6_native_state_and_cawcrc.pdf  used on input line 186.
+Package pdftex.def Info: ../outputs/figures/fig5_wellsafe_v6_native_state_and_cawcrc.pdf  used on input line 107.
 (pdftex.def)             Requested size: 506.17455pt x 344.1602pt.
- [6 <../outputs/figures/fig4_wellsafe_v5_a1_and_wcrc_invariance.pdf>] [7 <../outputs/figures/fig5_wellsafe_v6_native_state_and_cawcrc.pdf>]
-Underfull \hbox (badness 3189) in paragraph at lines 219--220
+ [5 <../outputs/figures/fig4_wellsafe_v5_a1_and_wcrc_invariance.pdf>] [6 <../outputs/figures/fig5_wellsafe_v6_native_state_and_cawcrc.pdf>]
+Underfull \hbox (badness 3189) in paragraph at lines 140--141
 \T1/ptm/m/n/10 Official zero-shot na-tive single-cell \T1/cmtt/m/n/10 State \T1/ptm/m/n/10 pre-dic-tions and ground truth DE ma-tri-ces (\T1/cmtt/m/n/10 zeroshot/{cell}/eval_
  []
 
-[8]
-Underfull \hbox (badness 5490) in paragraph at lines 222--223
+
+Underfull \hbox (badness 3428) in paragraph at lines 140--141
+\T1/ptm/m/n/10 mit \T1/cmtt/m/n/10 0fa8874b6e3bdf909b09c53c97ad5dc58b18a08f\T1/ptm/m/n/10 ) and \T1/cmtt/m/n/10 arcinstitute/ST-HVG-Replogle \T1/ptm/m/n/10 (pinned HF com-mit
+ []
+
+
+Underfull \hbox (badness 1048) in paragraph at lines 140--141
+\T1/cmtt/m/n/10 60c3810286eb3ac36387b6eeb0b5b921cc3576e0\T1/ptm/m/n/10 ), SHA256-verified per CSV file and de-ter-min-is-ti-cally target-hashed
+ []
+
+
+Underfull \hbox (badness 5490) in paragraph at lines 143--144
 \T1/ptm/m/n/10 All Stage 2--V6.0 code (\T1/cmtt/m/n/10 wellsafe_cawcrc.py\T1/ptm/m/n/10 , \T1/cmtt/m/n/10 audit_official_native_state_v6.py\T1/ptm/m/n/10 , \T1/cmtt/m/n/10 run_v6_cawcrc_and_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 222--223
+Underfull \hbox (badness 10000) in paragraph at lines 143--144
 \T1/cmtt/m/n/10 multisplit_scnet.py\T1/ptm/m/n/10 , \T1/cmtt/m/n/10 render_wellsafe_v6_nature_assets.py\T1/ptm/m/n/10 , \T1/cmtt/m/n/10 verify_v6_bibliography.py\T1/ptm/m/n/10 , \T1/cmtt/m/n/10 audit_v6_
  []
 
 
-Underfull \hbox (badness 2600) in paragraph at lines 222--223
-\T1/ptm/m/n/10 fol-low orig-i-nal repos-i-to-ries (\T1/cmtt/m/n/10 Replogle GWPS\T1/ptm/m/n/10 , \T1/cmtt/m/n/10 X-Atlas PIE\T1/ptm/m/n/10 , \T1/cmtt/m/n/10 Arc VCC 2025 H1\T1/ptm/m/n/10 , \T1/cmtt/m/n/10 arcinstitute/ST-SE-Replogle\T1/ptm/m/n/10 ,
+Underfull \hbox (badness 4673) in paragraph at lines 143--144
+\T1/ptm/m/n/10 ($\T1/cmtt/m/n/10 environments / wellsafe _ v6 _ pinned _ requirements . txt$\T1/ptm/m/n/10 ), and \T1/cmtt/m/n/10 SymPy\T1/ptm/m/n/10 /\T1/cmtt/m/n/10 pytest \T1/ptm/m/n/10 ver-i-fi-ca-tion suites (\T1/cmtt/m/n/10 tests/test_
  []
 
-<../outputs/figures/ed_fig1_wellsafe_v5_multiseed_stability.pdf, id=510, 789.33904pt x 282.68784pt>
-File: ../outputs/figures/ed_fig1_wellsafe_v5_multiseed_stability.pdf Graphic file (type pdf)
-<use ../outputs/figures/ed_fig1_wellsafe_v5_multiseed_stability.pdf>
-Package pdftex.def Info: ../outputs/figures/ed_fig1_wellsafe_v5_multiseed_stability.pdf  used on input line 231.
-(pdftex.def)             Requested size: 506.17455pt x 181.28192pt.
-<../outputs/figures/ed_fig2_wellsafe_v5_paired_and_prop1d.pdf, id=511, 799.0179pt x 337.34518pt>
-File: ../outputs/figures/ed_fig2_wellsafe_v5_paired_and_prop1d.pdf Graphic file (type pdf)
-<use ../outputs/figures/ed_fig2_wellsafe_v5_paired_and_prop1d.pdf>
-Package pdftex.def Info: ../outputs/figures/ed_fig2_wellsafe_v5_paired_and_prop1d.pdf  used on input line 236.
-(pdftex.def)             Requested size: 506.17455pt x 213.70735pt.
-<../outputs/figures/ed_fig3_wellsafe_v6_multisplit_and_kelly_mc.pdf, id=512, 847.0105pt x 304.11597pt>
-File: ../outputs/figures/ed_fig3_wellsafe_v6_multisplit_and_kelly_mc.pdf Graphic file (type pdf)
-<use ../outputs/figures/ed_fig3_wellsafe_v6_multisplit_and_kelly_mc.pdf>
-Package pdftex.def Info: ../outputs/figures/ed_fig3_wellsafe_v6_multisplit_and_kelly_mc.pdf  used on input line 241.
-(pdftex.def)             Requested size: 506.17455pt x 181.7378pt.
-[9 <../outputs/figures/ed_fig1_wellsafe_v5_multiseed_stability.pdf>] [10 <../outputs/figures/ed_fig2_wellsafe_v5_paired_and_prop1d.pdf> <../outputs/figures/ed_fig3_wellsafe_v6_multisplit_and_kelly_mc.pdf>]
-Underfull \hbox (badness 1077) in paragraph at lines 264--265
+
+Underfull \hbox (badness 1028) in paragraph at lines 143--144
+\T1/ptm/m/n/10 and check-points re-main gov-erned by their re-spec-tive li-censes (Sup-ple-ment Ta-ble S7): \T1/cmtt/m/n/10 Replogle GWPS \T1/ptm/m/n/10 (\T1/cmtt/m/n/10 K562\T1/ptm/m/n/10 /\T1/cmtt/m/n/10 RPE1
+ []
+
+
+Underfull \hbox (badness 4805) in paragraph at lines 143--144
+\T1/ptm/m/n/10 and Hug-ging-Face na-tive \T1/cmtt/m/n/10 State \T1/ptm/m/n/10 mod-els \T1/cmtt/m/n/10 arcinstitute/ST-SE-Replogle \T1/ptm/m/n/10 and \T1/cmtt/m/n/10 arcinstitute/ST-HVG-Replogle
+ []
+
+[7] [8]
+Underfull \hbox (badness 1077) in paragraph at lines 173--174
 []\T1/ptm/m/n/8 Bunne, C. \T1/ptm/m/it/8 et al. \T1/ptm/m/n/8 Learn-ing single-cell per-tur-ba-tion re-sponses us-ing neu-ral op-ti-mal trans-port. \T1/ptm/m/it/8 Na-ture Meth-ods \T1/ptm/b/n/8 20\T1/ptm/m/n/8 , 1759--1768 (2023). DOI:
  []
 
 
-Underfull \hbox (badness 1292) in paragraph at lines 278--279
+Underfull \hbox (badness 1292) in paragraph at lines 187--188
 []\T1/ptm/m/n/8 Kapoor, S. & Narayanan, A. Leak-age and the re-pro-ducibil-ity cri-sis in machine-learning-based sci-ence. \T1/ptm/m/it/8 Pat-terns \T1/ptm/b/n/8 4\T1/ptm/m/n/8 , 100804 (2023). DOI:
  []
 
-[11] [12] (./wellsafe_cell_v6_0.aux)
+[9]
+<../outputs/figures/ed_fig1_wellsafe_v5_multiseed_stability.pdf, id=517, 789.33904pt x 282.68784pt>
+File: ../outputs/figures/ed_fig1_wellsafe_v5_multiseed_stability.pdf Graphic file (type pdf)
+<use ../outputs/figures/ed_fig1_wellsafe_v5_multiseed_stability.pdf>
+Package pdftex.def Info: ../outputs/figures/ed_fig1_wellsafe_v5_multiseed_stability.pdf  used on input line 215.
+(pdftex.def)             Requested size: 506.17455pt x 181.28192pt.
+<../outputs/figures/ed_fig2_wellsafe_v5_paired_and_prop1d.pdf, id=518, 799.0179pt x 337.34518pt>
+File: ../outputs/figures/ed_fig2_wellsafe_v5_paired_and_prop1d.pdf Graphic file (type pdf)
+<use ../outputs/figures/ed_fig2_wellsafe_v5_paired_and_prop1d.pdf>
+Package pdftex.def Info: ../outputs/figures/ed_fig2_wellsafe_v5_paired_and_prop1d.pdf  used on input line 220.
+(pdftex.def)             Requested size: 506.17455pt x 213.70735pt.
+<../outputs/figures/ed_fig3_wellsafe_v6_multisplit_and_kelly_mc.pdf, id=519, 847.0105pt x 304.11597pt>
+File: ../outputs/figures/ed_fig3_wellsafe_v6_multisplit_and_kelly_mc.pdf Graphic file (type pdf)
+<use ../outputs/figures/ed_fig3_wellsafe_v6_multisplit_and_kelly_mc.pdf>
+Package pdftex.def Info: ../outputs/figures/ed_fig3_wellsafe_v6_multisplit_and_kelly_mc.pdf  used on input line 225.
+(pdftex.def)             Requested size: 506.17455pt x 181.7378pt.
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <7> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 263.
+ [10 <../outputs/figures/ed_fig1_wellsafe_v5_multiseed_stability.pdf>] [11 <../outputs/figures/ed_fig2_wellsafe_v5_paired_and_prop1d.pdf> <../outputs/figures/ed_fig3_wellsafe_v6_multisplit_and_kelly_mc.pdf>] [12] (./wellsafe_cell_v6_0.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
@@ -538,18 +558,18 @@ Package rerunfilecheck Info: File `wellsafe_cell_v6_0.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 13571 strings out of 468958
- 216536 string characters out of 5453524
- 666879 words of memory out of 5000000
- 42493 multiletter control sequences out of 15000+600000
- 690617 words of font info for 119 fonts, out of 8000000 for 9000
+ 13574 strings out of 468958
+ 216565 string characters out of 5453524
+ 669945 words of memory out of 5000000
+ 42494 multiletter control sequences out of 15000+600000
+ 690930 words of font info for 120 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 74i,15n,79p,2739b,602s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </Users/guojihui/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecit1000.600pk> </Users/guojihui/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk> </Users/guojihui/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0800.525pk> </Users/guojihui/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk> </Users/guojihui/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0900.600pk></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on wellsafe_cell_v6_0.pdf (12 pages, 809629 bytes).
+ 74i,14n,79p,1904b,598s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </Users/guojihui/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecit1000.600pk> </Users/guojihui/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk> </Users/guojihui/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0800.525pk> </Users/guojihui/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0800.600pk> </Users/guojihui/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk> </Users/guojihui/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0900.600pk></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></Users/guojihui/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on wellsafe_cell_v6_0.pdf (12 pages, 816173 bytes).
 PDF statistics:
- 915 PDF objects out of 1000 (max. 8388607)
- 423 compressed objects within 5 object streams
- 94 named destinations out of 1000 (max. 500000)
+ 946 PDF objects out of 1000 (max. 8388607)
+ 429 compressed objects within 5 object streams
+ 96 named destinations out of 1000 (max. 500000)
  41 words of extra memory for PDF output out of 10000 (max. 10000000)
 

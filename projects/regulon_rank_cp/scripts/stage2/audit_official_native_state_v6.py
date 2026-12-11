@@ -17,6 +17,7 @@ import json
 import os
 import shutil
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -48,7 +49,19 @@ from projects.regulon_rank_cp.src.wellsafe_stage2_eval import (
 
 
 REPOS = ("arcinstitute/ST-SE-Replogle", "arcinstitute/ST-HVG-Replogle")
+HF_PINNED_REVISIONS: dict[str, str] = {
+    "arcinstitute/ST-SE-Replogle": "0fa8874b6e3bdf909b09c53c97ad5dc58b18a08f",
+    "arcinstitute/ST-HVG-Replogle": "60c3810286eb3ac36387b6eeb0b5b921cc3576e0",
+}
 CELLS = ("k562", "rpe1", "hepg2", "jurkat")
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _bh_fdr(pvals: list[float]) -> list[float]:
@@ -174,19 +187,25 @@ def audit_one_pair(
     cell: str,
     tmp_dir: Path,
     *,
+    revision: str | None = None,
     alpha: float = 0.10,
     delta: float = 0.05,
     seed: int = 3501,
 ) -> dict[str, Any]:
     """Download, audit, and immediately delete one official native State (repo, cell) pair."""
     t_start = time.monotonic()
+    hf_rev = revision or HF_PINNED_REVISIONS.get(repo)
+    if hf_rev is None:
+        raise ValueError(f"Unpinned HuggingFace repository {repo!r}: add commit revision to HF_PINNED_REVISIONS.")
     sub_dir = tmp_dir / f"{repo.split('/')[-1]}_{cell}"
     sub_dir.mkdir(parents=True, exist_ok=True)
     try:
         pred_fn = f"zeroshot/{cell}/eval_final.ckpt/{cell}_pred_de.csv"
         real_fn = f"zeroshot/{cell}/eval_final.ckpt/{cell}_real_de.csv"
-        pred_csv = Path(hf_hub_download(repo_id=repo, filename=pred_fn, local_dir=str(sub_dir)))
-        real_csv = Path(hf_hub_download(repo_id=repo, filename=real_fn, local_dir=str(sub_dir)))
+        pred_csv = Path(hf_hub_download(repo_id=repo, filename=pred_fn, revision=hf_rev, local_dir=str(sub_dir)))
+        real_csv = Path(hf_hub_download(repo_id=repo, filename=real_fn, revision=hf_rev, local_dir=str(sub_dir)))
+        pred_csv_sha256 = _sha256_file(pred_csv)
+        real_csv_sha256 = _sha256_file(real_csv)
         mat = _load_aligned_matrices(pred_csv, real_csv)
     finally:
         shutil.rmtree(sub_dir, ignore_errors=True)
@@ -339,6 +358,11 @@ def audit_one_pair(
     elapsed = time.monotonic() - t_start
     return {
         "repo": repo,
+        "hf_revision": hf_rev,
+        "input_csv_sha256": {
+            "pred_de_csv": pred_csv_sha256,
+            "real_de_csv": real_csv_sha256,
+        },
         "model_label": "ST-SE (Official SC)" if "ST-SE" in repo else "ST-HVG (Official SC)",
         "cell_line": cell,
         "n_targets": len(targets),
@@ -389,15 +413,12 @@ def main() -> int:
     )
     args = ap.parse_args()
 
-    tmp_dir = Path("/tmp/ws_v6_native_state")
-    shutil.rmtree(tmp_dir, ignore_errors=True)
-    tmp_dir.mkdir(parents=True, exist_ok=True)
-
-    records: list[dict[str, Any]] = []
-    try:
+    with tempfile.TemporaryDirectory(prefix="ws_v6_native_state_") as tmp_root:
+        tmp_dir = Path(tmp_root)
+        records: list[dict[str, Any]] = []
         for repo in REPOS:
             for cell in CELLS:
-                print(f"[Native-State V6] Auditing {repo} / {cell} ...", flush=True)
+                print(f"[Native-State V6] Auditing {repo}@{HF_PINNED_REVISIONS[repo][:10]} / {cell} ...", flush=True)
                 rec = audit_one_pair(repo, cell, tmp_dir)
                 records.append(rec)
                 print(
@@ -409,8 +430,6 @@ def main() -> int:
                     f"CA20(cert={rec['ca_wcrc_all_a20']['certified_active']},Pl={rec['ca_wcrc_all_a20']['pooled_fdp']:.4f},abs={rec['ca_wcrc_all_a20']['abstention_rate']:.2%},TP={rec['ca_wcrc_all_a20']['total_true_positives']})",
                     flush=True,
                 )
-    finally:
-        shutil.rmtree(tmp_dir, ignore_errors=True)
 
     # Apply BH correction across all 8 (repo, cell) comparisons vs Mean-Delta
     qvals = _bh_fdr([r["wilcoxon_p_vs_md"] for r in records])
@@ -419,6 +438,7 @@ def main() -> int:
 
     out = {
         "stage": "v6_official_native_single_cell_state_audit",
+        "hf_pinned_revisions": HF_PINNED_REVISIONS,
         "alpha": 0.10,
         "delta": 0.05,
         "seed": 3501,

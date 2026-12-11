@@ -1,0 +1,1179 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "fileProperty": "cr:fileProperty",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "WellSafe-Cell V6.0 Benchmark & Conformal Risk Control Release",
+  "description": "Zero-leakage 4-way cluster-disjoint audit tables, native single-cell Arc State zero-shot evaluation outputs (11,518 evaluations across K562, RPE1, HepG2, and Jurkat under pinned HuggingFace commits arcinstitute/ST-SE-Replogle@0fa8874b6e3bdf909b09c53c97ad5dc58b18a08f and arcinstitute/ST-HVG-Replogle@60c3810286eb3ac36387b6eeb0b5b921cc3576e0), Theorem 1B physical support audits, Theorem 1D CA-WCRC certification tables, and compute provenance ledgers. Upstream wet-lab sources retain their original licenses: Replogle GWPS (CC BY 4.0), X-Atlas/Orion PIE (CC BY-NC-SA 4.0), Arc VCC 2025 H1 (CC0 1.0), Tahoe-100M (CC0 1.0), and Arc Institute State checkpoints (arc-institute-model-license).",
+  "version": "6.1.0",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "url": "https://huggingface.co/arcinstitute/ST-SE-Replogle",
+  "citeAs": "@article{guo2026wellsafe, title={Cross-Architecture Physical Support Invariance, the Mean-Delta Ceiling, and Conditional Active-Call Conformal Certification in Virtual-Cell Modeling}, author={Guo, Jihui}, journal={Nature Methods (Submitted Analysis, v6.1-wellsafe-nature-methods)}, year={2026}}",
+  "datePublished": "2026-12-11",
+  "creator": {
+    "@type": "sc:Person",
+    "name": "Jihui Guo",
+    "affiliation": "School of Computer Science, Nanjing University of Information Science & Technology"
+  },
+  "keywords": [
+    "single-cell perturb-seq",
+    "virtual cell modeling",
+    "conformal risk control",
+    "data leakage",
+    "physical support invariance",
+    "Arc State",
+    "CA-WCRC"
+  ],
+  "isLiveDataset": false,
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "v6_native_state_csv",
+      "name": "table_v6_official_native_state_audit.csv",
+      "description": "Official native single-cell State audit (ST-SE & ST-HVG across K562, RPE1, HepG2, Jurkat; 11,518 zero-shot evaluations).",
+      "contentUrl": "manuscripts/v6_nature_tables/table_v6_official_native_state_audit.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "b67f511f896f3d6cc63edfa43f90fdcf0cb95b1b0d2dde98e0937a0d81d6542e",
+      "contentSize": "3593 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v6_cawcrc_csv",
+      "name": "table_v6_cawcrc_vs_wcrc_5panels.csv",
+      "description": "50 model-panel Theorem 1C Full_WCRC vs Theorem 1D CA-WCRC audit.",
+      "contentUrl": "manuscripts/v6_nature_tables/table_v6_cawcrc_vs_wcrc_5panels.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "be107e0dd4209adc13df41bfc9828fb7058a0d934b1439930f71ddda5e8c9982",
+      "contentSize": "10216 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v6_multisplit_csv",
+      "name": "table_v6_multisplit_robustness.csv",
+      "description": "Three-split cluster-disjoint robustness summary (split_seed 3501-3503; 135 evaluations).",
+      "contentUrl": "manuscripts/v6_nature_tables/table_v6_multisplit_robustness.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "75be81e56deeec9ecb11d704839601b01d85011161fbe329ad1129f2e8fdd128",
+      "contentSize": "5381 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v6_compute_ledger_csv",
+      "name": "table_v6_compute_ledger.csv",
+      "description": "Complete Stage 2-V6.0 SCNet and ephemeral Colab compute ledger (9.473563 GPUh Stage 2-V6.0; 0 B retained large caches).",
+      "contentUrl": "manuscripts/v6_nature_tables/table_v6_compute_ledger.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "d61407970cf0f1883d1d1f46371abfe20154cc8de74beb60485ea807672fdf7a",
+      "contentSize": "1966 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v6_native_state_json",
+      "name": "stage2_v6_official_native_state_audit.json",
+      "description": "Full native State audit payload generated by audit_official_native_state_v6.py.",
+      "contentUrl": "outputs/stage2/stage2_v6_official_native_state_audit.json",
+      "encodingFormat": "application/json",
+      "sha256": "9729391141e7be9eaa0b2ef298d5138f76355cf53b7f2dae9ac77ee37ea1b0e2",
+      "contentSize": "55835 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v6_cawcrc_json",
+      "name": "stage2_v6_cawcrc_and_multisplit.json",
+      "description": "Full CA-WCRC and 3-split robustness payload from SCNet Jobs 130500083, 130500104, 130500121.",
+      "contentUrl": "outputs/stage2/stage2_v6_cawcrc_and_multisplit.json",
+      "encodingFormat": "application/json",
+      "sha256": "2e497a11684c070f04eac16082ad7f73f9a7738eb5b832288c54f18c2b8dafad",
+      "contentSize": "480140 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v5_paired_csv",
+      "name": "table_v5_arc_paired_wilcoxon.csv",
+      "description": "Paired perturbation-level Wilcoxon test results on 44 Arc VCC 2025 H1 validation targets.",
+      "contentUrl": "manuscripts/v5_nature_tables/table_v5_arc_paired_wilcoxon.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "63b77edd5b8a4f156d80d5a4109d22d18c8245d034fab32892c0b50c32859853",
+      "contentSize": "2954 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v5_multiseed_csv",
+      "name": "table_v5_multiseed_stability.csv",
+      "description": "Three-seed (3501-3503) neural training stability metrics.",
+      "contentUrl": "manuscripts/v5_nature_tables/table_v5_multiseed_stability.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "69bfdc8edb9b9d8d426633d955a9398db38f0e1fc195774a72efdbbb610d450a",
+      "contentSize": "3269 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v4_leaderboard_csv",
+      "name": "table1_stage2_5panel_cross_arch_leaderboard.csv",
+      "description": "Five-panel 14-architecture pseudobulk Pearson leaderboard with B=1,000 cluster-bootstrap 95% CIs.",
+      "contentUrl": "manuscripts/v4_stage2_wellsafe_tables/table1_stage2_5panel_cross_arch_leaderboard.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "14e40f7f584a4d91d8e39ce01c90f0672b5800f5809562288af2520aa586ed12",
+      "contentSize": "20832 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "wetlab_manifest_json",
+      "name": "public_wetlab_benchmarks_manifest_v3.2.json",
+      "description": "Upstream wet-lab Perturb-seq benchmark URLs and split-hygiene specifications.",
+      "contentUrl": "data_manifests/public_wetlab_benchmarks_manifest_v3.2.json",
+      "encodingFormat": "application/json",
+      "sha256": "179fa0c119096fc03736b4c1b4a69260a874edf89f38e7abe5e5c6fe9f8ea83b",
+      "contentSize": "8584 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "pinned_env_txt",
+      "name": "wellsafe_v6_pinned_requirements.txt",
+      "description": "Exact pinned Python 3.12 runtime dependencies.",
+      "contentUrl": "environments/wellsafe_v6_pinned_requirements.txt",
+      "encodingFormat": "text/plain",
+      "sha256": "f88b8a6cc7b2221a46c5ba664dab7664372079223ece10f944bab38b9041e53e",
+      "contentSize": "3961 B"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "native_state_audit_records",
+      "name": "native_state_audit_records",
+      "description": "Zero-shot native single-cell State audit across K562, RPE1, HepG2, and Jurkat (11,518 target evaluations).",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/model_label",
+          "name": "model_label",
+          "description": "Official State checkpoint variant label",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "model_label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/repo",
+          "name": "repo",
+          "description": "HuggingFace repository ID (arcinstitute/ST-SE-Replogle or ST-HVG-Replogle)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "repo"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/cell_line",
+          "name": "cell_line",
+          "description": "Human cell line evaluated zero-shot",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "cell_line"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/n_targets",
+          "name": "n_targets",
+          "description": "Total evaluated targets on cell line",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "n_targets"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/n_genes",
+          "name": "n_genes",
+          "description": "Number of evaluated genes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "n_genes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/n_fit",
+          "name": "n_fit",
+          "description": "Target-disjoint fit split target count",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "n_fit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/n_tune",
+          "name": "n_tune",
+          "description": "Target-disjoint tune split target count",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "n_tune"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/n_cal",
+          "name": "n_cal",
+          "description": "Target-disjoint single-use calibration target count",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "n_cal"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/n_test",
+          "name": "n_test",
+          "description": "Blind target-disjoint test split target count",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "n_test"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/st_pooled_pearson",
+          "name": "st_pooled_pearson",
+          "description": "Native State pooled Pearson r on test split",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "st_pooled_pearson"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/md_pooled_pearson",
+          "name": "md_pooled_pearson",
+          "description": "Target-fit Mean-Delta pooled Pearson r on test split",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "md_pooled_pearson"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/st_mean_target_pearson",
+          "name": "st_mean_target_pearson",
+          "description": "Native State per-target mean Pearson r",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "st_mean_target_pearson"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/st_r_tgt_ci95_lo",
+          "name": "st_r_tgt_ci95_lo",
+          "description": "Native State per-target Pearson lower 95% CI",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "st_r_tgt_ci95_lo"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/st_r_tgt_ci95_hi",
+          "name": "st_r_tgt_ci95_hi",
+          "description": "Native State per-target Pearson upper 95% CI",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "st_r_tgt_ci95_hi"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/md_mean_target_pearson",
+          "name": "md_mean_target_pearson",
+          "description": "Target-fit Mean-Delta per-target mean Pearson r",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "md_mean_target_pearson"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/paired_delta_r_tgt",
+          "name": "paired_delta_r_tgt",
+          "description": "Paired per-target Pearson delta vs Mean-Delta",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "paired_delta_r_tgt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/wilcoxon_p_vs_md",
+          "name": "wilcoxon_p_vs_md",
+          "description": "Two-sided paired Wilcoxon p-value vs Mean-Delta",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "wilcoxon_p_vs_md"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/wilcoxon_q_bh_vs_md",
+          "name": "wilcoxon_q_bh_vs_md",
+          "description": "Benjamini-Hochberg FDR across 8 cell-line comparisons",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "wilcoxon_q_bh_vs_md"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/native_de_jaccard",
+          "name": "native_de_jaccard",
+          "description": "Native pred_fdr < 0.05 differential-expression Jaccard",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "native_de_jaccard"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/native_de_pooled_fdp",
+          "name": "native_de_pooled_fdp",
+          "description": "Uncalibrated native DE pooled FDP",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "native_de_pooled_fdp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/native_de_mean_fdp",
+          "name": "native_de_mean_fdp",
+          "description": "Uncalibrated native DE mean perturbation FDP",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "native_de_mean_fdp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/full_wcrc_all_cond_fdp",
+          "name": "full_wcrc_all_cond_fdp",
+          "description": "Standard Full_WCRC conditional active-call FDP across all test targets",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "full_wcrc_all_cond_fdp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/full_wcrc_all_pooled_fdp",
+          "name": "full_wcrc_all_pooled_fdp",
+          "description": "Standard Full_WCRC pooled FDP across all test targets",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "full_wcrc_all_pooled_fdp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/full_wcrc_all_abstention",
+          "name": "full_wcrc_all_abstention",
+          "description": "Standard Full_WCRC abstention rate across all test targets",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "full_wcrc_all_abstention"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/full_wcrc_far_cond_fdp",
+          "name": "full_wcrc_far_cond_fdp",
+          "description": "Standard Full_WCRC conditional active FDP on far-shift subset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "full_wcrc_far_cond_fdp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/full_wcrc_far_pooled_fdp",
+          "name": "full_wcrc_far_pooled_fdp",
+          "description": "Standard Full_WCRC pooled FDP on far-shift subset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "full_wcrc_far_pooled_fdp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/full_wcrc_far_abstention",
+          "name": "full_wcrc_far_abstention",
+          "description": "Standard Full_WCRC abstention rate on far-shift subset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "full_wcrc_far_abstention"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/gate_tune_auc",
+          "name": "gate_tune_auc",
+          "description": "Tune-only Stage 1 activity gate ROC-AUC",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "gate_tune_auc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/k_gate",
+          "name": "k_gate",
+          "description": "Adaptive Stage 1 activity threshold k_gate",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "k_gate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/cawcrc_all_a10_cert",
+          "name": "cawcrc_all_a10_cert",
+          "description": "CA-WCRC active certification indicator at alpha=0.10",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "cawcrc_all_a10_cert"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/cawcrc_all_a10_p_bet",
+          "name": "cawcrc_all_a10_p_bet",
+          "description": "CA-WCRC fixed-sequence betting p-value at alpha=0.10",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "cawcrc_all_a10_p_bet"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/cawcrc_all_a20_cert",
+          "name": "cawcrc_all_a20_cert",
+          "description": "CA-WCRC active certification indicator at alpha=0.20",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "cawcrc_all_a20_cert"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/cawcrc_all_a20_p_bet",
+          "name": "cawcrc_all_a20_p_bet",
+          "description": "CA-WCRC fixed-sequence betting p-value at alpha=0.20 (all test)",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "cawcrc_all_a20_p_bet"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/cawcrc_far_a20_p_bet",
+          "name": "cawcrc_far_a20_p_bet",
+          "description": "CA-WCRC fixed-sequence betting p-value at alpha=0.20 (far-shift)",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "cawcrc_far_a20_p_bet"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/neg_target_mean_all",
+          "name": "neg_target_mean_all",
+          "description": "Physical support violations across all genes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "neg_target_mean_all"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "native_state_audit_records/neg_target_mean_silent",
+          "name": "neg_target_mean_silent",
+          "description": "Physical support violations on silent genes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_native_state_csv"
+            },
+            "extract": {
+              "column": "neg_target_mean_silent"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "cawcrc_5panels_records",
+      "name": "cawcrc_5panels_records",
+      "description": "Theorem 1D CA-WCRC vs Full_WCRC across 50 model-panel pairs.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "cawcrc_5panels_records/panel_id",
+          "name": "panel_id",
+          "description": "Cross-panel benchmark identifier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "v6_cawcrc_csv"
+            },
+            "extract": {
+              "column": "panel_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cawcrc_5panels_records/model_key",
+          "name": "model_key",
+          "description": "Pseudobulk model identifier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "v6_cawcrc_csv"
+            },
+            "extract": {
+              "column": "model_key"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cawcrc_5panels_records/raw_pooled_pearson",
+          "name": "raw_pooled_pearson",
+          "description": "Raw pooled Pearson correlation on test split",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_cawcrc_csv"
+            },
+            "extract": {
+              "column": "raw_pooled_pearson"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cawcrc_5panels_records/silent_viol_raw",
+          "name": "silent_viol_raw",
+          "description": "Pre-projection silent-gene physical support violations",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_cawcrc_csv"
+            },
+            "extract": {
+              "column": "silent_viol_raw"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cawcrc_5panels_records/silent_viol_a1",
+          "name": "silent_viol_a1",
+          "description": "Post-Theorem-1B A1 physical support violations",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_cawcrc_csv"
+            },
+            "extract": {
+              "column": "silent_viol_a1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cawcrc_5panels_records/full_wcrc_cond_active_fdp",
+          "name": "full_wcrc_cond_active_fdp",
+          "description": "Standard WCRC conditional active-call FDP",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_cawcrc_csv"
+            },
+            "extract": {
+              "column": "full_wcrc_cond_active_fdp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cawcrc_5panels_records/full_wcrc_pooled_fdp",
+          "name": "full_wcrc_pooled_fdp",
+          "description": "Standard WCRC pooled FDP",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_cawcrc_csv"
+            },
+            "extract": {
+              "column": "full_wcrc_pooled_fdp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cawcrc_5panels_records/full_wcrc_abstention",
+          "name": "full_wcrc_abstention",
+          "description": "Standard WCRC abstention rate",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_cawcrc_csv"
+            },
+            "extract": {
+              "column": "full_wcrc_abstention"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cawcrc_5panels_records/cawcrc_a20_certified",
+          "name": "cawcrc_a20_certified",
+          "description": "Theorem 1D CA-WCRC certification indicator (alpha=0.20, delta=0.05)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_cawcrc_csv"
+            },
+            "extract": {
+              "column": "cawcrc_a20_certified"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cawcrc_5panels_records/cawcrc_a20_p_bet",
+          "name": "cawcrc_a20_p_bet",
+          "description": "Theorem 1D fixed-sequence PrPl-Kelly p_bet",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_cawcrc_csv"
+            },
+            "extract": {
+              "column": "cawcrc_a20_p_bet"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cawcrc_5panels_records/cawcrc_a20_cond_active_fdp",
+          "name": "cawcrc_a20_cond_active_fdp",
+          "description": "CA-WCRC conditional active-call FDP",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_cawcrc_csv"
+            },
+            "extract": {
+              "column": "cawcrc_a20_cond_active_fdp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cawcrc_5panels_records/cawcrc_a20_pooled_fdp",
+          "name": "cawcrc_a20_pooled_fdp",
+          "description": "CA-WCRC pooled FDP",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_cawcrc_csv"
+            },
+            "extract": {
+              "column": "cawcrc_a20_pooled_fdp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cawcrc_5panels_records/cawcrc_a20_total_tp",
+          "name": "cawcrc_a20_total_tp",
+          "description": "CA-WCRC certified true positive DEG calls",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_cawcrc_csv"
+            },
+            "extract": {
+              "column": "cawcrc_a20_total_tp"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "multisplit_robustness_records",
+      "name": "multisplit_robustness_records",
+      "description": "Three-split cluster-disjoint robustness across 135 evaluations (split_seed 3501-3503).",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "multisplit_robustness_records/panel_id",
+          "name": "panel_id",
+          "description": "Cross-panel benchmark identifier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "v6_multisplit_csv"
+            },
+            "extract": {
+              "column": "panel_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "multisplit_robustness_records/model_key",
+          "name": "model_key",
+          "description": "Pseudobulk model identifier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "v6_multisplit_csv"
+            },
+            "extract": {
+              "column": "model_key"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "multisplit_robustness_records/n_splits",
+          "name": "n_splits",
+          "description": "Number of independent cluster-disjoint hashes (split_seed 3501-3503)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_multisplit_csv"
+            },
+            "extract": {
+              "column": "n_splits"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "multisplit_robustness_records/raw_pooled_pearson_mean",
+          "name": "raw_pooled_pearson_mean",
+          "description": "Mean raw pooled Pearson across splits",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_multisplit_csv"
+            },
+            "extract": {
+              "column": "raw_pooled_pearson_mean"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "multisplit_robustness_records/raw_pooled_pearson_sd",
+          "name": "raw_pooled_pearson_sd",
+          "description": "Standard deviation of raw pooled Pearson across splits",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_multisplit_csv"
+            },
+            "extract": {
+              "column": "raw_pooled_pearson_sd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "multisplit_robustness_records/silent_viol_a1_max",
+          "name": "silent_viol_a1_max",
+          "description": "Maximum post-A1 silent-gene violations across all splits",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_multisplit_csv"
+            },
+            "extract": {
+              "column": "silent_viol_a1_max"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "multisplit_robustness_records/ca_wcrc_a20_n_certified",
+          "name": "ca_wcrc_a20_n_certified",
+          "description": "Number of splits actively certified by CA-WCRC at alpha=0.20",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_multisplit_csv"
+            },
+            "extract": {
+              "column": "ca_wcrc_a20_n_certified"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "compute_ledger_records",
+      "name": "compute_ledger_records",
+      "description": "Complete Stage 1 through V6.0 compute provenance ledger including failed and timed-out SCNet jobs.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "compute_ledger_records/stage",
+          "name": "stage",
+          "description": "Execution stage identifier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "v6_compute_ledger_csv"
+            },
+            "extract": {
+              "column": "stage"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "compute_ledger_records/source_file",
+          "name": "source_file",
+          "description": "Output artifact or SCNet status pointer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "v6_compute_ledger_csv"
+            },
+            "extract": {
+              "column": "source_file"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "compute_ledger_records/slurm_job_id",
+          "name": "slurm_job_id",
+          "description": "Audited SCNet Slurm Job ID or device",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "v6_compute_ledger_csv"
+            },
+            "extract": {
+              "column": "slurm_job_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "compute_ledger_records/device",
+          "name": "device",
+          "description": "Compute device descriptor",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "v6_compute_ledger_csv"
+            },
+            "extract": {
+              "column": "device"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "compute_ledger_records/wall_seconds",
+          "name": "wall_seconds",
+          "description": "Measured wall-clock runtime in seconds",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_compute_ledger_csv"
+            },
+            "extract": {
+              "column": "wall_seconds"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "compute_ledger_records/gpu_hours_used",
+          "name": "gpu_hours_used",
+          "description": "Measured GPU/DCU hours",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_compute_ledger_csv"
+            },
+            "extract": {
+              "column": "gpu_hours_used"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "compute_ledger_records/cumulative_stage2_gpuh",
+          "name": "cumulative_stage2_gpuh",
+          "description": "Cumulative Stage 2-V6.0 GPU hours (Rows 2-11)",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "v6_compute_ledger_csv"
+            },
+            "extract": {
+              "column": "cumulative_stage2_gpuh"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "compute_ledger_records/local_large_cache_bytes",
+          "name": "local_large_cache_bytes",
+          "description": "Verified retained local cache size in bytes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "v6_compute_ledger_csv"
+            },
+            "extract": {
+              "column": "local_large_cache_bytes"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "python_version": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "total_pinned_packages": 221,
+  "key_packages": {
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "sympy": "1.14.0",
+    "anndata": "0.13.4",
+    "scanpy": "1.12.6",
+    "mlflow": "3.18.0",
+    "mlcroissant": "1.1.1",
+    "pytest": "9.2.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "cell-eval2": "0.22.0",
+    "huggingface_hub": "2.4.0"
+  },
+  "requirements_file": "environments/wellsafe_v6_pinned_requirements.txt"
+}

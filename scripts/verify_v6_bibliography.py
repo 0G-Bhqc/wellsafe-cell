@@ -17,6 +17,7 @@ from scripts.verify_v5_bibliography import _fetch_crossref, _fetch_openalex_doi
 
 V6_EXTRA_SPECS = [
     ("waudbysmith2024", "doi", "10.1093/jrsssb/qkad009", 2024, "waudby-smith"),
+    ("rosen2023", "doi", "10.1038/s41586-026-10689-z", 2026, "rosen"),
 ]
 
 

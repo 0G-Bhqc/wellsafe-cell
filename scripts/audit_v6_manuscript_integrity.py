@@ -47,29 +47,29 @@ SOURCE_DATA_MANIFEST_V6: list[dict[str, str]] = [
         "notes": "Theorem 1A co-cultured vs disjoint split, 11,518 native State evals, Theorem 1B A1 floor projection, Theorem 1D CA-WCRC zero-dilution E-process.",
     },
     {
-        "manuscript_item": "Figure 2 & Table 1 (Five-Panel 14-Model Pseudobulk Leaderboard)",
-        "section": "Main Figure & Table",
+        "manuscript_item": "Figure 2 & Extended Data Table 1 (Five-Panel 14-Model Pseudobulk Leaderboard)",
+        "section": "Main Figure & Extended Data Table",
         "primary_source_files": "manuscripts/v4_stage2_wellsafe_tables/table1_stage2_5panel_cross_arch_leaderboard.csv;outputs/stage2/wellsafe_stage2_multimodel_summary.json",
         "generator_or_verifier": "projects/regulon_rank_cp/scripts/stage2/wellsafe_stage2_eval.py",
         "notes": "14 pseudobulk models across 5 unseen-target panels (B=1,000 cluster-bootstrap 95% CIs).",
     },
     {
-        "manuscript_item": "Figure 3 & Table 2 (Arc VCC H1 Official cell-eval2 + Paired Wilcoxon)",
-        "section": "Main Figure & Table",
+        "manuscript_item": "Figure 3 & Extended Data Table 2 (Arc VCC H1 Official cell-eval2 + Paired Wilcoxon)",
+        "section": "Main Figure & Extended Data Table",
         "primary_source_files": "manuscripts/v4_stage2_wellsafe_tables/table2_stage2_arc_vcc_cell_eval2_vs_meandelta.csv;manuscripts/v5_nature_tables/table_v5_arc_paired_wilcoxon.csv;outputs/stage2/stage2_v5_paired_and_multiseed.json",
         "generator_or_verifier": "projects/regulon_rank_cp/scripts/stage2/score_arc_paired_v5_local.py",
         "notes": "Official cell-eval2 v0.22.0 across 44 ARC_H1_VAL targets; paired bootstrap 95% CIs & two-sided Wilcoxon q_BH.",
     },
     {
-        "manuscript_item": "Figure 4 & Table 4 (Theorem 1B A1 Support Elimination & Standard WCRC)",
-        "section": "Main Figure & Table",
+        "manuscript_item": "Figure 4 & Extended Data Table 3 (Theorem 1B A1 Support Elimination & Standard WCRC)",
+        "section": "Main Figure & Extended Data Table",
         "primary_source_files": "manuscripts/v4_stage2_wellsafe_tables/table3_stage2_theorem1b_a1_cross_arch_invariance.csv;manuscripts/v4_stage2_wellsafe_tables/table4_stage2_theorem1c_wcrc_cross_arch_audit.csv",
         "generator_or_verifier": "scripts/render_wellsafe_v5_nature_assets.py",
         "notes": "A1 silent-gene support violations (up to 2,575,982 on GEARS X-Atlas K->H -> 0) and standard OOF WCRC across 5 panels.",
     },
     {
-        "manuscript_item": "Figure 5 & Tables 3, 5 (Official Native State Audit & Theorem 1D CA-WCRC)",
-        "section": "Main Figure & Tables",
+        "manuscript_item": "Figure 5, Table 1 & Extended Data Table 4 (Official Native State Audit & Theorem 1D CA-WCRC)",
+        "section": "Main Figure, Main Table & Extended Data Table",
         "primary_source_files": "manuscripts/v6_nature_tables/table_v6_official_native_state_audit.csv;manuscripts/v6_nature_tables/table_v6_cawcrc_vs_wcrc_5panels.csv;outputs/stage2/stage2_v6_official_native_state_audit.json;outputs/stage2/stage2_v6_cawcrc_and_multisplit.json",
         "generator_or_verifier": "projects/regulon_rank_cp/scripts/stage2/audit_official_native_state_v6.py;scripts/render_wellsafe_v6_nature_assets.py",
         "notes": "11,518 zero-shot native State evals (ST-SE vs ST-HVG vs Mean-Delta) + 50-pair CA-WCRC vs Full_WCRC audit (6/10 certified on Rep K->R, 40/40 safe abstentions).",
@@ -161,10 +161,16 @@ def run_v6_integrity_audit(
 
     main_tex_path = repo_root / "manuscripts/wellsafe_cell_v6_0.tex"
     supp_tex_path = repo_root / "manuscripts/supplementary_wellsafe_v6_0.tex"
+    cover_tex_path = repo_root / "manuscripts/v6_submission_package/cover_letter_nature_methods_v6.tex"
     main_pdf_path = repo_root / "manuscripts/wellsafe_cell_v6_0.pdf"
     supp_pdf_path = repo_root / "manuscripts/supplementary_wellsafe_v6_0.pdf"
+    cover_pdf_path = repo_root / "manuscripts/v6_submission_package/cover_letter_nature_methods_v6.pdf"
     main_log_path = repo_root / "manuscripts/wellsafe_cell_v6_0.log"
     supp_log_path = repo_root / "manuscripts/supplementary_wellsafe_v6_0.log"
+    cover_log_path = repo_root / "manuscripts/v6_submission_package/cover_letter_nature_methods_v6.log"
+    faq_md_path = repo_root / "manuscripts/v6_submission_package/reviewer2_pre_rebuttal_faq_v6.md"
+    croissant_path = repo_root / "data_manifests/wellsafe_v6_croissant.jsonld"
+    pinned_env_path = repo_root / "environments/wellsafe_v6_pinned_requirements.txt"
     refs_json_path = repo_root / "outputs/stage2/v6_verified_references.json"
     native_json_path = repo_root / "outputs/stage2/stage2_v6_official_native_state_audit.json"
     cawcrc_json_path = repo_root / "outputs/stage2/stage2_v6_cawcrc_and_multisplit.json"
@@ -173,8 +179,13 @@ def run_v6_integrity_audit(
     required_paths = [
         main_tex_path,
         supp_tex_path,
+        cover_tex_path,
         main_pdf_path,
         supp_pdf_path,
+        cover_pdf_path,
+        faq_md_path,
+        croissant_path,
+        pinned_env_path,
         refs_json_path,
         native_json_path,
         cawcrc_json_path,
@@ -190,6 +201,8 @@ def run_v6_integrity_audit(
 
     main_tex = main_tex_path.read_text(encoding="utf-8")
     supp_tex = supp_tex_path.read_text(encoding="utf-8")
+    cover_tex = cover_tex_path.read_text(encoding="utf-8")
+    faq_md = faq_md_path.read_text(encoding="utf-8")
 
     # 1. Bibliography and citation completeness (51/51)
     bibs = re.findall(r"\\bibitem\{([^}]+)\}", main_tex)
@@ -227,39 +240,120 @@ def run_v6_integrity_audit(
     if missing_in_json:
         errors.append(f"Bibliography keys missing or unverified in v6_verified_references.json: {missing_in_json}")
 
-    # 2. Forbidden tokens, unresolved labels, and TeX logs
-    for fname, body in (("wellsafe_cell_v6_0.tex", main_tex), ("supplementary_wellsafe_v6_0.tex", supp_tex)):
+    # 2. Forbidden tokens, unresolved labels, Nature Methods formatting, COPE AI & TeX logs
+    for fname, body in (
+        ("wellsafe_cell_v6_0.tex", main_tex),
+        ("supplementary_wellsafe_v6_0.tex", supp_tex),
+        ("cover_letter_nature_methods_v6.tex", cover_tex),
+    ):
         for tok in FORBIDDEN_TOKENS:
             if tok in body:
                 errors.append(f"Forbidden token {tok!r} present in {fname}")
         if "\\ref{thm:" in body or "\\ref{prop:" in body:
             errors.append(f"Unresolved \\ref{{thm:/prop:}} still present in {fname}")
+        if "Google Antigravity" not in body or "COPE" not in body:
+            errors.append(f"Missing COPE AI usage disclosure in {fname}")
+    for fname, body in (("wellsafe_cell_v6_0.tex", main_tex), ("supplementary_wellsafe_v6_0.tex", supp_tex)):
+        if "CRediT" not in body:
+            errors.append(f"Missing CRediT attribution in {fname}")
+
     _check_latex_log(main_log_path, "wellsafe_cell_v6_0.log", errors)
     _check_latex_log(supp_log_path, "supplementary_wellsafe_v6_0.log", errors)
+    _check_latex_log(cover_log_path, "cover_letter_nature_methods_v6.log", errors)
+    if cover_log_path.exists():
+        cl_log = cover_log_path.read_text(encoding="utf-8", errors="replace")
+        if "(1 page" not in cl_log:
+            errors.append("Cover letter did not compile to exactly 1 page")
 
-    # 3. Table structural checks in main_tex and supp_tex
-    t3_body = _extract_tabular_body(main_tex, "Official native single-cell")
+    # Nature Methods Analysis layout & Abstract <= 150 words
+    abs_m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", main_tex, flags=re.S)
+    if not abs_m:
+        errors.append("Missing Abstract block in wellsafe_cell_v6_0.tex")
+    else:
+        abs_words = [w for w in abs_m.group(1).strip().split() if w != r"\noindent"]
+        if len(abs_words) > 150:
+            errors.append(f"Main Abstract exceeds 150 words (whitespace tokens={len(abs_words)})")
+
+    section_order = [
+        r"\section*{Introduction}",
+        r"\section*{Results}",
+        r"\section*{Discussion}",
+        r"\section*{Methods}",
+        r"\section*{Data and Code Availability}",
+        r"\section*{Acknowledgements}",
+        r"\section*{Author Contributions}",
+        r"\section*{Competing Interests}",
+        r"\begin{thebibliography}",
+        r"\end{thebibliography}",
+        r"\section*{Extended Data}",
+    ]
+    pos = -1
+    for sec_tok in section_order:
+        nxt = main_tex.find(sec_tok)
+        if nxt < 0:
+            errors.append(f"Missing expected Nature Methods section token: {sec_tok}")
+        elif nxt <= pos:
+            errors.append(f"Section order violation around: {sec_tok}")
+        pos = max(pos, nxt)
+
+    ed_idx = main_tex.find(r"\section*{Extended Data}")
+    if ed_idx > 0:
+        main_body_part = main_tex[:ed_idx]
+        ed_part = main_tex[ed_idx:]
+        n_main_figs = main_body_part.count(r"\begin{figure}")
+        n_main_tabs = main_body_part.count(r"\begin{table}")
+        if n_main_figs != 5 or n_main_tabs != 1 or (n_main_figs + n_main_tabs) > 6:
+            errors.append(
+                f"Nature Methods main display limit violated: figs={n_main_figs}, tables={n_main_tabs}"
+            )
+        if ed_part.count(r"\begin{figure}") != 3 or ed_part.count(r"\begin{table}") != 4:
+            errors.append("Expected 3 Extended Data Figs and 4 Extended Data Tables in Extended Data section")
+
+    # Reviewer-1 precision checks (rosen2023 DOI, q_BH nuance, Table rounding, FAQ range)
+    if "10.1038/s41586-026-10689-z" not in main_tex or "10.1101/2023.11.28.568918" in main_tex:
+        errors.append("rosen2023 must cite published Nature 2026 DOI 10.1038/s41586-026-10689-z")
+    for label, txt in (("wellsafe_cell_v6_0.tex", main_tex), ("cover_letter_nature_methods_v6.tex", cover_tex)):
+        if "underperform both baselines ($q_{\\mathrm{BH}}\\le 2.87" in txt or "underperforms} both \\texttt{Mean-Delta} and \\texttt{Linear SE-600M} ($q_{\\mathrm{BH}}\\le 2.87" in txt:
+            errors.append(f"Imprecise combined q_BH <= 2.87e-5 wording still present in {label}")
+    if "7.78\\times 10^{-3}" not in main_tex or "8.51\\times 10^{-4}" not in main_tex:
+        errors.append("Missing exact Linear SE-600M q_BH bounds (8.51e-4, 7.78e-3) in main manuscript")
+    if "257–283" not in faq_md or "257–281" in faq_md:
+        errors.append("reviewer2_pre_rebuttal_faq_v6.md must report n_cal = 257–283")
+
+    # 3. Table structural checks & exact Table S4 row-by-row checks
+    t1_native_body = _extract_tabular_body(main_tex, "Official native single-cell")
     for line_lbl in ("K562", "RPE1", "HepG2", "Jurkat"):
-        cnt = t3_body.count(f"\\texttt{{{line_lbl}}}")
+        cnt = t1_native_body.count(f"\\texttt{{{line_lbl}}}")
         if cnt != 2:
-            errors.append(f"Table 3 expected 2 rows for {line_lbl!r}, found {cnt}")
+            errors.append(f"Main Table 1 expected 2 rows for {line_lbl!r}, found {cnt}")
 
-    t5_body = _extract_tabular_body(main_tex, "far-shift audit on \\texttt{Replogle K->R}")
-    expected_t5_models = [
+    ed1_body = _extract_tabular_body(main_tex, "Five-panel cross-architecture pooled Pearson")
+    if "0.0310 [.018,.044]" not in ed1_body or "[.018,.045]" in ed1_body:
+        errors.append("Extended Data Table 1 Arc State ST upper CI must be .044 (vs .044500)")
+
+    ed2_body = _extract_tabular_body(main_tex, "paired Wilcoxon tests on \\texttt{Arc VCC 2025 H1}")
+    if "[.092,.144]" not in ed2_body or "[.092,.145]" in ed2_body:
+        errors.append("Extended Data Table 2 MLP SE-600M upper CI must be .144 (vs .144461)")
+
+    ed4_body = _extract_tabular_body(main_tex, "far-shift audit on \\texttt{Replogle K->R}")
+    expected_ed4_models = [
         "Linear PCA-HVG", "Linear scGPT", "Linear SE-600M",
         "RBF PCA-HVG", "RBF scGPT", "RBF SE-600M",
         "MLP scGPT", "MLP SE-600M",
         "CPA+ESM2", "State-PB",
     ]
-    for m_lbl in expected_t5_models:
-        if f"\\texttt{{{m_lbl}}}" not in t5_body:
-            errors.append(f"Table 5 missing Rep. K->R CA-WCRC row {m_lbl!r}")
+    for m_lbl in expected_ed4_models:
+        if f"\\texttt{{{m_lbl}}}" not in ed4_body:
+            errors.append(f"Extended Data Table 4 missing Rep. K->R CA-WCRC row {m_lbl!r}")
 
     s2_body = _extract_tabular_body(supp_tex, "Three-seed (")
     for p_tok in ("Rep.\\ K->R", "Rep.\\ R->K", "X-At.\\ H->K", "X-At.\\ K->H", "Arc H1"):
         cnt = s2_body.count(f"\\texttt{{{p_tok}}}")
         if cnt != 2:
             errors.append(f"Table S2 expected 2 rows for {p_tok!r}, found {cnt}")
+
+    if "34,104.825~s / 9.473563~GPUh" not in supp_tex or "311.92~s" not in supp_tex:
+        errors.append("Table S6 footnote must clarify Rows 2-11 sum and 311.92s native State CPU audit")
 
     # 4. Canonical V6 JSON & CSV numerical agreement
     native_json = json.loads(native_json_path.read_text(encoding="utf-8"))
@@ -270,6 +364,49 @@ def run_v6_integrity_audit(
     if len(native_rows) != 8:
         errors.append(f"Expected 8 rows in table_v6_official_native_state_audit.csv, got {len(native_rows)}")
     native_lookup = {(r["model_label"], r["cell_line"]): r for r in native_rows}
+
+    # Strong row-by-row cell assertions between Table S4 (LaTeX), CSV, and JSON
+    s4_body = _extract_tabular_body(supp_tex, "Extended far-shift")
+    s4_data_lines = [
+        ln.strip()
+        for ln in s4_body.splitlines()
+        if ln.strip() and "\\texttt{ST-" in ln
+    ]
+    if len(s4_data_lines) != 8:
+        errors.append(f"Table S4 expected 8 data rows, found {len(s4_data_lines)}")
+    native_json_lookup = {
+        (rec["model_label"], rec["cell_line"]): rec
+        for rec in native_json.get("records", [])
+    }
+    cell_disp = {"k562": "K562", "rpe1": "RPE1", "hepg2": "HepG2", "jurkat": "Jurkat"}
+    for row_idx, r in enumerate(native_rows):
+        m_tag = "ST-SE" if "ST-SE" in r["model_label"] else "ST-HVG"
+        c_tag = cell_disp[r["cell_line"]]
+        expected_s4_row = (
+            f"\\texttt{{{m_tag}}} & \\texttt{{{c_tag}}} "
+            f"({int(r['n_fit'])}/{int(r['n_tune'])}/{int(r['n_cal'])}/{int(r['n_test'])}) & "
+            f"{float(r['native_de_jaccard']):.4f} & "
+            f"{float(r['full_wcrc_all_cond_fdp']):.4f} & "
+            f"{float(r['full_wcrc_far_cond_fdp']):.4f} / {float(r['full_wcrc_far_pooled_fdp']):.4f} & "
+            f"{float(r['full_wcrc_far_abstention']) * 100.0:.1f}\\% & "
+            f"{int(r['k_gate'])} & "
+            f"{float(r['cawcrc_all_a10_p_bet']):.4f} & "
+            f"{float(r['cawcrc_far_a20_p_bet']):.4f}\\\\"
+        )
+        if row_idx >= len(s4_data_lines) or s4_data_lines[row_idx].removesuffix(r"\midrule").strip() != expected_s4_row:
+            errors.append(f"Table S4 row {row_idx + 1} mismatch vs CSV ({m_tag} {c_tag}): expected {expected_s4_row!r}")
+        jrec = native_json_lookup.get((r["model_label"], r["cell_line"]))
+        if jrec is None:
+            errors.append(f"Missing native JSON record for {(r['model_label'], r['cell_line'])}")
+        else:
+            if abs(float(jrec["native_de_jaccard"]) - float(r["native_de_jaccard"])) > 1e-6:
+                errors.append(f"Native JSON vs CSV mismatch on {m_tag} {c_tag} native_de_jaccard")
+            if abs(float(jrec["full_wcrc_far"]["pooled_fdp"]) - float(r["full_wcrc_far_pooled_fdp"])) > 1e-6:
+                errors.append(f"Native JSON vs CSV mismatch on {m_tag} {c_tag} full_wcrc_far_pooled_fdp")
+            if abs(float(jrec["ca_wcrc_far_a20"]["selected_p_bet"]) - float(r["cawcrc_far_a20_p_bet"])) > 1e-4:
+                errors.append(f"Native JSON vs CSV mismatch on {m_tag} {c_tag} cawcrc_far_a20_p_bet")
+            if int(jrec["splits"]["cal"]) != int(r["n_cal"]):
+                errors.append(f"Native JSON vs CSV mismatch on {m_tag} {c_tag} n_cal")
     for r in native_rows:
         if int(r["neg_target_mean_all"]) != 0 or int(r["neg_target_mean_silent"]) != 0:
             errors.append(f"Non-zero physical violation in native CSV for {r['model_label']} {r['cell_line']}")
@@ -391,7 +528,7 @@ def run_v6_integrity_audit(
         md_lines = [
             "# WellSafe-Cell V6.0 — Nature Methods Mandatory Source Data Index",
             "",
-            "This manifest binds every Main Figure (Figs. 1–5), Main Table (Tables 1–5), Extended Data Figure (Extended Data Figs. 1–3), and Supplementary Item (Supplement S1, Tables S1–S7) in `manuscripts/wellsafe_cell_v6_0.pdf` and `manuscripts/supplementary_wellsafe_v6_0.pdf` to its exact repository CSV/JSON artifact and SHA256 digest prefix.",
+            "This manifest binds every Main Figure (Figs. 1–5), Main Table (Table 1), Extended Data Figure (Extended Data Figs. 1–3), Extended Data Table (Extended Data Tables 1–4), and Supplementary Item (Supplement S1, Tables S1–S7) in `manuscripts/wellsafe_cell_v6_0.pdf` and `manuscripts/supplementary_wellsafe_v6_0.pdf` to its exact repository CSV/JSON artifact and SHA256 digest prefix.",
             "",
             "| Manuscript Item | Section | Primary CSV/JSON Source Files | Verifier / Generator | Total Bytes | SHA256 Prefixes |",
             "|---|---|---|---|---:|---|",

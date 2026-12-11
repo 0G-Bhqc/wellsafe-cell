@@ -22,10 +22,10 @@ pdfauthor={Jihui Guo}}
 
 \title{\vspace{-8mm}\textbf{Supplementary Information: Cross-Architecture Physical Support Invariance, the Mean-Delta Ceiling, and Conditional Active-Call Conformal Certification in \emph{WellSafe-Cell}}}
 \author{Jihui Guo\\\small School of Computer Science, Nanjing University of Information Science \& Technology}
-\date{\small V6.0 \emph{Nature Methods} Companion Supplement $\cdot$ 11 December 2026}
+\date{\small V6.0 \emph{Nature Methods} Companion Supplement $\cdot$ 11 December 2026 $\cdot$ Release Tag \texttt{v6.1-wellsafe-nature-methods}}
 
 \begin{document}\maketitle
-\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Supplement Scope (V6.0).} Covers complete SymPy-verified proofs of Theorems~1A--1D and Proposition~1D, hyperparameters across all 5 pseudobulk panels (Table~S1), three-seed neural training stability (\texttt{3501}--\texttt{3503}, Table~S2), three-split cluster-disjoint robustness across \texttt{split\_seed} \texttt{3501--3503} (Table~S3), full 8-pair official native single-cell \texttt{State} audit ($11{,}518$ evaluations, Table~S4), segregated Stage~1/0 boundaries (Table~S5), complete cloud compute ledger ($9.473563\text{ GPUh} \le 50\text{ GPUh}$, Table~S6), and the updated \emph{Nature Portfolio} Reporting Summary Checklist (Table~S7).}}
+\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Supplement Scope (V6.0).} Covers complete SymPy-verified proofs of Theorems~1A--1D and Proposition~1D, hyperparameters across all 5 pseudobulk panels (Table~S1), three-seed neural training stability (\texttt{3501}--\texttt{3503}, Table~S2), three-split cluster-disjoint robustness across \texttt{split\_seed} \texttt{3501--3503} (Table~S3), full 8-pair official native single-cell \texttt{State} audit ($11{,}518$ evaluations, Table~S4), segregated Stage~1/0 boundaries (Table~S5), complete cloud compute ledger ($9.473563\text{ GPUh}$ Stage~2--V6.0 + $311.92\text{ s}$ CPU streaming audit, Table~S6), updated \emph{Nature Portfolio} Reporting Summary Checklist with dataset/model licenses and Croissant~1.1 provenance (Table~S7), and CRediT/COPE AI disclosure.}}
 
 \section{Complete Mathematical Proofs for Theorems 1A--1D and Proposition 1D}
 \label{sec:s1}
@@ -80,7 +80,7 @@ so marginal $\alpha$-control imposes only $\mathbb{E}[\mathrm{FDP}_i \mid R_i > 
 Fix target active FDP level $\alpha \in (0, 1)$, family-wise error bound $\delta \in (0, 1)$, minimum call size $k_{\min}\ge 1$, weight cap $M_{\max} \ge 1$ ($M_{\max}=1.0$ under uniform i.i.d.\ splits; $M_{\max}=1.5$ under covariate shift), betting cap $c_{\max} = 0.85$, and variance floor $v_0 = 0.005$. Using strictly the \texttt{tune} fold:
 \begin{enumerate}[leftmargin=1.5em]
   \item \textbf{Stage~1 Adaptive Activity Gate:} Fit $L_2$-regularized logistic classifier $\hat{\pi}(X)$ predicting $\{|\mathcal{H}_1| \ge k_{\mathrm{gate}}\}$ ($k_{\mathrm{gate}}=k_{\min}$ if both classes hold $\ge 10$ perturbations on \texttt{tune}, else $\max(k_{\min}, \mathrm{median}(|\mathcal{H}_1|))$), inducing active eligibility regions $E_\tau = \{X : \hat{\pi}(X) \ge q_\tau\}$.
-  \item \textbf{Zero-Dilution Betting Increment:} Normalize $\hat{w}(X)\in[w_{\min}, M_{\max}]$ by its \texttt{tune} mean (or set $\hat{w}\equiv 1$ when \texttt{use\_shift\_weights=False}). Along any strictly \texttt{tune}-ordered Pareto ladder $\{(\tau_j, \lambda_j)\}_{j=1}^J$ ($J\le 16$, anchor selected by max regularized Kelly growth with support floor $\max(15, 0.08 n_{\mathrm{tune}})$), define on \texttt{cal}
+  \item \textbf{Zero-Dilution Betting Increment:} Normalize $\hat{w}(X)\in[w_{\min}, M_{\max}]$ by its \texttt{tune} mean (or set $\hat{w}\equiv 1$ when \texttt{use\_shift\_weights=False}; under far-shift covariate adaptation, $\hat{w}$ is fitted on unlabeled $(\texttt{tune}, X_{\mathrm{test}})$ without any $Y_{\mathrm{test}}$ label access). Along any strictly \texttt{tune}-ordered Pareto ladder $\{(\tau_j, \lambda_j)\}_{j=1}^J$ ($J\le 16$, anchor selected by max regularized Kelly growth with support floor $\max(15, 0.08 n_{\mathrm{tune}})$), define on \texttt{cal}
   \begin{equation}
   Z_i^{(j)} \triangleq \mathbf{1}\{X_i \in E_{\tau_j},\; R_i(\lambda_j)\ge k_{\min}\} \cdot \hat{w}(X_i)\bigl(\mathrm{FDP}_i(\lambda_j) - \alpha\bigr).
   \end{equation}
@@ -94,7 +94,7 @@ Fix target active FDP level $\alpha \in (0, 1)$, family-wise error bound $\delta
 \begin{proof}[Proof of Theorem 1D]
 (1) \emph{Zero abstention dilution}: Whenever perturbation $i$ is abstained ($X_i \notin E_{\tau_j}$ or $R_i < k_{\min}$), $Z_i^{(j)} = 0$, so $1 - \lambda_i^{(j)} Z_i^{(j)} = 1$ identically; inactive perturbations neither dilute the log-wealth numerator nor perturb $(\hat{\mu}_{i-1}, \hat{\sigma}_{i-1}^2)$.
 (2) \emph{Strict positivity}: For every active perturbation, $\mathrm{FDP}_i \le 1$ and $\hat{w}(X_i) \le M_{\max}$ imply $Z_i^{(j)} \le M_{\max}(1-\alpha)$, whence $1 - \lambda_i^{(j)} Z_i^{(j)} \ge 1 - c_{\max} = 0.15 > 0$ uniformly.
-(3) \emph{Supermartingale \& Ville FWER control}: Under any step null $H_{0,j} : \mathbb{E}[Z_i^{(j)} \mid \text{active}] \ge 0$ (assuming bounded importance-weight shift), $\mathcal{F}_{i-1}$-measurability of $\lambda_i^{(j)} \ge 0$ yields $\mathbb{E}[1 - \lambda_i^{(j)} Z_i^{(j)} \mid \mathcal{F}_{i-1}] = 1 - \lambda_i^{(j)} \mathbb{E}[Z_i^{(j)}] \le 1$. Thus $\{K_m^{(j)}\}_{m=0}^{n_{\mathrm{cal}}}$ is a nonnegative supermartingale with $K_0^{(j)} = 1$, satisfying $\mathbb{P}_{H_{0,j}}(p_{\mathrm{bet}}^{(j)} \le \delta) = \mathbb{P}_{H_{0,j}}(K_{n_{\mathrm{cal}}}^{(j)} \ge 1/\delta) \le \delta$ by Ville's inequality. Finally, halting fixed-sequence testing immediately at the first non-rejected step $j^* = \min\{j : p_{\mathrm{bet}}^{(j)} > \delta\}$ ensures at most the first true-null hypothesis can ever be tested, rigorously guaranteeing family-wise error control $\mathrm{FWER} \le \delta$ with zero \texttt{cal} reuse. Verified symbolically and via Monte Carlo in \texttt{tests/test\_wellsafe\_v6\_cawcrc.py}.
+(3) \emph{Supermartingale, Density-Ratio Coupling \& Ville FWER control}: Under any step null $H_{0,j} : \mathbb{E}_{Q_{\mathrm{test}}}[\hat{w}(X)\mathbf{1}_E(\mathrm{FDP}-\alpha)\mid \mathrm{active}] \ge 0$ in the $\hat{w}$-tilted calibration measure $\hat{Q}_{\mathrm{test}}$, $\mathcal{F}_{i-1}$-measurability of $\lambda_i^{(j)} \ge 0$ yields $\mathbb{E}[1 - \lambda_i^{(j)} Z_i^{(j)} \mid \mathcal{F}_{i-1}] = 1 - \lambda_i^{(j)} \mathbb{E}[Z_i^{(j)}] \le 1$. Thus $\{K_m^{(j)}\}_{m=0}^{n_{\mathrm{cal}}}$ is a nonnegative supermartingale with $K_0^{(j)} = 1$, satisfying $\mathbb{P}_{H_{0,j}}(p_{\mathrm{bet}}^{(j)} \le \delta) = \mathbb{P}_{H_{0,j}}(K_{n_{\mathrm{cal}}}^{(j)} \ge 1/\delta) \le \delta$ by Ville's inequality. Under uniform i.i.d.\ splits ($\hat{w}\equiv 1, M_{\max}=1.0$), $d_{\mathrm{TV}}(P_{\mathrm{test}}, \hat{Q}_{\mathrm{test}}) = 0$ and the bound holds directly under $P_{\mathrm{test}}$; when transferring the $\hat{w}$-weighted null to unweighted target distribution $P_{\mathrm{test}}$ under far-shift reweighting ($M_{\max}=1.5$), the active-call target expectation incurs the standard total-variation / density-ratio approximation discrepancy $\alpha + d_{\mathrm{TV}}(P_{\mathrm{test}}, \hat{Q}_{\mathrm{test}}) + \epsilon_{\hat{w},\mathrm{clip}}$ (accounting explicitly for \texttt{max\_weight=1.5} clipping bias on the top-50\% \texttt{far\_mask\_te} subset). Finally, halting fixed-sequence testing immediately at the first non-rejected step $j^* = \min\{j : p_{\mathrm{bet}}^{(j)} > \delta\}$ ensures at most the first true-null hypothesis can ever be tested, rigorously guaranteeing family-wise error control $\mathrm{FWER} \le \delta$ against $H_{0,j}$ with zero \texttt{cal} reuse. Verified symbolically and via Monte Carlo in \texttt{tests/test\_wellsafe\_v6\_cawcrc.py}.
 \end{proof}
 
 \clearpage
@@ -162,14 +162,17 @@ Table~\ref{tab:s4_native} completes all far-shift metrics from \path{table_v6_of
 \setlength{\tabcolsep}{2.4pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l r r r r r r r}\toprule
 Model & Cell ($n_{\mathrm{fit}}/n_{\mathrm{tu}}/n_{\mathrm{ca}}/n_{\mathrm{te}}$) & Native DE Jacc. & \texttt{WCRC} All Cond. & \texttt{WCRC} Far Cond. / Pl & \texttt{WCRC} Far Abs. & $k_{\mathrm{gate}}$ & \texttt{CA10} All $p_{\mathrm{bet}}$ & \texttt{CA20} Far $p_{\mathrm{bet}}$\\\midrule
-\texttt{ST-SE} & \texttt{K562} (533/198/300/352) & 0.1682 & 0.3072 & 0.3029 / 0.2807 & 69.9\% & 316 & 1.0000 & 1.0000\\
-\texttt{ST-SE} & \texttt{RPE1} (614/227/287/371) & 0.2468 & 0.2564 & 0.2738 / 0.2926 & 73.9\% & 574 & 0.7038 & 0.1112\\
-\texttt{ST-SE} & \texttt{HepG2} (540/203/257/340) & 0.2286 & 0.1930 & 0.2764 / 0.2676 & 69.9\% & 342 & 1.0000 & 1.0000\\
-\texttt{ST-SE} & \texttt{Jurkat} (609/233/296/399) & 0.2470 & 0.3264 & 0.3054 / 0.3532 & 71.4\% & 314 & 1.0000 & 1.0000\\\midrule
-\texttt{ST-HVG} & \texttt{K562} (533/198/300/352) & 0.0884 & 0.3799 & 0.5256 / 0.3682 & 83.5\% & 316 & 1.0000 & 1.0000\\
-\texttt{ST-HVG} & \texttt{RPE1} (614/227/287/371) & 0.0729 & 0.3144 & 0.3886 / 0.3854 & 80.9\% & 574 & 1.0000 & 1.0000\\
-\texttt{ST-HVG} & \texttt{HepG2} (540/203/257/340) & 0.0956 & 0.4105 & 0.5561 / 0.5204 & 78.9\% & 342 & 1.0000 & 1.0000\\
-\texttt{ST-HVG} & \texttt{Jurkat} (609/233/296/399) & 0.1462 & 0.5378 & 0.5566 / 0.4652 & 82.4\% & 314 & 1.0000 & 1.0000\\\bottomrule
+% BEGIN AUTO-GENERATED TABLE S4
+\texttt{ST-SE} & \texttt{K562} (561/212/258/352) & 0.1243 & 0.3073 & 0.3030 / 0.2808 & 69.9\% & 316 & 1.0000 & 0.7801\\
+\texttt{ST-SE} & \texttt{RPE1} (603/240/281/375) & 0.0775 & 0.2571 & 0.2738 / 0.2917 & 73.9\% & 574 & 0.7044 & 0.5110\\
+\texttt{ST-SE} & \texttt{HepG2} (548/203/257/332) & 0.1523 & 0.1948 & 0.2760 / 0.2674 & 69.9\% & 342 & 1.0000 & 0.5803\\
+\texttt{ST-SE} & \texttt{Jurkat} (606/250/283/398) & 0.1081 & 0.3246 & 0.3054 / 0.3530 & 71.4\% & 314 & 1.0000 & 0.9395\\\midrule
+\texttt{ST-HVG} & \texttt{K562} (561/212/258/352) & 0.1787 & 0.3795 & 0.5246 / 0.3675 & 83.5\% & 316 & 1.0000 & 1.0000\\
+\texttt{ST-HVG} & \texttt{RPE1} (603/240/281/375) & 0.1999 & 0.3135 & 0.3887 / 0.3861 & 80.9\% & 574 & 1.0000 & 1.0000\\
+\texttt{ST-HVG} & \texttt{HepG2} (548/203/257/332) & 0.1842 & 0.4114 & 0.5559 / 0.5204 & 78.9\% & 342 & 1.0000 & 1.0000\\
+\texttt{ST-HVG} & \texttt{Jurkat} (606/250/283/398) & 0.1800 & 0.5360 & 0.5571 / 0.4652 & 82.4\% & 314 & 1.0000 & 1.0000\\
+% END AUTO-GENERATED TABLE S4
+\bottomrule
 \end{tabular*}\end{table}
 
 \begin{table}[!htbp]\centering\scriptsize
@@ -200,19 +203,31 @@ V6.0 Split \texttt{3501} (\texttt{ws\_v6\_s3501}) & \texttt{130500083} (\texttt{
 V6.0 Split \texttt{3502} (\texttt{ws\_v6\_s3502}) & \texttt{130500104} (\texttt{j09r2n14}) & Part~B 9 models (5 panels) & 2736.630 & 0.760175 & 0 B\\
 V6.0 Split \texttt{3503} (\texttt{ws\_v6\_s3503}) & \texttt{130500121} (\texttt{j09r3n17}) & Part~B 9 models (5 panels) & 2904.721 & 0.806867 & 0 B\\\midrule
 \textbf{Stage~2 + V6.0 Total} & \textbf{SCNet + 1 Colab T4} & \textbf{14 PB + Native SC + 3-Split} & \textbf{34104.825} & \textbf{9.473563} & \textbf{0 B}\\\bottomrule
-\end{tabular*}\end{table}
+\end{tabular*}
+\vspace{2pt}
+\begin{minipage}{\textwidth}\scriptsize\emph{Ledger Notes:} (1) The bottom cumulative total (\textbf{34,104.825~s / 9.473563~GPUh}) sums Rows~2--11 (Stage~2--V6.0 GPU/DCU jobs only), explicitly excluding Row~1 Stage~1 extraction (\texttt{3,014.192~s / 0.783870~GPUh}); combined Rows~1--11 equal \textbf{37,119.017~s / 10.257433~GPUh}. (2) Native \texttt{State} streaming audit (\texttt{audit\_official\_native\_state\_v6.py}, 11,518 zero-shot evaluations) executed on CPU in \textbf{311.92~s} (\texttt{0.000000~GPUh}, \texttt{0~B} retained cache). (3) Inside SCNet container jobs (\texttt{130188310}, \texttt{130188330}, \texttt{130190511}, \texttt{130286668}, \texttt{130500083}, \texttt{130500104}, \texttt{130500121}), \texttt{SLURM\_JOB\_ID} was not forwarded to the container environment, so raw runtime JSONs defaulted to \texttt{"local"}; SCNet Slurm accounting binds each artifact to its exact Job ID and is retroactively indexed in \texttt{mlruns/} (\texttt{source=executed\_stage2\_json\_and\_scnet\_slurm}).\end{minipage}
+\end{table}
 
 \begin{table}[!htbp]\centering\scriptsize
 \caption{\textbf{\emph{Nature Portfolio} Reporting Summary Checklist (WellSafe-Cell V6.0 Disclosure).}}
 \label{tab:s7_rep}
-\begin{tabularx}{\textwidth}{l X l}\toprule
+\begin{tabularx}{\textwidth}{l l X}\toprule
 Section & Item & Exact Disclosure / Evidence Pointer\\\midrule
 Statistics & Sample sizes & 5 PB panels (\texttt{n\_test}: 475, 515, 548, 535, 44) + 4 native \texttt{State} lines (\texttt{n}: 1,383; 1,499; 1,340; 1,537 $\times 2 = 11{,}518$).\\
  & Statistical tests & Two-sided paired Wilcoxon + Benjamini--Hochberg $q_{\mathrm{BH}}$; $B=1{,}000$ cluster CIs; Ville finite-sample FWER $\le \delta=0.05$.\\
- & Reproducibility & 3-seed stability + 3-split cluster robustness (\texttt{3501--3503}); SymPy proofs (\texttt{tests/test\_wellsafe\_v6\_cawcrc.py}).\\
-Design & Exclusions \& blinding & Zero perturbations excluded; SHA256 4-way splits; blind \texttt{test} fold; zero \texttt{cal} reuse.\\
-Software & Code & \texttt{projects/regulon\_rank\_cp/}; \texttt{cell-eval2 v0.22.0}; \texttt{arc-state 0.9.0}; \texttt{cell-gears 0.1.2}.\\
-Data & Official checkpoints & \texttt{arcinstitute/ST-SE-Replogle}, \texttt{arcinstitute/ST-HVG-Replogle} (streamed \& immediately purged, 0 B cached).\\
- & Source Data & Complete manifest in \texttt{manuscripts/v6\_submission\_package/source\_data\_index\_v6.csv}.\\\bottomrule
+ & Reproducibility & 3-seed stability + 3-split cluster robustness (\texttt{3501--3503}); SymPy proofs (\texttt{tests/\allowbreak test\_\allowbreak wellsafe\_\allowbreak v6\_\allowbreak cawcrc.py}); pinned env (\texttt{environments/\allowbreak wellsafe\_\allowbreak v6\_\allowbreak pinned\_\allowbreak requirements.txt}).\\
+Design & Exclusions \& blinding & Zero perturbations excluded; SHA256 4-way splits; blind \texttt{test} fold; zero \texttt{cal} reuse; unlabeled $X_{\mathrm{test}}$ only for OOF shift weights.\\
+Software & Code & \texttt{projects/\allowbreak regulon\_\allowbreak rank\_\allowbreak cp/}; \texttt{cell-eval2 v0.22.0}; \texttt{arc-state 0.9.0}; \texttt{cell-gears 0.1.2}; tag \texttt{v6.1-\allowbreak wellsafe-\allowbreak nature-\allowbreak methods}.\\
+Data & Checkpoints \& pins & \texttt{ST-SE-Replogle} (\texttt{0fa8874b}) \& \texttt{ST-HVG-Replogle} (\texttt{60c38102}), Arc Model License; CSV SHA256 logged before immediate purge (\texttt{0~B}).\\
+ & Dataset licenses & \texttt{Replogle} (CC~BY~4.0); \texttt{X-Atlas/Orion} (CC~BY-NC-SA~4.0); \texttt{Arc VCC H1} (CC0~1.0); \texttt{Tahoe-100M} (CC0~1.0).\\
+ & Croissant \& Source Data & MLCommons Croissant~1.1 (\texttt{data\_\allowbreak manifests/\allowbreak wellsafe\_\allowbreak v6\_\allowbreak croissant.jsonld}); \texttt{manuscripts/\allowbreak v6\_\allowbreak submission\_\allowbreak package/\allowbreak source\_\allowbreak data\_\allowbreak index\_\allowbreak v6.csv}.\\\bottomrule
 \end{tabularx}\end{table}
+
+\clearpage
+\section*{Acknowledgements, CRediT Authorship, AI Usage Disclosure \& Competing Interests}
+\textbf{Acknowledgements \& COPE AI Usage Disclosure.} Compute resources were provided by SCNet DCU allocations (Jobs \texttt{130188310}--\texttt{130500121}) and ephemeral Colab Tesla~T4 runtime. In accordance with COPE and \emph{Nature Methods} policies, Google Antigravity multi-agent coding and research engineering assistant was used for bibliography metadata checks against CrossRef/OpenAlex/arXiv, implementation support for calibration/rendering/audit scripts, LaTeX typesetting, and automated integrity checks, and is not listed as an author. Jihui Guo independently reviewed, verified (via SymPy/SciPy/\texttt{pytest}), and assumes full scientific responsibility for all mathematical proofs, splits, empirical outputs, figures, and manuscript claims.
+
+\textbf{CRediT Author Contributions.} Jihui Guo: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Project administration, Resources, Software (with AI-assisted engineering verified via \texttt{pytest}/SymPy), Supervision, Validation, Visualization, Writing -- original draft (with AI-assisted LaTeX/prose drafting), and Writing -- review \& editing; Funding acquisition: Not applicable (institutional compute allocation).
+
+\textbf{Competing Interests.} The author declares no competing interests.
 \end{document}
