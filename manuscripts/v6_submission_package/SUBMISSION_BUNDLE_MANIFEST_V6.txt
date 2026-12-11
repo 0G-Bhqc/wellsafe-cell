@@ -1,7 +1,7 @@
 # WellSafe-Cell V6.0 — Nature Methods Submission Bundle Manifest
 Archive: WellSafe_Cell_V6_0_Nature_Methods_Submission.zip
-Archive Size (bytes): 1969270
-Archive SHA256: afeffe4aac583b9e71f2682be89a272c5273bc1e08400d0ba7c3108d3283fc2e
+Archive Size (bytes): 1969683
+Archive SHA256: fabe403ed9353c19744a78563e661253fad8c18e0d9a11b7c93d9ac5e3fcdfa0
 Total Files: 52
 
      Bytes  SHA256                                                            Archive Path
@@ -10,10 +10,10 @@ Total Files: 52
       5056  96d4af6316f9f7248e1f0fda7fad180aaa31cd027b6041c7f043c4b28ab54c9a  01_Manuscript/cover_letter_nature_methods_v6.md
     158113  2146f0b2654e139257f8573bd7e6237f50402c4590a6afe6920231cfb07e456a  01_Manuscript/cover_letter_nature_methods_v6.pdf
       6373  17d6c9d61301a9261b5a23ac5e18a91fb37f467102c2cc440d3e759d753f932d  01_Manuscript/cover_letter_nature_methods_v6.tex
-    816173  0ff7caf785a2e4befa0d022d259c5353bb6c1bf8342a472cea94bfede43590e1  01_Manuscript/wellsafe_cell_v6_0.pdf
-     56155  43d616a3590ad9f3e1713770f719fc31be1ef26def6f056bf9219dcc3d94abbb  01_Manuscript/wellsafe_cell_v6_0.tex
-    325186  434ca738a6cff0eed116cc76f156ed79b7fc73eccdc1cc57f2557b74ae9f2205  02_Supplementary_Information/supplementary_wellsafe_v6_0.pdf
-     30978  1226257b63fb6fdb6508773e14b59ef197ba28867aaffd9fe8ee8e3d4924bf4a  02_Supplementary_Information/supplementary_wellsafe_v6_0.tex
+    816277  dc7173c4b2c0a8e972b69410e54efe71e678bcb7d0d7f1e9408647ead906224c  01_Manuscript/wellsafe_cell_v6_0.pdf
+     56510  c4f3db565debd469411d7437ab566bdc91d470a3219f20723065b16499b1ca83  01_Manuscript/wellsafe_cell_v6_0.tex
+    325273  fa795a36d88866daaadc1b31419f888f7917afe32948c409136cabf2f575f8ee  02_Supplementary_Information/supplementary_wellsafe_v6_0.pdf
+     31185  c9e6ace32f261b35074b9c9739679f16bda2c66a7bf7d0e28f577d193601aca6  02_Supplementary_Information/supplementary_wellsafe_v6_0.tex
      48280  a12851bc1b44826cf7d2d10006305445e857f6d21a1ae993827b8f41e4b1e267  03_Figures_Vector/ED_Fig1_multiseed_stability.pdf
      40872  337362ed61ee59b33208295cf16464069e6b34d4870389b82ebe2b1b6c2eb4cb  03_Figures_Vector/ED_Fig1_multiseed_stability.svg
      74610  c3e3208e8e08d48d9b8ecc681d71d530d6311f68fdbcb73726a3095db1f2beda  03_Figures_Vector/ED_Fig2_paired_and_prop1d.pdf
@@ -57,4 +57,4 @@ Total Files: 52
       1966  d61407970cf0f1883d1d1f46371abfe20154cc8de74beb60485ea807672fdf7a  04_Source_Data/v6_nature_tables/table_v6_compute_ledger.csv
       5381  75be81e56deeec9ecb11d704839601b01d85011161fbe329ad1129f2e8fdd128  04_Source_Data/v6_nature_tables/table_v6_multisplit_robustness.csv
       3593  b67f511f896f3d6cc63edfa43f90fdcf0cb95b1b0d2dde98e0937a0d81d6542e  04_Source_Data/v6_nature_tables/table_v6_official_native_state_audit.csv
-      5974  83f73f506a4b605ff12cb459bc86f826467fafc98b9d8f26f6df094f6ed8f731  05_Reviewer_PreRebuttal/reviewer2_pre_rebuttal_faq_v6.md
+      5974  89b1dcd2f46c739560820f40269ddb914293b1bb9ad3a8fa885cff1ac2afae81  05_Reviewer_PreRebuttal/reviewer2_pre_rebuttal_faq_v6.md

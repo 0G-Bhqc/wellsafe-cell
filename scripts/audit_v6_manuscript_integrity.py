@@ -317,8 +317,15 @@ def run_v6_integrity_audit(
             errors.append(f"Imprecise combined q_BH <= 2.87e-5 wording still present in {label}")
     if "7.78\\times 10^{-3}" not in main_tex or "8.51\\times 10^{-4}" not in main_tex:
         errors.append("Missing exact Linear SE-600M q_BH bounds (8.51e-4, 7.78e-3) in main manuscript")
-    if "257–283" not in faq_md or "257–281" in faq_md:
-        errors.append("reviewer2_pre_rebuttal_faq_v6.md must report n_cal = 257–283")
+    if (
+        "257–283" not in faq_md
+        or "257–281" in faq_md
+        or "K562 = 258" not in faq_md
+        or "RPE1 = 281" not in faq_md
+        or "K562 = 266" in faq_md
+        or "RPE1 = 276" in faq_md
+    ):
+        errors.append("reviewer2_pre_rebuttal_faq_v6.md must accurately report n_cal: K562=258, HepG2=257, RPE1=281, Jurkat=283")
 
     # 3. Table structural checks & exact Table S4 row-by-row checks
     t1_native_body = _extract_tabular_body(main_tex, "Official native single-cell")
