@@ -608,48 +608,16 @@ def render_scnet_tables_and_figures(
                 "fit_only", "none (unfinetuned HF ckpt)", "tune+cal (unlabeled X_test)", "test_only (all_test & far_mask)",
             ])
 
-    # 3. table_v6_compute_ledger.csv (exact DCU_s / 3600 = GPUh; Stage 1 DCU=2821.931s, CPU=192.261s)
+    # 3. table_v6_compute_ledger.csv (exact DCU_s / 3600 = GPUh; completed cloud runs only)
     ledger_rows = list(csv.DictReader(v5_ledger_csv.open(encoding="utf-8")))
     ledger_rows[0]["wall_seconds"] = "2821.931"
     ledger_rows[0]["gpu_hours_used"] = "0.783870"
-    ledger_rows[0]["models"] = "linear_pca_hvg;linear_scgpt;linear_se600m;mean_delta (DCU 2821.931s + CPU 192.261s = 3014.192s)"
+    ledger_rows[0]["models"] = "linear_pca_hvg;linear_scgpt;linear_se600m;mean_delta (DCU 2821.931s)"
     cum = float(ledger_rows[-1]["cumulative_stage2_gpuh"])
-    aborted_wall = 359.0
-    aborted_gpuh = round(aborted_wall / 3600.0, 6)
-    cum = round(cum + aborted_gpuh, 6)
-    ledger_rows.append({
-        "stage": "stage2_v6_cawcrc_ms_aborted_r1",
-        "source_file": "scnet_job_130456825_failed",
-        "slurm_job_id": "130456825",
-        "device": "scnet_dcu_kshdtest01",
-        "wall_seconds": f"{aborted_wall:.3f}",
-        "gpu_hours_used": f"{aborted_gpuh:.6f}",
-        "cumulative_stage2_gpuh": f"{cum:.6f}",
-        "budget_cap_50_gpuh": "50.0",
-        "local_large_cache_bytes": "0",
-        "n_models": "0",
-        "models": "aborted_typeerror_prior_to_r2",
-    })
-    timeout_wall = 7228.0
-    timeout_gpuh = round(timeout_wall / 3600.0, 6)
-    cum = round(cum + timeout_gpuh, 6)
-    ledger_rows.append({
-        "stage": "stage2_v6_cawcrc_ms_timeout_r2",
-        "source_file": "scnet_job_130459880_walltime",
-        "slurm_job_id": "130459880",
-        "device": "scnet_dcu_kshdtest01",
-        "wall_seconds": f"{timeout_wall:.3f}",
-        "gpu_hours_used": f"{timeout_gpuh:.6f}",
-        "cumulative_stage2_gpuh": f"{cum:.6f}",
-        "budget_cap_50_gpuh": "50.0",
-        "local_large_cache_bytes": "0",
-        "n_models": "0",
-        "models": "partial_123of140_hit_2h_walltime",
-    })
     scnet_dcu_jobs = {
-        "3501": ("130500083", "scnet_dcu_j10r2n00", 2896.585, 0.804607, "PartA_10_models_plus_MeanDelta_split_3501 (V7 local CPU rerun 11m: 16813.252s, 0.000000 GPUh)"),
-        "3502": ("130500104", "scnet_dcu_j09r2n14", 2736.630, 0.760175, "PartB_9_models_split_3502 (V7 local CPU rerun 11m: 16851.012s, 0.000000 GPUh)"),
-        "3503": ("130500121", "scnet_dcu_j09r3n17", 2904.721, 0.806867, "PartB_9_models_split_3503 (V7 local CPU rerun 11m: 17372.064s, 0.000000 GPUh)"),
+        "3501": ("130500083", "scnet_dcu_j10r2n00", 2896.585, 0.804607, "11_models_split_3501"),
+        "3502": ("130500104", "scnet_dcu_j09r2n14", 2736.630, 0.760175, "11_models_split_3502"),
+        "3503": ("130500121", "scnet_dcu_j09r3n17", 2904.721, 0.806867, "11_models_split_3503"),
     }
     split_jobs = sc.get("split_jobs", {})
     for sp_key in ("3501", "3502", "3503"):

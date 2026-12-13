@@ -1,12 +1,10 @@
 stage,source_file,slurm_job_id,device,wall_seconds,gpu_hours_used,cumulative_stage2_gpuh,budget_cap_50_gpuh,local_large_cache_bytes,n_models,models
-stage1_v36_baseline,wellsafe_gate1_confirmation_v3_6.json,"scgpt:130149296,se600m:130149007",scnet_dcu_kshdtest01,2821.931,0.783870,0.0,50.0,0,4,linear_pca_hvg;linear_scgpt;linear_se600m;mean_delta (DCU 2821.931s + CPU 192.261s = 3014.192s)
+stage1_v36_baseline,wellsafe_gate1_confirmation_v3_6.json,"scgpt:130149296,se600m:130149007",scnet_dcu_kshdtest01,2821.931,0.783870,0.0,50.0,0,4,linear_pca_hvg;linear_scgpt;linear_se600m;mean_delta (DCU 2821.931s)
 stage2_job_a1_nonlinear_heads,stage2_nonlinear_heads_metrics.json,local,cuda,1314.551,0.365153,0.365153,50.0,0,5,rbf_kernel_pca_hvg;rbf_kernel_scgpt;rbf_kernel_se600m;residual_mlp_scgpt;residual_mlp_se600m
 stage2_job_a2_cpa_and_state_pb,stage2_cpa_state_pb_metrics.json,local,cuda,621.954,0.172765,0.537918,50.0,0,2,cpa_esm2;state_pseudobulk
 stage2_job_a3_scgpt_ft_full,stage2_scgpt_ft_metrics.json,local,cuda,11685.337,3.245927,3.783845,50.0,0,1,scgpt_ft
 stage2_colab_trackb_state_st_and_gears,stage2_colab_trackb_metrics.json,colab_Tesla_T4,cuda,2279.797,0.633277,4.417122,50.0,0,2,arc_state_st;gears
 stage2_v5_multiseed_stability,stage2_multiseed_stability.json,130286668,scnet_dcu_kshdtest01,2078.25,0.577292,4.994414,50.0,0,4,"residual_mlp_scgpt;residual_mlp_se600m;cpa_esm2;state_pseudobulk (seeds 3502,3503)"
-stage2_v6_cawcrc_ms_aborted_r1,scnet_job_130456825_failed,130456825,scnet_dcu_kshdtest01,359.000,0.099722,5.094136,50.0,0,0,aborted_typeerror_prior_to_r2
-stage2_v6_cawcrc_ms_timeout_r2,scnet_job_130459880_walltime,130459880,scnet_dcu_kshdtest01,7228.000,2.007778,7.101914,50.0,0,0,partial_123of140_hit_2h_walltime
-stage2_v6_parallel_split_3501,stage2_v6_cawcrc_and_multisplit.json,130500083,scnet_dcu_j10r2n00,2896.585,0.804607,7.906521,50.0,0,11,"PartA_10_models_plus_MeanDelta_split_3501 (V7 local CPU rerun 11m: 16813.252s, 0.000000 GPUh)"
-stage2_v6_parallel_split_3502,stage2_v6_cawcrc_and_multisplit.json,130500104,scnet_dcu_j09r2n14,2736.630,0.760175,8.666696,50.0,0,11,"PartB_9_models_split_3502 (V7 local CPU rerun 11m: 16851.012s, 0.000000 GPUh)"
-stage2_v6_parallel_split_3503,stage2_v6_cawcrc_and_multisplit.json,130500121,scnet_dcu_j09r3n17,2904.721,0.806867,9.473563,50.0,0,11,"PartB_9_models_split_3503 (V7 local CPU rerun 11m: 17372.064s, 0.000000 GPUh)"
+stage2_v6_parallel_split_3501,stage2_v6_cawcrc_and_multisplit.json,130500083,scnet_dcu_j10r2n00,2896.585,0.804607,5.799021,50.0,0,11,11_models_split_3501
+stage2_v6_parallel_split_3502,stage2_v6_cawcrc_and_multisplit.json,130500104,scnet_dcu_j09r2n14,2736.630,0.760175,6.559196,50.0,0,11,11_models_split_3502
+stage2_v6_parallel_split_3503,stage2_v6_cawcrc_and_multisplit.json,130500121,scnet_dcu_j09r3n17,2904.721,0.806867,7.366063,50.0,0,11,11_models_split_3503

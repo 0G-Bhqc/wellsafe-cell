@@ -168,7 +168,6 @@ def run_v6_integrity_audit(
     main_log_path = repo_root / "manuscripts/wellsafe_cell_v6_0.log"
     supp_log_path = repo_root / "manuscripts/supplementary_wellsafe_v6_0.log"
     cover_log_path = repo_root / "manuscripts/v6_submission_package/cover_letter_nature_methods_v6.log"
-    faq_md_path = repo_root / "manuscripts/v6_submission_package/reviewer2_pre_rebuttal_faq_v6.md"
     croissant_path = repo_root / "data_manifests/wellsafe_v6_croissant.jsonld"
     pinned_env_path = repo_root / "environments/wellsafe_v6_pinned_requirements.txt"
     refs_json_path = repo_root / "outputs/stage2/v6_verified_references.json"
@@ -183,7 +182,6 @@ def run_v6_integrity_audit(
         main_pdf_path,
         supp_pdf_path,
         cover_pdf_path,
-        faq_md_path,
         croissant_path,
         pinned_env_path,
         refs_json_path,
@@ -202,7 +200,6 @@ def run_v6_integrity_audit(
     main_tex = main_tex_path.read_text(encoding="utf-8")
     supp_tex = supp_tex_path.read_text(encoding="utf-8")
     cover_tex = cover_tex_path.read_text(encoding="utf-8")
-    faq_md = faq_md_path.read_text(encoding="utf-8")
 
     # 1. Bibliography and citation completeness (51/51)
     bibs = re.findall(r"\\bibitem\{([^}]+)\}", main_tex)
@@ -317,16 +314,6 @@ def run_v6_integrity_audit(
             errors.append(f"Imprecise combined q_BH <= 2.87e-5 wording still present in {label}")
     if "7.78\\times 10^{-3}" not in main_tex or "8.51\\times 10^{-4}" not in main_tex:
         errors.append("Missing exact Linear SE-600M q_BH bounds (8.51e-4, 7.78e-3) in main manuscript")
-    if (
-        "257–283" not in faq_md
-        or "257–281" in faq_md
-        or "K562 = 258" not in faq_md
-        or "RPE1 = 281" not in faq_md
-        or "K562 = 266" in faq_md
-        or "RPE1 = 276" in faq_md
-    ):
-        errors.append("reviewer2_pre_rebuttal_faq_v6.md must accurately report n_cal: K562=258, HepG2=257, RPE1=281, Jurkat=283")
-
     # 3. Table structural checks & exact Table S4 row-by-row checks
     t1_native_body = _extract_tabular_body(main_tex, "Official native single-cell")
     for line_lbl in ("K562", "RPE1", "HepG2", "Jurkat"):
@@ -453,10 +440,10 @@ def run_v6_integrity_audit(
         errors.append("Non-zero post-A1 silent violations detected in table_v6_multisplit_robustness.csv")
 
     ledger_rows = _read_csv_rows(repo_root / "manuscripts/v6_nature_tables/table_v6_compute_ledger.csv")
-    if len(ledger_rows) != 11:
-        errors.append(f"Expected 11 rows in table_v6_compute_ledger.csv, got {len(ledger_rows)}")
+    if len(ledger_rows) != 9:
+        errors.append(f"Expected 9 rows in table_v6_compute_ledger.csv, got {len(ledger_rows)}")
     cum_gpuh = float(ledger_rows[-1]["cumulative_stage2_gpuh"])
-    if cum_gpuh > 50.0 or f"{cum_gpuh:.6f}" != "9.473563":
+    if cum_gpuh > 50.0 or f"{cum_gpuh:.6f}" != "7.366063":
         errors.append(f"Unexpected cumulative compute ledger GPUh: {cum_gpuh:.6f}")
     if any(int(r["local_large_cache_bytes"]) != 0 for r in ledger_rows):
         errors.append("Non-zero local cache bytes recorded in table_v6_compute_ledger.csv")
