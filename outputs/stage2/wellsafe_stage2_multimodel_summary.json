@@ -1,0 +1,209 @@
+{
+  "stage": "wellsafe_cell_stage2_multimodel_summary",
+  "budget_cap_gpuh": 50.0,
+  "cumulative_stage2_gpuh": 4.417122,
+  "n_models_evaluated": 14,
+  "models_present": [
+    "mean_delta",
+    "linear_pca_hvg",
+    "linear_scgpt",
+    "linear_se600m",
+    "rbf_kernel_pca_hvg",
+    "rbf_kernel_scgpt",
+    "rbf_kernel_se600m",
+    "residual_mlp_scgpt",
+    "residual_mlp_se600m",
+    "cpa_esm2",
+    "state_pseudobulk",
+    "scgpt_ft",
+    "arc_state_st",
+    "gears"
+  ],
+  "best_per_panel_pooled_pearson": {
+    "replogle_K562_to_RPE1": {
+      "best_model": "rbf_kernel_pca_hvg",
+      "best_pooled_pearson": 0.6810982058515678,
+      "mean_delta_pooled_pearson": 0.5613546777539817
+    },
+    "replogle_RPE1_to_K562": {
+      "best_model": "rbf_kernel_se600m",
+      "best_pooled_pearson": 0.4714302214821136,
+      "mean_delta_pooled_pearson": 0.2510759567262445
+    },
+    "xatlas_HCT116_to_HEK293T": {
+      "best_model": "rbf_kernel_se600m",
+      "best_pooled_pearson": 0.19990457839232784,
+      "mean_delta_pooled_pearson": 0.16645223335156828
+    },
+    "xatlas_HEK293T_to_HCT116": {
+      "best_model": "linear_scgpt",
+      "best_pooled_pearson": 0.08637272317086217,
+      "mean_delta_pooled_pearson": 0.04225123147779559
+    },
+    "arc_vcc_h1_val": {
+      "best_model": "linear_se600m",
+      "best_pooled_pearson": 0.17480814841862138,
+      "mean_delta_pooled_pearson": 0.1593643143120865
+    }
+  },
+  "arc_cell_eval2_summary": {
+    "rbf_kernel_pca_hvg": {
+      "raw_jaccard": 0.13877959692133082,
+      "raw_jaccard_ci95": [
+        0.11213859298801362,
+        0.16572310390672917
+      ],
+      "rel_gain_over_mean_delta": -0.00011687912717531003,
+      "rel_gain_over_se_st": -0.04141213997062038
+    },
+    "rbf_kernel_scgpt": {
+      "raw_jaccard": 0.1391723804614993,
+      "raw_jaccard_ci95": [
+        0.11241339187482415,
+        0.1663880483594447
+      ],
+      "rel_gain_over_mean_delta": 0.0027130587072295436,
+      "rel_gain_over_se_st": -0.03869907881770253
+    },
+    "rbf_kernel_se600m": {
+      "raw_jaccard": 0.14911926885929727,
+      "raw_jaccard_ci95": [
+        0.1163041652119597,
+        0.18050236866108793
+      ],
+      "rel_gain_over_mean_delta": 0.07437867840060426,
+      "rel_gain_over_se_st": 0.030006744478507628
+    },
+    "residual_mlp_scgpt": {
+      "raw_jaccard": 0.11608249900115654,
+      "raw_jaccard_ci95": [
+        0.08934455002676826,
+        0.14188639326094643
+      ],
+      "rel_gain_over_mean_delta": -0.16364556494721433,
+      "rel_gain_over_se_st": -0.1981870766820341
+    },
+    "residual_mlp_se600m": {
+      "raw_jaccard": 0.1191407973334989,
+      "raw_jaccard_ci95": [
+        0.09220967858117857,
+        0.14446119410214134
+      ],
+      "rel_gain_over_mean_delta": -0.14161105159698406,
+      "rel_gain_over_se_st": -0.17706259067136115
+    },
+    "cpa_esm2": {
+      "raw_jaccard": 0.13406031670243038,
+      "raw_jaccard_ci95": [
+        0.10839299298608962,
+        0.1596015122688512
+      ],
+      "rel_gain_over_mean_delta": -0.03411848122306872,
+      "rel_gain_over_se_st": -0.07400947290911541
+    },
+    "state_pseudobulk": {
+      "raw_jaccard": 0.12973658743703478,
+      "raw_jaccard_ci95": [
+        0.10483077830778759,
+        0.15526215579263142
+      ],
+      "rel_gain_over_mean_delta": -0.06527020674756057,
+      "rel_gain_over_se_st": -0.10387462942928768
+    },
+    "scgpt_ft": {
+      "raw_jaccard": 0.136000447110157,
+      "raw_jaccard_ci95": [
+        0.10963238297632744,
+        0.16241083341669432
+      ],
+      "rel_gain_over_mean_delta": -0.020140175405696913,
+      "rel_gain_over_se_st": -0.060608472351556295
+    },
+    "arc_state_st": {
+      "raw_jaccard": 0.06609890130183842,
+      "raw_jaccard_ci95": [
+        0.05205611809999553,
+        0.0796171290212313
+      ],
+      "rel_gain_over_mean_delta": -0.5237687874435049,
+      "rel_gain_over_se_st": -0.5434371784121849
+    },
+    "gears": {
+      "raw_jaccard": 0.13911136827358275,
+      "raw_jaccard_ci95": [
+        0.1099186503701006,
+        0.16702847818612146
+      ],
+      "rel_gain_over_mean_delta": 0.002273476389521463,
+      "rel_gain_over_se_st": -0.03912050634702287
+    }
+  },
+  "zero_local_cache_verified": true,
+  "compute_ledger": [
+    {
+      "stage": "stage1_v36_baseline",
+      "source_file": "wellsafe_gate1_confirmation_v3_6.json",
+      "slurm_job_id": "scgpt:130149296,se600m:130149007",
+      "device": "scnet_dcu_kshdtest01",
+      "wall_seconds": 3014.192,
+      "gpu_hours_used": 0.78387,
+      "cumulative_stage2_gpuh": 0.0,
+      "budget_cap_50_gpuh": 50.0,
+      "local_large_cache_bytes": 0,
+      "n_models": 4,
+      "models": "linear_pca_hvg;linear_scgpt;linear_se600m;mean_delta"
+    },
+    {
+      "stage": "stage2_job_a1_nonlinear_heads",
+      "source_file": "stage2_nonlinear_heads_metrics.json",
+      "slurm_job_id": "local",
+      "device": "cuda",
+      "wall_seconds": 1314.551,
+      "gpu_hours_used": 0.365153,
+      "n_models": 5,
+      "models": "rbf_kernel_pca_hvg;rbf_kernel_scgpt;rbf_kernel_se600m;residual_mlp_scgpt;residual_mlp_se600m",
+      "cumulative_stage2_gpuh": 0.365153,
+      "budget_cap_50_gpuh": 50.0,
+      "local_large_cache_bytes": 0
+    },
+    {
+      "stage": "stage2_job_a2_cpa_and_state_pb",
+      "source_file": "stage2_cpa_state_pb_metrics.json",
+      "slurm_job_id": "local",
+      "device": "cuda",
+      "wall_seconds": 621.954,
+      "gpu_hours_used": 0.172765,
+      "n_models": 2,
+      "models": "cpa_esm2;state_pseudobulk",
+      "cumulative_stage2_gpuh": 0.537918,
+      "budget_cap_50_gpuh": 50.0,
+      "local_large_cache_bytes": 0
+    },
+    {
+      "stage": "stage2_job_a3_scgpt_ft_full",
+      "source_file": "stage2_scgpt_ft_metrics.json",
+      "slurm_job_id": "local",
+      "device": "cuda",
+      "wall_seconds": 11685.337,
+      "gpu_hours_used": 3.245927,
+      "n_models": 1,
+      "models": "scgpt_ft",
+      "cumulative_stage2_gpuh": 3.783845,
+      "budget_cap_50_gpuh": 50.0,
+      "local_large_cache_bytes": 0
+    },
+    {
+      "stage": "stage2_colab_trackb_state_st_and_gears",
+      "source_file": "stage2_colab_trackb_metrics.json",
+      "slurm_job_id": "colab_Tesla_T4",
+      "device": "cuda",
+      "wall_seconds": 2279.797,
+      "gpu_hours_used": 0.633277,
+      "n_models": 2,
+      "models": "arc_state_st;gears",
+      "cumulative_stage2_gpuh": 4.417122,
+      "budget_cap_50_gpuh": 50.0,
+      "local_large_cache_bytes": 0
+    }
+  ]
+}

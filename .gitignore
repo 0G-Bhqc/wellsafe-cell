@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.aux
+*.log
+*.out
+*.npz
+*.pt
+*.pth
+*.h5ad
+*.ckpt
+*.safetensors
+*.sif
+*.zip
