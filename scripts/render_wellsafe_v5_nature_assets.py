@@ -20,6 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.figure_style import configure_plot_style, enforce_min_fontsize
 from projects.regulon_rank_cp.src.wellsafe_prop1d import (
     audit_prop1d_from_table4,
     theoretical_active_fdp_ceiling,
@@ -40,6 +41,7 @@ C_BG_GREEN = "#ECFDF5"
 C_BG_RED = "#FEF2F2"
 C_BORDER = "#CBD5E1"
 
+configure_plot_style()
 plt.rcParams.update(
     {
         "font.family": "sans-serif",
@@ -426,7 +428,7 @@ def render_ed_figures_and_tables(
         w.writerows(comp_rows)
 
     # Extended Data Fig. 1: Multi-seed stability across 5 panels
-    fig1, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.5))
+    fig1, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.8))
     plt.subplots_adjust(left=0.06, right=0.98, top=0.84, bottom=0.18, wspace=0.22)
     fig1.suptitle(
         "Extended Data Fig. 1 | Multi-Seed Neural Training Stability (4 Stochastic Models; 3 Seeds on Frozen Split 3501)",
@@ -460,10 +462,11 @@ def render_ed_figures_and_tables(
     ax2.set_yscale("log")
     ax2.set_xticks(xs)
     ax2.set_xticklabels(sil_short)
-    ax2.set_ylabel("Silent-gene violations before A1 (log10, n=3)")
+    ax2.set_ylabel("Silent-gene violations before A1 (mean +/- SD, n=3; log scale)")
     ax2.set_title("b   Pre-A1 violations on 3 silent-gene panels (0 post-A1)", loc="left", fontweight="bold")
     ax2.spines[["top", "right"]].set_visible(False)
 
+    enforce_min_fontsize(fig1, 8.5)
     for ext in ("pdf", "svg"):
         fig1.savefig(fig_dir / f"ed_fig1_wellsafe_v5_multiseed_stability.{ext}", bbox_inches="tight")
     if preview_dir is not None:
@@ -471,7 +474,7 @@ def render_ed_figures_and_tables(
     plt.close(fig1)
 
     # Extended Data Fig. 2: Paired cell-eval2 difference forest plot & Proposition 1D phase diagram
-    fig2, (axp, axd) = plt.subplots(1, 2, figsize=(11.8, 5.0), gridspec_kw={"width_ratios": [1.15, 1.0]})
+    fig2, (axp, axd) = plt.subplots(1, 2, figsize=(11.8, 5.3), gridspec_kw={"width_ratios": [1.15, 1.0]})
     plt.subplots_adjust(left=0.14, right=0.98, top=0.84, bottom=0.14, wspace=0.30)
     fig2.suptitle(
         "Extended Data Fig. 2 | Paired Wilcoxon Testing on Arc VCC H1 & Proposition 1D Zero-DEG Phase Boundary",
@@ -555,6 +558,7 @@ def render_ed_figures_and_tables(
     )
     axd.spines[["top", "right"]].set_visible(False)
 
+    enforce_min_fontsize(fig2, 8.0)
     for ext in ("pdf", "svg"):
         fig2.savefig(fig_dir / f"ed_fig2_wellsafe_v5_paired_and_prop1d.{ext}", bbox_inches="tight")
     if preview_dir is not None:
@@ -616,7 +620,7 @@ def render_fig4_v5_a1_and_wcrc(
         wcrc_fdp.append(float(r_wc["far_pooled_fdp"]))
         abs_pct.append(float(r_wc["far_abstention_rate"]) * 100.0)
 
-    fig4, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(12.2, 4.7))
+    fig4, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(12.2, 5.2))
     plt.subplots_adjust(left=0.06, right=0.98, top=0.87, bottom=0.25, wspace=0.20)
 
     # Panel (a): Theorem 1B A1 violations
@@ -677,6 +681,7 @@ def render_fig4_v5_a1_and_wcrc(
     ax_b.legend(loc="upper right", ncol=2, frameon=True, facecolor="white", framealpha=0.92, edgecolor="none", fontsize=6.8)
     ax_b.spines[["top", "right"]].set_visible(False)
 
+    enforce_min_fontsize(fig4, 8.5)
     for ext in ("pdf", "svg"):
         fig4.savefig(fig_dir / f"fig4_wellsafe_v5_a1_and_wcrc_invariance.{ext}", bbox_inches="tight")
     if preview_dir is not None:

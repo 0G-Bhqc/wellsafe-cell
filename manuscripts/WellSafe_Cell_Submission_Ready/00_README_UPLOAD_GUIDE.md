@@ -4,7 +4,7 @@
 **Article type:** Analysis  
 **Corresponding author:** Jihui Guo  
 **Prepared:** 2026-12-13  
-**Repository release:** v1.0.3  
+**Repository release:** v1.0.4  
 **Zenodo concept DOI:** https://doi.org/10.5281/zenodo.25148874
 
 ## Portal file mapping
@@ -26,7 +26,7 @@
 
 ## Before upload
 
-1. Confirm that the author has approved public release of GitHub tag `v1.0.3` and the corresponding Zenodo archive. The local package is complete; external publication is a separate authorization step.
+1. Confirm that the author has approved public release of GitHub tag `v1.0.4` and the corresponding Zenodo archive. `v1.0.3` is already public; `v1.0.4` is the figure-legibility and terminology correction release prepared locally.
 2. If the journal portal requires its own Reporting Summary form, transfer the completed answers from `06_WellSafe_Cell_Reporting_Summary.pdf` into that form.
 3. Upload the main manuscript, Supplementary Information, cover letter, Reporting Summary, figures and Source Data using the mapping above.
 4. Verify that the displayed abstract is the 135-word version in the compiled PDF.

@@ -1,6 +1,6 @@
 # WellSafe-Cell V6.1 — Nature Methods Analysis submission package
 
-**Current status (2026-12-13): submission-ready local package, release `v1.0.3` prepared.**  
+**Current status (2026-12-13): `v1.0.3` is public; submission-ready `v1.0.4` figure-legibility and terminology correction package prepared locally pending release authorization.**  
 The package is located at [`manuscripts/WellSafe_Cell_Submission_Ready`](manuscripts/WellSafe_Cell_Submission_Ready/) and contains the main manuscript, Supplementary Information, cover letter, completed Reporting Summary, eight vector figures (PDF/SVG), Source Data with full SHA256 indexing, and the Croissant 1.1 manifest. Public release has not yet been confirmed by the author; do not publish a GitHub release or Zenodo record without authorization.
 
 ## Reproduction and verification

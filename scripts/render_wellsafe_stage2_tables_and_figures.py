@@ -7,6 +7,7 @@ import argparse
 import csv
 import json
 import math
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +15,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.ticker import FormatStrFormatter
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.figure_style import configure_plot_style, enforce_min_fontsize
 
 
 PANELS_ORDER = [
@@ -25,10 +33,10 @@ PANELS_ORDER = [
 ]
 
 PANEL_SHORT = {
-    "replogle_K562_to_RPE1": "Replogle\nK562->RPE1",
-    "replogle_RPE1_to_K562": "Replogle\nRPE1->K562",
-    "xatlas_HCT116_to_HEK293T": "X-Atlas\nHCT->HEK",
-    "xatlas_HEK293T_to_HCT116": "X-Atlas\nHEK->HCT",
+    "replogle_K562_to_RPE1": "Replogle\nK562→RPE1",
+    "replogle_RPE1_to_K562": "Replogle\nRPE1→K562",
+    "xatlas_HCT116_to_HEK293T": "X-Atlas\nHCT→HEK",
+    "xatlas_HEK293T_to_HCT116": "X-Atlas\nHEK→HCT",
     "arc_vcc_h1_val": "Arc VCC\nH1 Val",
 }
 
@@ -237,14 +245,15 @@ def _render_figures(
     fig_dir: Path,
 ) -> None:
     fig_dir.mkdir(parents=True, exist_ok=True)
+    configure_plot_style()
     plt.rcParams.update(
         {
-            "font.size": 8.5,
-            "axes.titlesize": 9.5,
-            "axes.labelsize": 8.5,
-            "xtick.labelsize": 8,
-            "ytick.labelsize": 8,
-            "legend.fontsize": 7.5,
+            "font.size": 9.0,
+            "axes.titlesize": 10.0,
+            "axes.labelsize": 9.0,
+            "xtick.labelsize": 9.0,
+            "ytick.labelsize": 9.0,
+            "legend.fontsize": 8.8,
             "axes.spines.top": False,
             "axes.spines.right": False,
         }
@@ -253,7 +262,7 @@ def _render_figures(
     present_models = [m for m in MODEL_ORDER if any(m in combined[p] for p in PANELS_ORDER)]
 
     # Figure 1: 5-Panel Cross-Architecture Pooled Pearson with 95% Bootstrap CIs
-    fig, axes = plt.subplots(1, 5, figsize=(16.5, 5.2), sharey=True)
+    fig, axes = plt.subplots(1, 5, figsize=(12.8, 5.6), sharey=True)
     non_anchor = [m for m in present_models if m != "mean_delta"]
     y_pos = np.arange(len(non_anchor))
     for ax, panel in zip(axes, PANELS_ORDER):
@@ -283,13 +292,16 @@ def _render_figures(
                 zorder=3,
             )
         ax.set_title(PANEL_SHORT[panel], fontweight="bold")
-        ax.set_xlabel("Pooled Pearson $r$ (95% CI)")
+        ax.set_xlabel("Pooled Pearson $r$\n(95% cluster-bootstrap CI)")
+        ax.xaxis.set_major_formatter(FormatStrFormatter("%.2f"))
         ax.grid(axis="x", alpha=0.25, linestyle=":")
         ax.set_yticks(y_pos)
         ax.invert_yaxis()
     axes[0].set_yticklabels([MODEL_META[m][0] for m in non_anchor])
     fig.suptitle("WellSafe-Cell: Cross-Architecture Pseudobulk Pooled Pearson Across Five Held-Out Target Panels", fontsize=11, fontweight="bold", y=0.99)
-    fig.tight_layout(rect=[0, 0, 1, 0.94])
+    fig.text(0.5, 0.005, "Dashed vertical line: Mean-Delta", ha="center", fontsize=9.0, color="#333333")
+    fig.tight_layout(rect=[0, 0.04, 1, 0.94])
+    enforce_min_fontsize(fig, 9.0)
     for ext in ("pdf", "svg"):
         fig.savefig(fig_dir / f"fig1_wellsafe_stage2_cross_arch_performance.{ext}", bbox_inches="tight")
     plt.close(fig)
@@ -335,14 +347,14 @@ def _render_figures(
             )
         )
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.8), sharey=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 5.2), sharey=True)
     y2 = np.arange(len(arc_items))
     md_j = arc_ce.get("mean_delta_ref_jaccard")
     se_j = arc_ce.get("se_st_ref_jaccard")
     if md_j is not None:
         ax1.axvline(md_j, color="#555555", linestyle="--", linewidth=1.2, label=f"Mean-Delta ({md_j:.4f})")
     if se_j is not None:
-        ax1.axvline(se_j, color="#004D7A", linestyle=":", linewidth=1.2, label=f"SE-600M B0 ({se_j:.4f})")
+        ax1.axvline(se_j, color="#004D7A", linestyle=":", linewidth=1.2, label=f"Linear SE-600M ({se_j:.4f})")
     for i, (m_key, label, j, j_lo, j_hi, top50, dirp) in enumerate(arc_items):
         col = MODEL_META[m_key][2]
         ax1.errorbar(
@@ -350,12 +362,12 @@ def _render_figures(
             fmt="o", color=col, ecolor=col, elinewidth=1.4, capsize=3, markersize=5.5,
         )
         ax2.barh(i - 0.16, top50, height=0.30, color=col, alpha=0.85, label="Top-50 Overlap" if i == 0 else "")
-        ax2.barh(i + 0.16, dirp, height=0.30, color="#999999", alpha=0.55, label="Dir. Precision" if i == 0 else "")
+        ax2.barh(i + 0.16, dirp, height=0.30, color="#999999", alpha=0.55, label="Direction precision" if i == 0 else "")
     ax1.set_yticks(y2)
     ax1.set_yticklabels([it[1] for it in arc_items])
     ax1.invert_yaxis()
     ax1.set_xlabel("Official cell-eval2 DE Sig. Jaccard (95% target-level bootstrap CI)")
-    ax1.set_title("Arc VCC H1 Val: DE Jaccard vs Baselines", fontweight="bold")
+    ax1.set_title("Arc VCC H1 Val (n=44): DE Jaccard vs Baselines", fontweight="bold")
     ax1.grid(axis="x", alpha=0.25, linestyle=":")
     ax1.legend(loc="lower right")
     ax2.set_xlabel("Score (Top-50 Overlap / Direction Precision)")
@@ -364,6 +376,7 @@ def _render_figures(
     ax2.legend(loc="lower right")
     fig.suptitle("Arc VCC 2025 H1 Official cell-eval2 Benchmark Across Model Families", fontsize=10.5, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, 0.95])
+    enforce_min_fontsize(fig, 8.8)
     for ext in ("pdf", "svg"):
         fig.savefig(fig_dir / f"fig2_wellsafe_stage2_arc_cell_eval2_ci.{ext}", bbox_inches="tight")
     plt.close(fig)

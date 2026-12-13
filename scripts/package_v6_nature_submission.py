@@ -53,7 +53,7 @@ def main() -> int:
     readme = PKG / "99_Code_Metadata/README.md"
     readme.parent.mkdir(parents=True, exist_ok=True)
     readme.write_text(
-        "# Code metadata\n\nComplete source code and deterministic renderers: https://github.com/0G-Bhqc/wellsafe-cell (v1.0.3).\n"
+        "# Code metadata\n\nComplete source code and deterministic renderers: https://github.com/0G-Bhqc/wellsafe-cell (v1.0.4).\n"
         "Archived release: https://doi.org/10.5281/zenodo.25148874.\n",
         encoding="utf-8",
     )

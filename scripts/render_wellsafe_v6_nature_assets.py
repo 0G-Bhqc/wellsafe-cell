@@ -20,6 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.figure_style import configure_plot_style, enforce_min_fontsize
 from projects.regulon_rank_cp.src.wellsafe_cawcrc import predictable_kelly_log_wealth
 
 # Okabe-Ito & NPG colorblind-safe palette
@@ -37,6 +38,7 @@ C_BG_GREEN = "#ECFDF5"
 C_BG_RED = "#FEF2F2"
 C_BORDER = "#CBD5E1"
 
+configure_plot_style()
 plt.rcParams.update(
     {
         "font.family": "sans-serif",
@@ -182,14 +184,17 @@ def render_fig0_v6_overview(fig_dir: Path, preview_dir: Path | None = None) -> N
         "14 PB models (5 panels; Arc holdout)\n"
         "+ Official Arc State ST-SE & ST-HVG:\n"
         "• 4 human lines (K562, RPE1, HepG2, Jurkat)\n"
-        "• 2,914 pipeline-held-out test / 11,518 checkpoint×target records",
+        "• 2,914 pipeline-held-out test evaluations\n"
+        "  / 11,518 checkpoint×target records",
         fc=C_BG_BLUE, ec=C_BLUE, title_color=C_BLUE,
     )
     _draw_box(
         ax, 0.02, 0.06, 0.96, 0.33,
         "4-Way Cluster-Disjoint Protocol (fit / tune / cal / test; Arc uses official holdout)",
-        "• fit: Train predictors | tune: HPs, Top-K, OOF density ratio, Stage 1 Gate & Kelly priors\n"
-        "• cal: Single-use finite-sample WCRC / CA-WCRC | test: Blind evaluation (B=1,000 CIs & Wilcoxon BH-q)",
+        "• fit: Train predictors | tune: HPs, Top-K, OOF density ratio\n"
+        "  Stage 1 Gate & Kelly priors\n"
+        "• cal: Single-use finite-sample WCRC / CA-WCRC\n"
+        "• test: Pipeline-held-out evaluation (B=1,000 CIs; Wilcoxon BH-q)",
         fc="#F1F5F9", ec=C_BORDER,
     )
     _arrow(ax, 0.47, 0.69, 0.525, 0.69, color=C_ORANGE)
@@ -201,26 +206,27 @@ def render_fig0_v6_overview(fig_dir: Path, preview_dir: Path | None = None) -> N
     _draw_box(
         ax, 0.02, 0.50, 0.46, 0.38,
         "ST-SE-Replogle (SE-600M + SC)",
-        "• Beats Mean-Delta on 3/4 cell lines:\n"
-        "  K562, HepG2, Jurkat (q <= 4.3e-3)\n"
-        "• Trails RPE1 (0.3767 vs 0.4610, q=3.4e-5)\n"
-        "• Native DE Pooled FDP: 35.7% – 55.4%",
+        "• Beats Mean-Delta on 3/4 lines (q<=4.3e-3)\n"
+        "• Trails RPE1 (q=3.4e-5)\n"
+        "• Native DE Pooled FDP: 35.7%–55.4%",
         fc=C_BG_BLUE, ec=C_BLUE, title_color=C_BLUE,
     )
     _draw_box(
         ax, 0.52, 0.50, 0.46, 0.38,
         "ST-HVG-Replogle (HVG Checkpoint)",
-        "• Lower point est. on 4/4 lines vs MD;\n"
-        "  significant on 3/4 (K562 NS, q=0.312)\n"
+        "• Lower than Mean-Delta on 4/4 lines\n"
+        "• Significant on 3/4 (K562 NS, q=0.312)\n"
         "• Observational bundle comparison\n"
-        "• Native DE Pooled FDP: 61.6% – 72.8%",
+        "• Native DE Pooled FDP: 61.6%–72.8%",
         fc=C_BG_RED, ec=C_VERM, title_color="#991B1B",
     )
     _draw_box(
         ax, 0.02, 0.06, 0.96, 0.33,
         "Descriptive Findings Across Pseudobulk & Official Native Single-Cell Checkpoints",
-        "1. Native counts ReLU in ST-SE/ST-HVG yields 0 negative predictions (consistent with Thm 1B support).\n"
-        "2. Flagship ST-SE leaks 35.7%–55.4% raw DE FDP and 17.4%–35.3% Full_WCRC Pooled FDP (alpha=0.10).",
+        "1. Native counts ReLU in ST-SE/ST-HVG yields 0 negative predictions\n"
+        "   (consistent with Thm 1B support).\n"
+        "2. Flagship ST-SE leaks 35.7%–55.4% raw DE FDP and 17.4%–35.3%\n"
+        "   Full_WCRC Pooled FDP (alpha=0.10).",
         fc=C_BG_GREEN, ec=C_GREEN, title_color="#065F46",
     )
     _arrow(ax, 0.25, 0.49, 0.25, 0.40, color=C_BLUE)
@@ -283,7 +289,7 @@ def render_fig0_v6_overview(fig_dir: Path, preview_dir: Path | None = None) -> N
         "1. Stage 1 Gate pi(X) → E_tau (AUC 0.79–0.91)\n"
         "2. Zero-dilution Z_i: abstained = 1 - lam*0 = 1\n"
         "3. Fixed-Seq. PrPl-Kelly E-process on cal\n"
-        "4. Exact FWER<=delta (iid); approx. (OOF weights)",
+        "4. Exact FWER<=delta (iid); approx. with OOF weights",
         fc=C_BG_GREEN, ec=C_GREEN, title_color="#065F46",
     )
     inset2 = ax.inset_axes([0.10, 0.10, 0.85, 0.35])
@@ -309,6 +315,7 @@ def render_fig0_v6_overview(fig_dir: Path, preview_dir: Path | None = None) -> N
     inset2.spines[["top", "right"]].set_visible(False)
     _arrow(ax, 0.47, 0.70, 0.515, 0.70, color=C_GREEN)
 
+    enforce_min_fontsize(fig, 8.0)
     for ext in ("pdf", "svg"):
         fig.savefig(fig_dir / f"fig0_wellsafe_v6_overview_schematic.{ext}", bbox_inches="tight")
     if preview_dir is not None:
@@ -712,7 +719,7 @@ def render_scnet_tables_and_figures(
     ax_b.set_xticks(x)
     ax_b.set_xticklabels(["K562", "RPE1", "HepG2", "Jurkat"])
     ax_b.set_ylim(0, 0.96)
-    ax_b.set_ylabel("Pooled FDP (Pipeline-Held-Out; CA-WCRC 0/4 cert.)")
+    ax_b.set_ylabel("Pooled FDP (pipeline-held-out)")
     ax_b.set_title("b   Native State FDP Under Matched Standard Calibration", loc="left", fontweight="bold")
     ax_b.legend(loc="upper left", ncol=2, frameon=False, fontsize=6.3)
     ax_b.spines[["top", "right"]].set_visible(False)
@@ -781,8 +788,8 @@ def render_scnet_tables_and_figures(
         ca_leak.append(float(np.mean(act_ca20)) if act_ca20 else None)
         ca_badge.append(f"{float(np.mean(act_ca20)):.2f}\n({len(act_ca20)}/10)" if act_ca20 else "NA\n(0/10)")
     ax_d.axhline(0.20, color=C_GREEN, ls=":", lw=1.2, label=r"Matched target $\alpha=0.20$")
-    ax_d.bar([i - 0.20 for i, v in enumerate(wc_leak) if v is not None], [v for v in wc_leak if v is not None], width=0.35, color=C_VERM, label=r"Full_WCRC active (10 models)")
-    ax_d.bar([i + 0.20 for i, v in enumerate(ca_leak) if v is not None], [v for v in ca_leak if v is not None], width=0.35, color=C_BLUE, label=r"CA-WCRC certified (10 models)")
+    ax_d.bar([i - 0.20 for i, v in enumerate(wc_leak) if v is not None], [v for v in wc_leak if v is not None], width=0.35, color=C_VERM, label=r"Full_WCRC active (candidate n=10)")
+    ax_d.bar([i + 0.20 for i, v in enumerate(ca_leak) if v is not None], [v for v in ca_leak if v is not None], width=0.35, color=C_BLUE, label=r"CA-WCRC certified (candidate n=10)")
     for i in range(len(panels_list)):
         wv = wc_leak[i]
         cv = ca_leak[i]
@@ -796,6 +803,7 @@ def render_scnet_tables_and_figures(
     ax_d.legend(loc="upper left", ncol=2, frameon=True, facecolor="white", framealpha=0.92, edgecolor="none", fontsize=6.2)
     ax_d.spines[["top", "right"]].set_visible(False)
 
+    enforce_min_fontsize(fig5, 8.8)
     for ext in ("pdf", "svg"):
         fig5.savefig(fig_dir / f"fig5_wellsafe_v6_native_state_and_cawcrc.{ext}", bbox_inches="tight")
     if preview_dir is not None:
@@ -838,7 +846,7 @@ def render_scnet_tables_and_figures(
     axe1.set_xticklabels([SHORT_PANEL[p] for p in rep_panels], fontsize=7.6)
     axe1.set_ylim(0, 0.88)
     axe1.set_ylabel("Raw pooled Pearson r (mean +/- SD + 3 split points)")
-    axe1.set_title("a   3-split stability across all 5 panels (0 post-A1 violations)", loc="left", fontweight="bold")
+    axe1.set_title("a   3-split raw pooled Pearson stability across all 5 panels", loc="left", fontweight="bold")
     axe1.legend(loc="upper right", ncol=2, frameon=False, fontsize=6.6)
     axe1.spines[["top", "right"]].set_visible(False)
 
@@ -908,6 +916,7 @@ def render_scnet_tables_and_figures(
     axe2.legend(loc="center right", frameon=True, facecolor="white", framealpha=0.92, edgecolor="none", fontsize=6.5)
     axe2.spines[["top", "right"]].set_visible(False)
 
+    enforce_min_fontsize(ed3, 8.8)
     for ext in ("pdf", "svg"):
         ed3.savefig(fig_dir / f"ed_fig3_wellsafe_v6_multisplit_and_kelly_mc.{ext}", bbox_inches="tight")
     if preview_dir is not None:
