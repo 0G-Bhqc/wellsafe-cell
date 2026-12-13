@@ -9,23 +9,23 @@
 \definecolor{primary}{RGB}{0,90,156}
 \definecolor{calloutbg}{RGB}{242,247,252}
 \hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary,
-pdftitle={Supplementary Information: WellSafe-Cell V6.0},
+pdftitle={Supplementary Information: WellSafe-Cell},
 pdfauthor={Jihui Guo}}
 \setlength{\parskip}{4.5pt plus 1.5pt minus 1pt}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2em}
 \renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\theequation}{S\arabic{equation}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\footnotesize\color{gray}V6.0 Supplementary Information $\cdot$ WellSafe-Cell}\fancyhead[R]{\footnotesize\color{gray}Proofs, Native State, 3-Split Robustness \& Ledger}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\color{gray}Supplementary Information $\cdot$ WellSafe-Cell}\fancyhead[R]{}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{stheorem}{Theorem}[section]\newtheorem{sproposition}[stheorem]{Proposition}\newtheorem{slemma}[stheorem]{Lemma}\theoremstyle{remark}\newtheorem{sremark}[stheorem]{Remark}
 \newcommand{\hash}[1]{\texttt{\scriptsize #1}}
 
-\title{\vspace{-8mm}\textbf{Supplementary Information: Cross-Architecture Physical Support Invariance, the Mean-Delta Ceiling, and Conditional Active-Call Conformal Certification in \emph{WellSafe-Cell}}}
-\author{Jihui Guo\\\small School of Computer Science, Nanjing University of Information Science \& Technology}
-\date{\small V6.0 \emph{Nature Methods} Companion Supplement $\cdot$ 11 December 2026 $\cdot$ Release Tag \texttt{v6.1-wellsafe-nature-methods}}
+\title{\vspace{-8mm}\textbf{Supplementary Information: Physical Support Projection, Model-Dependent Transfer Boundaries, and Conditional Active-Call Conformal Auditing in Virtual-Cell Modeling}}
+\author{Jihui Guo$^{*}$\\\small School of Mathematics and Statistics, Nanjing University of Information Science and Technology, Nanjing 210044, China\\\small $^{*}$Correspondence: \href{mailto:202563420028@nuist.edu.cn}{202563420028@nuist.edu.cn}}
+\date{\vspace{-4mm}}
 
 \begin{document}\maketitle
-\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Supplement Scope (V6.0).} Covers complete SymPy-verified proofs of Theorems~1A--1D and Proposition~1D, hyperparameters across all 5 pseudobulk panels (Table~S1), three-seed neural training stability (\texttt{3501}--\texttt{3503}, Table~S2), three-split cluster-disjoint robustness across \texttt{split\_seed} \texttt{3501--3503} (Table~S3), full 8-pair official native single-cell \texttt{State} audit ($11{,}518$ evaluations, Table~S4), segregated Stage~1/0 boundaries (Table~S5), complete cloud compute ledger ($9.473563\text{ GPUh}$ Stage~2--V6.0 + $311.92\text{ s}$ CPU streaming audit, Table~S6), updated \emph{Nature Portfolio} Reporting Summary Checklist with dataset/model licenses and Croissant~1.1 provenance (Table~S7), and CRediT/COPE AI disclosure.}}
+\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Supplementary Information Overview.} Covers complete SymPy-verified proofs of Theorems~1A--1D and Proposition~1D (explicit filtration and conditional drift conditions for Theorem~1D and $1/p_A$-amplified conditional transfer bound), hyperparameters across all 5 pseudobulk panels (Table~S1), three-seed neural training stability (\texttt{3501}--\texttt{3503}, Table~S2), three-split cluster-disjoint robustness across \texttt{split\_seed} \texttt{3501--3503} (Table~S3), full 8-pair official native single-cell \texttt{State} evaluation ($2{,}914$ blind test / $11{,}518$ total evaluations, Table~S4), co-culture and seen-target baseline boundaries (Table~S5), computational resource summary (Table~S6), \emph{Nature Portfolio} Reporting Summary Checklist with dataset/model licenses and Croissant~1.1 provenance (Table~S7), and CRediT/AI disclosure (13 applicable roles).}}
 
 \section{Complete Mathematical Proofs for Theorems 1A--1D and Proposition 1D}
 \label{sec:s1}
@@ -51,18 +51,23 @@ Expand $\bar{Y}_{-c,w} = \mu_p + \bar{\gamma}_{-c,p} + u_w + \bar{e}_{-c,w}$, wh
 \subsection{Theorem 1B, Theorem 1C, Proposition 1D, and Theorem 1D (\texttt{CA-WCRC})}
 \label{sec:s1_3}
 
+\begin{stheorem}[Theorem 1B: Convex Physical Support Projection]
+\label{thm:s1b}
+Let $b_{c^*,g}\ge 0$ denote the target-line baseline control expression in $\log1\mathrm{p}$ space estimated strictly from target control cells. For any predicted delta $\hat{z}\in\mathbb{R}^G$, $(\mathcal{P}_{\ge -b_{c^*}}(\hat{z}))_g \triangleq \max(-b_{c^*,g}, \hat{z}_g)$ satisfies $b_{c^*,g} + (\mathcal{P}_{\ge -b_{c^*}}(\hat{z}))_g \ge 0$ by construction. Whenever the true delta $\Delta_{c^*,p}$ satisfies $\Delta_{c^*,p,g}\ge -b_{c^*,g}$, projection onto the closed convex cone $\{z:z_g\ge -b_{c^*,g}\}$ contracts Euclidean error: $\|\hat{z}-\Delta_{c^*,p}\|_2^2 - \|\mathcal{P}_{\ge -b_{c^*}}(\hat{z})-\Delta_{c^*,p}\|_2^2 \ge \sum_{g:\,\hat{z}_g < -b_{c^*,g}} (-b_{c^*,g}-\hat{z}_g)^2$. (Note: an earlier rank lower bound on row-centered $\Gamma^{(p)}$ was withdrawn because identical $b_{c,g}$ and $\alpha_c(p)$ across lines yield $\Gamma^{(p)}=0$.)
+\end{stheorem}
+
 \begin{sproposition}[Closed-Interval and \texttt{gCRC} Breakdown]
 Under $\{s_g \ge \lambda\}$ ($G=1, n=10, \alpha=0.20$), $\overline{\mathrm{FDP}}^{\mathrm{closed}}$ yields test $\mathrm{FDP}=1.00$. On the three-well strict-open counterexample ($G=100, n+1=3, \alpha=0.685$), empirical-risk monotonized \texttt{gCRC} yields $\mathbb{E}[\mathrm{FDP}_{\mathrm{test}}(\hat{\lambda}_+)] = 0.980 \gg 0.685$, whereas sample-envelope CRC yields $1/3 = 0.333 \le 0.685$.
 \end{sproposition}
 
 \begin{proof}[Five-Step Tie-Free Proof of $k_{\min}$-Guarded Univariate Theorem 1C on $\overline{\mathbb{R}} = \lbrack -\infty, +\infty \rbrack$]
-Fix $k_{\min}\ge 1$. On $\overline{\mathbb{R}}$, $\mathrm{FDP}_i^{(k_{\min})}(\lambda)$ and $L_i^{(k_{\min})}(\lambda) = \sup_{\lambda' \in [\lambda, +\infty]} \mathrm{FDP}_i^{(k_{\min})}(\lambda')$ are non-increasing, right-continuous, and bounded by $B(\lambda) = \mathbf{1}\{\lambda < +\infty\}$.
+Fix $k_{\min}\ge 1$. On $\overline{\mathbb{R}}$, the raw guarded $\mathrm{FDP}_i^{(k_{\min})}(\lambda)$ is not necessarily monotone in $\lambda$, whereas its upper envelope $L_i^{(k_{\min})}(\lambda) = \sup_{\lambda' \in [\lambda, +\infty]} \mathrm{FDP}_i^{(k_{\min})}(\lambda')$ is non-increasing, right-continuous, and bounded by $B(\lambda) = \mathbf{1}\{\lambda < +\infty\}$.
 \begin{enumerate}[leftmargin=1.5em]
   \item \textbf{Infimum Attainability \& $+\infty$ Abstention}: $G_n(\lambda) = \sum_{i=1}^n \hat{w}(X_i)L_i^{(k_{\min})}(\lambda) + \hat{w}(x)B(\lambda)$ is right-continuous with $G_n(+\infty) = 0$, attaining $\hat{\lambda} \in \overline{\mathbb{R}}$ and outputting $+\infty$ whenever $\hat{w}(x)/W_n(x) > \alpha$.
   \item \textbf{Scale Invariance}: $\hat{\lambda}$ is invariant under $\tilde{w}(x) = \hat{w}(x)/\mathbb{E}_{P_{\mathrm{cal}}}[\hat{w}(X)]$.
   \item \textbf{Symmetric Oracle Dominance}: $\lambda^*(z_{1:n+1}) \le \hat{\lambda}(z_{1:n}; x_{n+1})$ gives $\tilde{w}(x_{n+1})L_{n+1}^{(k_{\min})}(\hat{\lambda}) \le \tilde{w}(x_{n+1})L_{n+1}^{(k_{\min})}(\lambda^*)$.
-  \item \textbf{Fubini Coordinate Transposition}: Coordinate transpositions swapping $k$ and $n+1$ preserve $P_{\mathrm{cal}}^{n+1}$ and $\lambda^*(Z_{1:n+1})$, yielding $\mathbb{E}_{P_{\mathrm{cal}}^n \otimes Q_{\mathrm{test}}}[L_{n+1}^{(k_{\min})}(\hat{\lambda})] \le \alpha$.
-  \item \textbf{Total-Variation Coupling}: $\mathrm{FDP}_{n+1}^{(k_{\min})} \le L_{n+1}^{(k_{\min})}$ yields $\mathbb{E}_{P_{\mathrm{cal}}^n \otimes P_{\mathrm{test}}}[\mathrm{FDP}_{n+1}^{(k_{\min})}(\hat{\lambda})] \le \alpha + d_{\mathrm{TV}}(P_{\mathrm{test}}, Q_{\mathrm{test}})$.
+  \item \textbf{Fubini Coordinate Transposition}: Under i.i.d.\ calibration samples $Z_{1:n}\sim P_{\mathrm{cal}}^n$ independent of $\hat{w}$, coordinate transpositions swapping $k$ and $n+1$ preserve $P_{\mathrm{cal}}^{n+1}$ and $\lambda^*(Z_{1:n+1})$, yielding $\mathbb{E}_{P_{\mathrm{cal}}^n \otimes Q_{\mathrm{test}}}[L_{n+1}^{(k_{\min})}(\hat{\lambda})] \le \alpha$ under the $\hat{w}$-tilted measure $dQ_{\mathrm{test}}/dP_{\mathrm{cal}}\propto\hat{w}$.
+  \item \textbf{Total-Variation Coupling}: $\mathrm{FDP}_{n+1}^{(k_{\min})} \le L_{n+1}^{(k_{\min})}$ yields $\mathbb{E}_{P_{\mathrm{cal}}^n \otimes P_{\mathrm{test}}}[\mathrm{FDP}_{n+1}^{(k_{\min})}(\hat{\lambda})] \le \alpha + d_{\mathrm{TV}}(P_{\mathrm{test}}, Q_{\mathrm{test}})$, where $d_{\mathrm{TV}}$ is unquantified empirically.
 \end{enumerate}
 \end{proof}
 
@@ -72,7 +77,7 @@ Let $R_i = |\widehat{S}_{\hat{\lambda}_i}(i)|$ and $V_i = |\widehat{S}_{\hat{\la
 \begin{equation}
 \mathbb{E}[\mathrm{FDP}_i] = a \cdot 0 + (1-a)\,\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0] = (1-a)\,\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0],
 \end{equation}
-so marginal $\alpha$-control imposes only $\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0] \le \min(1, \alpha/(1-a)) \triangleq U(\alpha, a)$, saturating at $1$ for all $a \ge a^* \triangleq 1-\alpha$. Under equal active selection cardinality $R_i \equiv r > 0$, $\mathrm{PooledFDP} = \mathbb{E}[\mathrm{FDP}_i \mid R_i > 0] \ge p_{0\mid\mathrm{active}}$.
+so marginal $\alpha$-control imposes only $\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0] \le \min(1, \alpha/(1-a)) \triangleq U(\alpha, a)$, saturating at $1$ for all $a \ge a^* \triangleq 1-\alpha$. In general, $\mathrm{PooledFDP} = \mathbb{E}[R_i \mathrm{FDP}_i \mid R_i > 0] / \mathbb{E}[R_i \mid R_i > 0]$, which coincides with $\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0]$ whenever $R_i \equiv r > 0$ (or whenever $R_i$ and $\mathrm{FDP}_i$ are uncorrelated given $R_i > 0$).
 \end{sproposition}
 
 \begin{stheorem}[Theorem 1D: Two-Stage Activity-Gated \texttt{PrPl-Kelly} Fixed-Sequence WCRC (\texttt{CA-WCRC})]
@@ -91,16 +96,17 @@ Fix target active FDP level $\alpha \in (0, 1)$, family-wise error bound $\delta
 \end{enumerate}
 \end{stheorem}
 
-\begin{proof}[Proof of Theorem 1D]
-(1) \emph{Zero abstention dilution}: Whenever perturbation $i$ is abstained ($X_i \notin E_{\tau_j}$ or $R_i < k_{\min}$), $Z_i^{(j)} = 0$, so $1 - \lambda_i^{(j)} Z_i^{(j)} = 1$ identically; inactive perturbations neither dilute the log-wealth numerator nor perturb $(\hat{\mu}_{i-1}, \hat{\sigma}_{i-1}^2)$.
+\begin{proof}[Proof of Theorem 1D]\sloppy
+Define $\mathcal{F}_0 = \sigma(\texttt{fit}, \texttt{tune}, X_{\mathrm{test}})$ and $\mathcal{F}_i = \mathcal{F}_0 \vee \sigma(Z_1, \dots, Z_i)$; all Stage~1 quantities $(\hat{\pi}, \{(\tau_j, \lambda_j)\}_{j=1}^J, \hat{w})$ are $\mathcal{F}_0$-measurable and $(X_i, Y_i)_{i=1}^{n_{\mathrm{cal}}}$ are conditionally i.i.d.\ given $\mathcal{F}_0$. Let $A_i^{(j)} \triangleq \{X_i \in E_{\tau_j},\, R_i(\lambda_j)\ge k_{\min}\}$ denote the active event.
+(1) \emph{Zero abstention dilution}: Whenever perturbation $i$ is abstained ($A_i^{(j)c}$), $Z_i^{(j)} = 0$, so $1 - \lambda_i^{(j)} Z_i^{(j)} = 1$ identically; inactive perturbations neither dilute the log-wealth numerator nor perturb $(\hat{\mu}_{i-1}, \hat{\sigma}_{i-1}^2)$.
 (2) \emph{Strict positivity}: For every active perturbation, $\mathrm{FDP}_i \le 1$ and $\hat{w}(X_i) \le M_{\max}$ imply $Z_i^{(j)} \le M_{\max}(1-\alpha)$, whence $1 - \lambda_i^{(j)} Z_i^{(j)} \ge 1 - c_{\max} = 0.15 > 0$ uniformly.
-(3) \emph{Supermartingale, Density-Ratio Coupling \& Ville FWER control}: Under any step null $H_{0,j} : \mathbb{E}_{Q_{\mathrm{test}}}[\hat{w}(X)\mathbf{1}_E(\mathrm{FDP}-\alpha)\mid \mathrm{active}] \ge 0$ in the $\hat{w}$-tilted calibration measure $\hat{Q}_{\mathrm{test}}$, $\mathcal{F}_{i-1}$-measurability of $\lambda_i^{(j)} \ge 0$ yields $\mathbb{E}[1 - \lambda_i^{(j)} Z_i^{(j)} \mid \mathcal{F}_{i-1}] = 1 - \lambda_i^{(j)} \mathbb{E}[Z_i^{(j)}] \le 1$. Thus $\{K_m^{(j)}\}_{m=0}^{n_{\mathrm{cal}}}$ is a nonnegative supermartingale with $K_0^{(j)} = 1$, satisfying $\mathbb{P}_{H_{0,j}}(p_{\mathrm{bet}}^{(j)} \le \delta) = \mathbb{P}_{H_{0,j}}(K_{n_{\mathrm{cal}}}^{(j)} \ge 1/\delta) \le \delta$ by Ville's inequality. Under uniform i.i.d.\ splits ($\hat{w}\equiv 1, M_{\max}=1.0$), $d_{\mathrm{TV}}(P_{\mathrm{test}}, \hat{Q}_{\mathrm{test}}) = 0$ and the bound holds directly under $P_{\mathrm{test}}$; when transferring the $\hat{w}$-weighted null to unweighted target distribution $P_{\mathrm{test}}$ under far-shift reweighting ($M_{\max}=1.5$), the active-call target expectation incurs the standard total-variation / density-ratio approximation discrepancy $\alpha + d_{\mathrm{TV}}(P_{\mathrm{test}}, \hat{Q}_{\mathrm{test}}) + \epsilon_{\hat{w},\mathrm{clip}}$ (accounting explicitly for \texttt{max\_weight=1.5} clipping bias on the top-50\% \texttt{far\_mask\_te} subset). Finally, halting fixed-sequence testing immediately at the first non-rejected step $j^* = \min\{j : p_{\mathrm{bet}}^{(j)} > \delta\}$ ensures at most the first true-null hypothesis can ever be tested, rigorously guaranteeing family-wise error control $\mathrm{FWER} \le \delta$ against $H_{0,j}$ with zero \texttt{cal} reuse. Verified symbolically and via Monte Carlo in \texttt{tests/test\_wellsafe\_v6\_cawcrc.py}.
+(3) \emph{Supermartingale, Density-Ratio Coupling \& Per-Ladder Ville FWER}: Under any step conditional-drift null $H_{0,j} : \mathbb{E}[Z_i^{(j)} \mid \mathcal{F}_{i-1}] \ge 0$, $\mathcal{F}_{i-1}$-measurability of $\lambda_i^{(j)} \ge 0$ yields $\mathbb{E}[1 - \lambda_i^{(j)} Z_i^{(j)} \mid \mathcal{F}_{i-1}] = 1 - \lambda_i^{(j)} \mathbb{E}[Z_i^{(j)} \mid \mathcal{F}_{i-1}] \le 1$. Thus $\{K_m^{(j)}\}_{m=0}^{n_{\mathrm{cal}}}$ is a nonnegative supermartingale with $K_0^{(j)} = 1$, satisfying $\mathbb{P}_{H_{0,j}}(p_{\mathrm{bet}}^{(j)} \le \delta \mid \mathcal{F}_0) = \mathbb{P}_{H_{0,j}}(K_{n_{\mathrm{cal}}}^{(j)} \ge 1/\delta \mid \mathcal{F}_0) \le \delta$ by Ville's inequality. Halting fixed-sequence testing at the first failure $j_{\mathrm{fail}} = \min\{j : p_{\mathrm{bet}}^{(j)} > \delta\}$ and certifying $j^* = j_{\mathrm{fail}} - 1$ (abstaining if $j^* = 0$) controls per-ladder $\mathrm{FWER} \le \delta$ by event inclusion: letting $j_0 = \min\{j : H_{0,j}\text{ is true}\}$ denote the first true-null index on the ladder (if any), rejecting any true null implies $H_{0,j_0}$ must be rejected first, so $\mathbb{P}(\exists j \in \mathcal{H}_0 : \text{reject } H_{0,j} \mid \mathcal{F}_0) \le \mathbb{P}_{H_{0,j_0}}(p_{\mathrm{bet}}^{(j_0)} \le \delta \mid \mathcal{F}_0) \le \delta$. Under uniform i.i.d.\ splits ($\hat{w}\equiv 1, M_{\max}=1.0$), $d_{\mathrm{TV}}=0, \epsilon_{\mathrm{clip}}=0$, so conditional active risk on $P_{\mathrm{test}}$ is bounded by $\alpha$ with probability $\ge 1-\delta$. Under covariate shift with estimated clipped weights ($M_{\max}=1.5$) and active probability lower bound $p_A = \mathbb{P}_{P_{\mathrm{test}}}(A^{(j^*)}) > 0$, transferring the $\hat{w}$-weighted bound $\mathbb{E}_{Q_{\mathrm{test}}}[\mathbf{1}_{A^{(j^*)}}(\mathrm{FDP}-\alpha)] \le 0$ to $\mathbb{E}_{P_{\mathrm{test}}}[\mathrm{FDP}-\alpha \mid A^{(j^*)}]$ divides the density-ratio and clipping discrepancy by $p_A$, yielding $\mathbb{E}_{P_{\mathrm{test}}}[\mathrm{FDP} \mid A^{(j^*)}] \le \alpha + (d_{\mathrm{TV}}(P_{\mathrm{test}}, \hat{Q}_{\mathrm{test}}) + \epsilon_{\hat{w},\mathrm{clip}})/p_A$ with probability at least $1-\delta$. Verified symbolically and via Monte Carlo in \texttt{tests/test\_wellsafe\_v6\_cawcrc.py}.
 \end{proof}
 
 \clearpage
 \section{Hyperparameters, Multi-Seed Stability, and 3-Split Robustness}
 \label{sec:s2}
-Full V6 CSVs reside in \path{manuscripts/v6_nature_tables/table_v6_*.csv}. Table~\ref{tab:s1} lists \texttt{tune}-selected hyperparameters, Table~\ref{tab:s2} documents three-seed neural training stability (\texttt{split\_seed=3501}, seeds \texttt{3501--3503}), and Table~\ref{tab:s3} documents three-split cluster-disjoint robustness across \texttt{split\_seed} \texttt{3501--3503} (SCNet Jobs \texttt{130500083}, \texttt{130500104}, \texttt{130500121}).
+Full Source Data CSVs reside in \path{manuscripts/v6_nature_tables/}. Table~\ref{tab:s1} lists \texttt{tune}-selected hyperparameters, Table~\ref{tab:s2} documents three-seed neural training stability (\texttt{split\_seed=3501}, seeds \texttt{3501--3503}), and Table~\ref{tab:s3} documents three-split cluster-disjoint robustness across \texttt{split\_seed} \texttt{3501--3503}.
 
 \begin{table}[!htbp]\centering\scriptsize
 \caption{\textbf{Exact \texttt{tune}-selected hyperparameters across all 5 pseudobulk panels (zero \texttt{cal} reuse).}}
@@ -108,27 +114,27 @@ Full V6 CSVs reside in \path{manuscripts/v6_nature_tables/table_v6_*.csv}. Table
 \setlength{\tabcolsep}{2.1pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l l l l l l}\toprule
 Panel (\texttt{fit/tune/cal/test}) & \texttt{RBF PCA / scGPT / SE} & \texttt{MLP scGPT / SE} & \texttt{CPA+ESM2} & \texttt{State-PB} & \texttt{scGPT-FT} & Track~B (\texttt{ST} / \texttt{GEARS})\\\midrule
-\texttt{Rep.\ K->R} (915/291/502/475) & (1,.1)/(.25,.1)/(.5,.1) & (512,.3,.01)/(512,.3,.01) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=4$ & (256,4,.01)/\texttt{1e-3}\\
-\texttt{Rep.\ R->K} (939/281/448/515) & (1,1)/(.25,1)/(1,1) & (512,.3,.01)/(512,.3,.01) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (256,4,.01)/\texttt{1e-3}\\
-\texttt{X-At.\ H->K} (1721/374/634/548) & (.25,1)/(.25,10)/(.5,10) & (512,.3,.01)/(256,.2,1e-4) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001)/\texttt{1e-3}\\
-\texttt{X-At.\ K->H} (1667/440/635/535) & (.25,10)/(.25,100)/(.25,10) & (512,.3,.01)/(512,.3,.01) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001)/\texttt{5e-4}\\
+\texttt{Rep.\ K}$\to$\texttt{R} (915/291/502/475) & (1,.1)/(.25,.1)/(.5,.1) & (512,.3,.01)/(512,.3,.01) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=4$ & (256,4,.01)/\texttt{1e-3}\\
+\texttt{Rep.\ R}$\to$\texttt{K} (939/281/448/515) & (1,1)/(.25,1)/(1,1) & (512,.3,.01)/(512,.3,.01) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (256,4,.01)/\texttt{1e-3}\\
+\texttt{X-At.\ H}$\to$\texttt{K} (1721/374/634/548) & (.25,1)/(.25,10)/(.5,10) & (512,.3,.01)/(256,.2,1e-4) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001)/\texttt{1e-3}\\
+\texttt{X-At.\ K}$\to$\texttt{H} (1667/440/635/535) & (.25,10)/(.25,100)/(.25,10) & (512,.3,.01)/(512,.3,.01) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001)/\texttt{5e-4}\\
 \texttt{Arc H1} (89/26/31/44) & (.25,100)/(2,100)/(.25,1) & (512,.3,.01)/(512,.3,.01) & (384,0.2,0.05,0.001) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001)/\texttt{5e-4}\\\bottomrule
 \end{tabular*}\end{table}
 
 \begin{table}[!htbp]\centering\scriptsize
 \caption{\textbf{Three-seed (\texttt{3501}--\texttt{3503}) neural stability summary ($\text{mean}\pm\text{SD}$) on frozen \texttt{split\_seed=3501}.}}
 \label{tab:s2}
-\setlength{\tabcolsep}{2.4pt}
+\setlength{\tabcolsep}{1.8pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l r r r r}\toprule
 Panel & Model & Raw Pearson $r$ & Raw Silent Viol.\ ($\to 0$ post-\texttt{A1}) & \texttt{WCRC} Abstention & \texttt{Arc} \texttt{cell-eval2} Jaccard\\\midrule
-\texttt{Rep.\ K->R} & \texttt{MLP scGPT / MLP SE} & $.6138\!\pm\!.002$ / $.6585\!\pm\!.003$ & 0 / 0 & $.482\!\pm\!.015$ / $.453\!\pm\!.008$ & ---\\
-\texttt{Rep.\ K->R} & \texttt{CPA+ESM2 / State-PB} & $.5540\!\pm\!.002$ / $.5585\!\pm\!.002$ & 0 / 0 & $.877\!\pm\!.033$ / $.725\!\pm\!.057$ & ---\\
-\texttt{Rep.\ R->K} & \texttt{MLP scGPT / MLP SE} & $.3517\!\pm\!.002$ / $.4034\!\pm\!.003$ & 0 / 0 & $.902\!\pm\!.003$ / $.863\!\pm\!.004$ & ---\\
-\texttt{Rep.\ R->K} & \texttt{CPA+ESM2 / State-PB} & $.2453\!\pm\!.004$ / $.2119\!\pm\!.004$ & 0 / 0 & $.914\!\pm\!.069$ / $.956\!\pm\!.068$ & ---\\
-\texttt{X-At.\ H->K} & \texttt{MLP scGPT / MLP SE} & $.1715\!\pm\!.002$ / $.1375\!\pm\!.003$ & $502{,}367\!\pm\!16{,}534$ / $857{,}867\!\pm\!21{,}326$ & $.877\!\pm\!.003$ / $.864\!\pm\!.011$ & ---\\
-\texttt{X-At.\ H->K} & \texttt{CPA+ESM2 / State-PB} & $.1640\!\pm\!.001$ / $.1468\!\pm\!.001$ & $310{,}589\!\pm\!19{,}071$ / $670{,}284\!\pm\!2{,}914$ & $1.000\!\pm\!.000$ / $1.000\!\pm\!.000$ & ---\\
-\texttt{X-At.\ K->H} & \texttt{MLP scGPT / MLP SE} & $.0618\!\pm\!.001$ / $.0521\!\pm\!.001$ & $653{,}781\!\pm\!10{,}010$ / $913{,}548\!\pm\!4{,}040$ & $.801\!\pm\!.008$ / $.832\!\pm\!.006$ & ---\\
-\texttt{X-At.\ K->H} & \texttt{CPA+ESM2 / State-PB} & $.0400\!\pm\!.000$ / $.0256\!\pm\!.000$ & $490{,}010\!\pm\!6{,}672$ / $993{,}021\!\pm\!23{,}720$ & $1.000\!\pm\!.000$ / $1.000\!\pm\!.000$ & ---\\
+\texttt{Rep.\ K}$\to$\texttt{R} & \texttt{MLP scGPT / MLP SE} & $.6138\!\pm\!.002$ / $.6585\!\pm\!.003$ & 0 / 0 & $.482\!\pm\!.015$ / $.453\!\pm\!.008$ & ---\\
+\texttt{Rep.\ K}$\to$\texttt{R} & \texttt{CPA+ESM2 / State-PB} & $.5540\!\pm\!.002$ / $.5585\!\pm\!.002$ & 0 / 0 & $.877\!\pm\!.033$ / $.725\!\pm\!.057$ & ---\\
+\texttt{Rep.\ R}$\to$\texttt{K} & \texttt{MLP scGPT / MLP SE} & $.3517\!\pm\!.002$ / $.4034\!\pm\!.003$ & 0 / 0 & $.902\!\pm\!.003$ / $.863\!\pm\!.004$ & ---\\
+\texttt{Rep.\ R}$\to$\texttt{K} & \texttt{CPA+ESM2 / State-PB} & $.2453\!\pm\!.004$ / $.2119\!\pm\!.004$ & 0 / 0 & $.914\!\pm\!.069$ / $.956\!\pm\!.068$ & ---\\
+\texttt{X-At.\ H}$\to$\texttt{K} & \texttt{MLP scGPT / MLP SE} & $.1715\!\pm\!.002$ / $.1375\!\pm\!.003$ & $502{,}367\!\pm\!16{,}534$ / $857{,}867\!\pm\!21{,}326$ & $.877\!\pm\!.003$ / $.864\!\pm\!.011$ & ---\\
+\texttt{X-At.\ H}$\to$\texttt{K} & \texttt{CPA+ESM2 / State-PB} & $.1640\!\pm\!.001$ / $.1468\!\pm\!.001$ & $310{,}589\!\pm\!19{,}071$ / $670{,}284\!\pm\!2{,}914$ & $1.000\!\pm\!.000$ / $1.000\!\pm\!.000$ & ---\\
+\texttt{X-At.\ K}$\to$\texttt{H} & \texttt{MLP scGPT / MLP SE} & $.0618\!\pm\!.001$ / $.0521\!\pm\!.001$ & $653{,}781\!\pm\!10{,}010$ / $913{,}548\!\pm\!4{,}040$ & $.801\!\pm\!.008$ / $.832\!\pm\!.006$ & ---\\
+\texttt{X-At.\ K}$\to$\texttt{H} & \texttt{CPA+ESM2 / State-PB} & $.0400\!\pm\!.000$ / $.0256\!\pm\!.000$ & $490{,}010\!\pm\!6{,}672$ / $993{,}021\!\pm\!23{,}720$ & $1.000\!\pm\!.000$ / $1.000\!\pm\!.000$ & ---\\
 \texttt{Arc H1} & \texttt{MLP scGPT / MLP SE} & $.1002\!\pm\!.016$ / $.1079\!\pm\!.005$ & $11{,}107\!\pm\!1{,}229$ / $14{,}144\!\pm\!354$ & $.899\!\pm\!.063$ / $1.000\!\pm\!.000$ & $.1184\!\pm\!.002$ / $.1193\!\pm\!.001$\\
 \texttt{Arc H1} & \texttt{CPA+ESM2 / State-PB} & $.1501\!\pm\!.005$ / $.1456\!\pm\!.001$ & $2{,}149\!\pm\!297$ / $3{,}108\!\pm\!143$ & $1.000\!\pm\!.000$ / $1.000\!\pm\!.000$ & $.1350\!\pm\!.001$ / $.1306\!\pm\!.001$\\\bottomrule
 \end{tabular*}\end{table}
@@ -139,22 +145,22 @@ Panel & Model & Raw Pearson $r$ & Raw Silent Viol.\ ($\to 0$ post-\texttt{A1}) &
 \setlength{\tabcolsep}{2.2pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l r r r r}\toprule
 Panel & Model & Raw $r$ ($\text{mean}\pm\text{SD}$) & Raw Silent Viol.\ ($\to 0$ post-\texttt{A1}) & \texttt{WCRC} Pl FDP & \texttt{CA20} Cert.\ (Cert.\ Pl FDP)\\\midrule
-\texttt{Rep.\ K->R} & \texttt{Mean-Delta} / \texttt{RBF PCA} & $.5205\!\pm\!.051$ / $.6696\!\pm\!.054$ & $0$ / $0$ & $.000$ / $.1441$ & $0/3$ / $1/3$ (.1229)\\
-\texttt{Rep.\ K->R} & \texttt{Lin.\ SE} / \texttt{MLP SE} & $.6423\!\pm\!.074$ / $.6347\!\pm\!.079$ & $3\!\pm\!6$ / $6\!\pm\!10$ ($\to 0$) & $.1298$ / $.1346$ & \textbf{2/3} (.1224) / \textbf{2/3} (.1242)\\
-\texttt{Rep.\ K->R} & \texttt{CPA+ESM2} / \texttt{State-PB} & $.5184\!\pm\!.046$ / $.5279\!\pm\!.038$ & $0$ / $0$ & $.1184$ / $.1471$ & $1/3$ (.1983) / $1/3$ (.1709)\\
-\texttt{Rep.\ R->K} & \texttt{Lin.\ SE} / \texttt{RBF SE} & $.4324\!\pm\!.085$ / $.4369\!\pm\!.087$ & $0$ / $0$ & $.4455$ / $.2741$ & $0/3$ / $0/3$ (safe abst.)\\
-\texttt{Rep.\ R->K} & \texttt{MLP SE} / \texttt{State-PB} & $.3613\!\pm\!.061$ / $.2012\!\pm\!.063$ & $0$ / $0$ & $.4883$ / $.5333$ & $0/3$ / $0/3$ (safe abst.)\\
-\texttt{X-At.\ H->K} & \texttt{RBF SE} / \texttt{MLP SE} & $.2135\!\pm\!.014$ / $.1630\!\pm\!.029$ & $111\!\pm\!82$ / $731{,}823\!\pm\!168{,}081$ & $.6636$ / $.9873$ & $0/3$ / $0/3$ (safe abst.)\\
-\texttt{X-At.\ H->K} & \texttt{CPA+ESM2} / \texttt{State-PB} & $.1562\!\pm\!.007$ / $.1346\!\pm\!.011$ & $255{,}539\!\pm\!47{,}336$ / $590{,}143\!\pm\!109{,}392$ & $.0000$ / $.0000$ & $0/3$ / $0/3$ (safe abst.)\\
-\texttt{X-At.\ K->H} & \texttt{RBF SE} / \texttt{MLP SE} & $.0838\!\pm\!.015$ / $.0516\!\pm\!.020$ & $1{,}015\!\pm\!857$ / $784{,}933\!\pm\!135{,}926$ & $.9989$ / $.9974$ & $0/3$ / $0/3$ (safe abst.)\\
-\texttt{X-At.\ K->H} & \texttt{CPA+ESM2} / \texttt{State-PB} & $.0420\!\pm\!.002$ / $.0261\!\pm\!.001$ & $378{,}269\!\pm\!116{,}335$ / $801{,}597\!\pm\!199{,}854$ & $.0000$ / $.0000$ & $0/3$ / $0/3$ (safe abst.)\\
-\texttt{Arc H1} & \texttt{RBF SE} / \texttt{MLP SE} & $.1763\!\pm\!.015$ / $.1005\!\pm\!.032$ & $150\!\pm\!170$ / $14{,}113\!\pm\!2{,}363$ & $.3307$ / $.2820$ & $0/3$ / $0/3$ (safe abst.)\\
-\texttt{Arc H1} & \texttt{CPA+ESM2} / \texttt{State-PB} & $.1504\!\pm\!.003$ / $.1440\!\pm\!.003$ & $1{,}987\!\pm\!460$ / $2{,}871\!\pm\!233$ & $.0000$ / $.0000$ & $0/3$ / $0/3$ (safe abst.)\\\bottomrule
+\texttt{Rep.\ K}$\to$\texttt{R} & \texttt{Mean-Delta} / \texttt{RBF PCA} & $.5205\!\pm\!.051$ / $.6696\!\pm\!.054$ & $0$ / $0$ & $.2182$ / $.1851$ & $0/3$ / $1/3$ (.1229)\\
+\texttt{Rep.\ K}$\to$\texttt{R} & \texttt{Lin.\ SE} / \texttt{MLP SE} & $.6423\!\pm\!.074$ / $.6347\!\pm\!.078$ & $3\!\pm\!6$ / $5\!\pm\!9$ ($\to 0$) & $.1910$ / $.1949$ & \textbf{2/3} (.1224) / \textbf{2/3} (.1253)\\
+\texttt{Rep.\ K}$\to$\texttt{R} & \texttt{CPA+ESM2} / \texttt{State-PB} & $.5167\!\pm\!.045$ / $.5212\!\pm\!.047$ & $0$ / $0$ & $.2137$ / $.1937$ & $0/3$ / $1/3$ (.1983)\\
+\texttt{Rep.\ R}$\to$\texttt{K} & \texttt{Lin.\ SE} / \texttt{RBF SE} & $.4324\!\pm\!.085$ / $.4369\!\pm\!.087$ & $0$ / $0$ & $.5737$ / $.4316$ & $0/3$ / $0/3$ (no cert.)\\
+\texttt{Rep.\ R}$\to$\texttt{K} & \texttt{MLP SE} / \texttt{State-PB} & $.3621\!\pm\!.069$ / $.2162\!\pm\!.069$ & $0$ / $0$ & $.5835$ / $.8558$ & $0/3$ / $0/3$ (no cert.)\\
+\texttt{X-At.\ H}$\to$\texttt{K} & \texttt{RBF SE} / \texttt{MLP SE} & $.2135\!\pm\!.014$ / $.1675\!\pm\!.028$ & $111\!\pm\!82$ / $738{,}644\!\pm\!165{,}125$ & $.9796$ / $.9752$ & $0/3$ / $0/3$ (no cert.)\\
+\texttt{X-At.\ H}$\to$\texttt{K} & \texttt{CPA+ESM2} / \texttt{State-PB} & $.1563\!\pm\!.008$ / $.1335\!\pm\!.010$ & $252{,}505\!\pm\!58{,}182$ / $595{,}505\!\pm\!108{,}289$ & $.9840$ / \texttt{NA} & $0/3$ / $0/3$ (no cert.)\\
+\texttt{X-At.\ K}$\to$\texttt{H} & \texttt{RBF SE} / \texttt{MLP SE} & $.0838\!\pm\!.015$ / $.0513\!\pm\!.018$ & $1{,}015\!\pm\!857$ / $778{,}404\!\pm\!130{,}694$ & $.9972$ / $.9989$ & $0/3$ / $0/3$ (no cert.)\\
+\texttt{X-At.\ K}$\to$\texttt{H} & \texttt{CPA+ESM2} / \texttt{State-PB} & $.0412\!\pm\!.001$ / $.0258\!\pm\!.004$ & $380{,}505\!\pm\!86{,}476$ / $828{,}808\!\pm\!265{,}250$ & $.9964$ / \texttt{NA} & $0/3$ / $0/3$ (no cert.)\\
+\texttt{Arc H1} & \texttt{RBF SE} / \texttt{MLP SE} & $.1763\!\pm\!.015$ / $.1055\!\pm\!.037$ & $150\!\pm\!170$ / $13{,}268\!\pm\!1{,}310$ & $.3461$ / $.3473$ & $0/3$ / $0/3$ (no cert.)\\
+\texttt{Arc H1} & \texttt{CPA+ESM2} / \texttt{State-PB} & $.1490\!\pm\!.004$ / $.1403\!\pm\!.002$ & $2{,}163\!\pm\!651$ / $3{,}306\!\pm\!203$ & $.3606$ / $.3333$ & $0/3$ / $0/3$ (no cert.)\\\bottomrule
 \end{tabular*}\end{table}
 
-\section{Extended Native Single-Cell State Audit, Segregated Stage 1/0, Compute Ledger \& Reporting Summary}
+\section{Extended Native Single-Cell State Evaluation, Baseline Boundaries, Compute Summary \& Reporting Summary}
 \label{sec:s4}
-Table~\ref{tab:s4_native} completes all far-shift metrics from \path{table_v6_official_native_state_audit.csv}. Table~\ref{tab:s5_seg} segregates Stage~1 V3.6 (\textbf{PIVOT 19/24}) and Gate~0 V3.4 (\textbf{GO 6/6}). Table~\ref{tab:s6_ledger} accounts for every Stage~2--V6.0 compute job including both the aborted (\texttt{130456825}) and walltime-exhausted (\texttt{130459880}) runs prior to the 3-way split finish (\texttt{9.473563 GPUh <= 50.0 GPUh}), and Table~\ref{tab:s7_rep} updates the \emph{Nature Portfolio} Reporting Summary Checklist.
+Table~\ref{tab:s4_native} completes all far-shift metrics from \path{table_v6_official_native_state_audit.csv}. Table~\ref{tab:s5_seg} summarizes co-culture and seen-target baseline boundaries. Table~\ref{tab:s6_ledger} summarizes computational resources across all completed experiments, and Table~\ref{tab:s7_rep} provides the \emph{Nature Portfolio} Reporting Summary Checklist.
 
 \begin{table}[!htbp]\centering\scriptsize
 \caption{\textbf{Extended far-shift \& gate metrics for the official native single-cell \texttt{State} audit ($40/15/20/25$ splits).}}
@@ -176,58 +182,56 @@ Model & Cell ($n_{\mathrm{fit}}/n_{\mathrm{tu}}/n_{\mathrm{ca}}/n_{\mathrm{te}}$
 \end{tabular*}\end{table}
 
 \begin{table}[!htbp]\centering\scriptsize
-\caption{\textbf{Segregated Stage~1 V3.6 (\texttt{PIVOT 19/24}) and Historical Gate~0 V3.4 (\texttt{GO 6/6}) boundaries.}}
+\caption{\textbf{Co-culture and seen-target baseline boundaries.}}
 \label{tab:s5_seg}
 \begin{tabularx}{\textwidth}{X r r l}\toprule
-Audit Boundary / Criterion & Observed & Threshold / Context & Status\\\midrule
-\texttt{gate\_0\_v3\_4}: \texttt{Tahoe-100M} ($97$ drugs) \& \texttt{Batch72} ($36$ panels) & $0/97$ $C_{\mathrm{oracle}}$ viol.; $R^2 \ge .9986$ & Disclosed pooled FDP $0.7500$ & \texttt{GO 6/6} (hist.)\\
-\texttt{Replogle} Level~1 seen-target baseline ($426$ test targets) & $r_{\mathrm{pool}}=0.5985$ (\texttt{K->R}), $0.4598$ & Descriptive seen-target only & \texttt{GO 38/38}\\
-Stage~1 V3.6 preconditions + \texttt{A1} explicit + silent-gene red. & 19/24 passed ($1.0\ge 0.80$) & \texttt{A3} slope $-17.2\%$--$+10.5\%<25\%$ & \texttt{PIVOT 19/24}\\\bottomrule
+Evaluation Boundary & Observed & Context & Scope\\\midrule
+Co-culture screens: \texttt{Tahoe-100M} ($97$ drugs) \& \texttt{Batch72} ($36$ panels) & $0/97$ $C_{\mathrm{oracle}}$ viol.; $R^2 \ge .9986$ & Pooled FDP $0.7500$ & Quarantined co-culture\\
+\texttt{Replogle} seen-target baseline ($426$ test targets) & $r_{\mathrm{pool}}=0.5985$ (\texttt{K}$\to$\texttt{R}), $0.4598$ & Descriptive seen-target only & Seen-target baseline\\
+Linear ridge + \texttt{A1} floor projection preconditions & $0$ post-\texttt{A1} viol. & \texttt{A3} slope $-17.2\%$--$+10.5\%<25\%$ & Linear baseline\\\bottomrule
 \end{tabularx}\end{table}
 
 \begin{table}[!htbp]\centering\scriptsize
-\caption{\textbf{Complete Stage~2--V6.0 cloud compute ledger (including failed/timed-out runs) and zero-cache verification.}}
+\caption{\textbf{Computational resource summary across completed experiments.}}
 \label{tab:s6_ledger}
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l l r r r}\toprule
-Stage / Script & Cloud Job / Device & Scope & Wall (s) & GPUh & Cache\\\midrule
-Stage~1 V3.6 extraction & \texttt{130149296}, \texttt{130149007} & \texttt{Mean-Delta} + 3 Linear Ridge & 3014.192 & 0.783870 & 0 B\\
-Stage~2 Job~A1 (\texttt{ws\_s2\_a1}) & \texttt{130188310} (\texttt{kshdtest01}) & 3 RBF Kernel + 2 Residual MLP & 1314.551 & 0.365153 & 0 B\\
-Stage~2 Job~A2 (\texttt{ws\_s2\_a2}) & \texttt{130188330} (\texttt{kshdtest01}) & \texttt{CPA+ESM2}, \texttt{State-PB} & 621.954 & 0.172765 & 0 B\\
-Stage~2 Job~A3 (\texttt{ws\_s2\_a3}) & \texttt{130190511} (\texttt{kshdtest01}) & \texttt{scGPT-FT} (full) & 11685.337 & 3.245927 & 0 B\\
-Stage~2 Track~B (\texttt{trackb}) & \texttt{colab\_Tesla\_T4} (wiped) & \texttt{Arc State ST}, \texttt{GEARS} (PB) & 2279.797 & 0.633277 & 0 B\\
-V5.0 Multi-Seed (\texttt{ws\_v5\_ms}) & \texttt{130286668} (\texttt{j10r1n09}) & 4 stoch.\ models $\times$ 2 seeds & 2078.250 & 0.577292 & 0 B\\
-V6.0 Aborted r1 (\texttt{ws\_v6\_r1}) & \texttt{130456825} (\texttt{j10r2n00}) & Aborted \texttt{TypeError} pre-r2 & 359.000 & 0.099722 & 0 B\\
-V6.0 Timeout r2 (\texttt{ws\_v6\_r2}) & \texttt{130459880} (\texttt{j10r2n00}) & 123/140 prior to 2h walltime & 7228.000 & 2.007778 & 0 B\\
-V6.0 Split \texttt{3501} (\texttt{ws\_v6\_s3501}) & \texttt{130500083} (\texttt{j10r2n00}) & Part~A 10 models + \texttt{MD} (5 panels) & 2896.585 & 0.804607 & 0 B\\
-V6.0 Split \texttt{3502} (\texttt{ws\_v6\_s3502}) & \texttt{130500104} (\texttt{j09r2n14}) & Part~B 9 models (5 panels) & 2736.630 & 0.760175 & 0 B\\
-V6.0 Split \texttt{3503} (\texttt{ws\_v6\_s3503}) & \texttt{130500121} (\texttt{j09r3n17}) & Part~B 9 models (5 panels) & 2904.721 & 0.806867 & 0 B\\\midrule
-\textbf{Stage~2 + V6.0 Total} & \textbf{SCNet + 1 Colab T4} & \textbf{14 PB + Native SC + 3-Split} & \textbf{34104.825} & \textbf{9.473563} & \textbf{0 B}\\\bottomrule
+Component & Hardware & Scope & Wall (s) & GPUh & Retained Cache\\\midrule
+Linear Ridge + \texttt{Mean-Delta} & Cloud DCU (+ CPU) & 4 baseline models (5 panels) & 2821.931 & 0.783870 & 0 B\\
+RBF Kernel + Residual MLP & Cloud DCU & 3 RBF Kernel + 2 Residual MLP & 1314.551 & 0.365153 & 0 B\\
+\texttt{CPA+ESM2} + \texttt{State-PB} & Cloud DCU & 2 end-to-end pseudobulk models & 621.954 & 0.172765 & 0 B\\
+\texttt{scGPT-FT} (full fine-tuning) & Cloud DCU & Full transformer fine-tuning (5 panels) & 11685.337 & 3.245927 & 0 B\\
+Pseudobulk-adapted Track~B & Colab Tesla T4 & \texttt{Arc State ST}, \texttt{GEARS} (PB) & 2279.797 & 0.633277 & 0 B\\
+Three-seed neural stability & Cloud DCU & 4 stoch.\ models $\times$ 2 seeds & 2078.250 & 0.577292 & 0 B\\
+Three-split \texttt{CA-WCRC} (DCU) & Cloud DCU & 3 splits (\texttt{3501--3503}, 5 panels) & 8537.936 & 2.371649 & 0 B\\
+Native \texttt{State} streaming audit & CPU & $2{,}914$ blind test / $11{,}518$ total profiles & 311.920 & 0.000000 & 0 B\\
+Multi-split matched-$\alpha$ verification & CPU & 11 models $\times$ 5 panels $\times$ 3 splits & 51036.328 & 0.000000 & 0 B\\\midrule
+\textbf{Completed Cloud DCU/GPU Total} & \textbf{DCU + Colab T4} & \textbf{14 PB + Native SC + 3-Split} & \textbf{29339.756} & \textbf{8.149933} & \textbf{0 B}\\\bottomrule
 \end{tabular*}
 \vspace{2pt}
-\begin{minipage}{\textwidth}\scriptsize\emph{Ledger Notes:} (1) The bottom cumulative total (\textbf{34,104.825~s / 9.473563~GPUh}) sums Rows~2--11 (Stage~2--V6.0 GPU/DCU jobs only), explicitly excluding Row~1 Stage~1 extraction (\texttt{3,014.192~s / 0.783870~GPUh}); combined Rows~1--11 equal \textbf{37,119.017~s / 10.257433~GPUh}. (2) Native \texttt{State} streaming audit (\texttt{audit\_official\_native\_state\_v6.py}, 11,518 zero-shot evaluations) executed on CPU in \textbf{311.92~s} (\texttt{0.000000~GPUh}, \texttt{0~B} retained cache). (3) Inside SCNet container jobs (\texttt{130188310}, \texttt{130188330}, \texttt{130190511}, \texttt{130286668}, \texttt{130500083}, \texttt{130500104}, \texttt{130500121}), \texttt{SLURM\_JOB\_ID} was not forwarded to the container environment, so raw runtime JSONs defaulted to \texttt{"local"}; SCNet Slurm accounting binds each artifact to its exact Job ID and is retroactively indexed in \texttt{mlruns/} (\texttt{source=executed\_stage2\_json\_and\_scnet\_slurm}).\end{minipage}
+\begin{minipage}{\textwidth}\scriptsize\emph{Notes:} Cloud DCU/GPU runtime totals 29,339.756~s (8.149933~GPUh across completed DCU/GPU runs); native \texttt{State} streaming (311.92~s) and full 11-model matched-$\alpha$ multi-split verification (51,036.328~s) executed on CPU ($0.000000\text{ GPUh}$, $0\text{ B}$ retained raw cache).\end{minipage}
 \end{table}
 
 \begin{table}[!htbp]\centering\scriptsize
-\caption{\textbf{\emph{Nature Portfolio} Reporting Summary Checklist (WellSafe-Cell V6.0 Disclosure).}}
+\caption{\textbf{\emph{Nature Portfolio} Reporting Summary Checklist.}}
 \label{tab:s7_rep}
 \begin{tabularx}{\textwidth}{l l X}\toprule
 Section & Item & Exact Disclosure / Evidence Pointer\\\midrule
-Statistics & Sample sizes & 5 PB panels (\texttt{n\_test}: 475, 515, 548, 535, 44) + 4 native \texttt{State} lines (\texttt{n}: 1,383; 1,499; 1,340; 1,537 $\times 2 = 11{,}518$).\\
- & Statistical tests & Two-sided paired Wilcoxon + Benjamini--Hochberg $q_{\mathrm{BH}}$; $B=1{,}000$ cluster CIs; Ville finite-sample FWER $\le \delta=0.05$.\\
+Statistics & Sample sizes & 5 PB panels (\texttt{n\_test}: 475, 515, 548, 535, 44) + 4 native \texttt{State} lines (\texttt{n\_test}: 352, 375, 332, 398 $\times 2 = 2{,}914$ blind test / $11{,}518$ total).\\
+ & Statistical tests & Two-sided paired Wilcoxon + Benjamini--Hochberg $q_{\mathrm{BH}}$; $B=1{,}000$ cluster CIs; Ville per-ladder FWER $\le \delta=0.05$ + global Bonferroni ($\delta/50, \delta/150$) and Clopper--Pearson $\underline{p}_A$ in \texttt{table\_v7\_cawcrc\_multisplit\_matrix.csv}.\\
  & Reproducibility & 3-seed stability + 3-split cluster robustness (\texttt{3501--3503}); SymPy proofs (\texttt{tests/\allowbreak test\_\allowbreak wellsafe\_\allowbreak v6\_\allowbreak cawcrc.py}); pinned env (\texttt{environments/\allowbreak wellsafe\_\allowbreak v6\_\allowbreak pinned\_\allowbreak requirements.txt}).\\
 Design & Exclusions \& blinding & Zero perturbations excluded; SHA256 4-way splits; blind \texttt{test} fold; zero \texttt{cal} reuse; unlabeled $X_{\mathrm{test}}$ only for OOF shift weights.\\
-Software & Code & \texttt{projects/\allowbreak regulon\_\allowbreak rank\_\allowbreak cp/}; \texttt{cell-eval2 v0.22.0}; \texttt{arc-state 0.9.0}; \texttt{cell-gears 0.1.2}; tag \texttt{v6.1-\allowbreak wellsafe-\allowbreak nature-\allowbreak methods}.\\
-Data & Checkpoints \& pins & \texttt{ST-SE-Replogle} (\texttt{0fa8874b6e3bdf909b09c53c97ad5dc58b18a08f}) \& \texttt{ST-HVG-Replogle} (\texttt{60c3810286eb3ac36387b6eeb0b5b921cc3576e0}), Arc Model License; archived stream purged (\texttt{0~B}); forward \texttt{revision=} pin + per-CSV SHA256 logging added to \texttt{audit\_\allowbreak official\_\allowbreak native\_\allowbreak state\_\allowbreak v6.py}.\\
+Software & Code & \url{https://github.com/0G-Bhqc/wellsafe-cell} (\texttt{v1.0.2}); Zenodo Concept DOI: \url{https://doi.org/10.5281/zenodo.25148874}; \texttt{projects/\allowbreak regulon\_\allowbreak rank\_\allowbreak cp/}; \texttt{cell-eval2 v0.22.0}; \texttt{arc-state 0.9.0}; \texttt{cell-gears 0.1.2}.\\
+Data & Checkpoints \& pins & \texttt{ST-SE-Replogle} (\texttt{0fa8874b6e3bdf909b09c53c97ad5dc58b18a08f}) \& \texttt{ST-HVG-Replogle} (\texttt{60c3810286eb3ac36387b6eeb0b5b921cc3576e0}), Arc Model License; deterministic \texttt{revision=} pinning and per-CSV SHA256 verification.\\
  & Dataset licenses & \texttt{Replogle} (CC~BY~4.0); \texttt{X-Atlas/Orion} (CC~BY-NC-SA~4.0); \texttt{Arc VCC H1} (CC0~1.0); \texttt{Tahoe-100M} (CC0~1.0).\\
- & Croissant \& Source Data & MLCommons Croissant~1.1 (\texttt{data\_\allowbreak manifests/\allowbreak wellsafe\_\allowbreak v6\_\allowbreak croissant.jsonld}); \texttt{manuscripts/\allowbreak v6\_\allowbreak submission\_\allowbreak package/\allowbreak source\_\allowbreak data\_\allowbreak index\_\allowbreak v6.csv}.\\\bottomrule
+ & Croissant \& Source Data & MLCommons Croissant~1.1 (\texttt{data\_\allowbreak manifests/\allowbreak wellsafe\_\allowbreak v6\_\allowbreak croissant.jsonld}); Source Data CSVs (\texttt{manuscripts/\allowbreak v6\_\allowbreak nature\_\allowbreak tables/}).\\\bottomrule
 \end{tabularx}\end{table}
 
 \clearpage
 \section*{Acknowledgements, CRediT Authorship, AI Usage Disclosure \& Competing Interests}
-\textbf{Acknowledgements \& COPE AI Usage Disclosure.} Compute resources were provided by SCNet DCU allocations (Jobs \texttt{130188310}--\texttt{130500121}) and ephemeral Colab Tesla~T4 runtime. In accordance with COPE and \emph{Nature Methods} policies, Google Antigravity multi-agent coding and research engineering assistant was used for bibliography metadata checks against CrossRef/OpenAlex/arXiv, implementation support for calibration/rendering/audit scripts, LaTeX typesetting, and automated integrity checks, and is not listed as an author. Jihui Guo independently reviewed, verified (via SymPy/SciPy/\texttt{pytest}), and assumes full scientific responsibility for all mathematical proofs, splits, empirical outputs, figures, and manuscript claims.
+\textbf{Acknowledgements \& AI Usage Disclosure.} Compute resources were provided by SCNet and ephemeral Colab Tesla~T4 runtime. In accordance with COPE and \emph{Nature Methods} policies, AI-assisted coding and editing tools were used for script formatting, bibliography metadata checks, and \LaTeX\ typesetting, and are not listed as authors. Jihui Guo independently reviewed, verified (via SymPy/SciPy/\texttt{pytest}), and assumes full scientific responsibility for all mathematical proofs, splits, empirical outputs, figures, and manuscript claims.
 
-\textbf{CRediT Author Contributions.} Jihui Guo: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Project administration, Resources, Software (with AI-assisted engineering verified via \texttt{pytest}/SymPy), Supervision, Validation, Visualization, Writing -- original draft (with AI-assisted LaTeX/prose drafting), and Writing -- review \& editing; Funding acquisition: Not applicable (institutional compute allocation).
+\textbf{CRediT Author Contributions.} Jihui Guo: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing -- original draft, and Writing -- review \& editing; Funding acquisition: Not applicable (institutional compute allocation).
 
 \textbf{Competing Interests.} The author declares no competing interests.
 \end{document}

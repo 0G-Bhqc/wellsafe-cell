@@ -288,7 +288,7 @@ def _render_figures(
         ax.set_yticks(y_pos)
         ax.invert_yaxis()
     axes[0].set_yticklabels([MODEL_META[m][0] for m in non_anchor])
-    fig.suptitle("WellSafe-Cell Stage 2: Cross-Architecture Zero-Leakage Prediction vs Mean-Delta Ceiling", fontsize=11, fontweight="bold", y=0.99)
+    fig.suptitle("WellSafe-Cell: Cross-Architecture Pseudobulk Pooled Pearson Across Five Held-Out Target Panels", fontsize=11, fontweight="bold", y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     for ext in ("pdf", "svg"):
         fig.savefig(fig_dir / f"fig1_wellsafe_stage2_cross_arch_performance.{ext}", bbox_inches="tight")
@@ -354,7 +354,7 @@ def _render_figures(
     ax1.set_yticks(y2)
     ax1.set_yticklabels([it[1] for it in arc_items])
     ax1.invert_yaxis()
-    ax1.set_xlabel("Official cell-eval2 DE Sig. Jaccard (95% Cluster Bootstrap CI)")
+    ax1.set_xlabel("Official cell-eval2 DE Sig. Jaccard (95% target-level bootstrap CI)")
     ax1.set_title("Arc VCC H1 Val: DE Jaccard vs Baselines", fontweight="bold")
     ax1.grid(axis="x", alpha=0.25, linestyle=":")
     ax1.legend(loc="lower right")

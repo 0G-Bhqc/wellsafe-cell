@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble the verified, self-contained Nature Methods (Analysis) submission zip for WellSafe-Cell V6.0."""
+"""Build the verified WellSafe-Cell V6.1 Nature Methods submission bundle."""
 
 from __future__ import annotations
 
@@ -13,169 +13,84 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from scripts.audit_v6_manuscript_integrity import run_v6_integrity_audit
+from scripts.audit_submission_readiness import run_audit
+PKG = REPO_ROOT / "manuscripts/WellSafe_Cell_Submission_Ready"
+ZIP_PATH = PKG / "WellSafe_Cell_V6_1_Nature_Methods_Submission.zip"
+MANIFEST_PATH = PKG / "SUBMISSION_BUNDLE_MANIFEST_V6_1.txt"
+EXCLUDE_SUFFIXES = {".aux", ".log", ".out", ".fls", ".fdb_latexmk", ".synctex.gz"}
 
 
-FORBIDDEN_SUFFIXES = {".npz", ".pt", ".pth", ".h5ad", ".ckpt", ".safetensors", ".sif"}
-
-
-def _sha256_bytes(data: bytes) -> str:
+def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def build_nature_submission_bundle_v6(repo_root: Path) -> dict[str, object]:
-    """Run deterministic V6 integrity audit and pack a clean Nature Methods portal zip."""
-    audit = run_v6_integrity_audit(repo_root, write_source_data_index=False)
+def main() -> int:
+    audit = run_audit(REPO_ROOT)
     if not audit["passed"]:
-        raise RuntimeError(f"V6 integrity audit failed: {audit['errors']}")
+        raise RuntimeError(f"Submission audit failed: {audit['errors']}")
 
-    pkg_dir = repo_root / "manuscripts/v6_submission_package"
-    zip_path = pkg_dir / "WellSafe_Cell_V6_0_Nature_Methods_Submission.zip"
-    manifest_path = pkg_dir / "SUBMISSION_BUNDLE_MANIFEST_V6.txt"
+    files: list[tuple[Path, str]] = []
+    for path in sorted(PKG.rglob("*")):
+        if not path.is_file() or path.suffix.lower() in EXCLUDE_SUFFIXES or path.suffix.lower() == ".zip":
+            continue
+        if path == ZIP_PATH or path == MANIFEST_PATH:
+            continue
+        files.append((path, path.relative_to(PKG).as_posix()))
 
-    file_mapping: list[tuple[Path, str]] = [
-        (pkg_dir / "README_UPLOAD_GUIDE_V6.md", "00_README_UPLOAD_GUIDE_V6.md"),
-        (repo_root / "manuscripts/wellsafe_cell_v6_0.pdf", "01_Manuscript/wellsafe_cell_v6_0.pdf"),
-        (repo_root / "manuscripts/wellsafe_cell_v6_0.tex", "01_Manuscript/wellsafe_cell_v6_0.tex"),
-        (pkg_dir / "cover_letter_nature_methods_v6.pdf", "01_Manuscript/cover_letter_nature_methods_v6.pdf"),
-        (pkg_dir / "cover_letter_nature_methods_v6.tex", "01_Manuscript/cover_letter_nature_methods_v6.tex"),
-        (pkg_dir / "cover_letter_nature_methods_v6.md", "01_Manuscript/cover_letter_nature_methods_v6.md"),
-        (
-            repo_root / "manuscripts/supplementary_wellsafe_v6_0.pdf",
-            "02_Supplementary_Information/supplementary_wellsafe_v6_0.pdf",
-        ),
-        (
-            repo_root / "manuscripts/supplementary_wellsafe_v6_0.tex",
-            "02_Supplementary_Information/supplementary_wellsafe_v6_0.tex",
-        ),
-        (
-            repo_root / "outputs/figures/fig0_wellsafe_v6_overview_schematic.pdf",
-            "03_Figures_Vector/Fig1_overview_schematic.pdf",
-        ),
-        (
-            repo_root / "outputs/figures/fig0_wellsafe_v6_overview_schematic.svg",
-            "03_Figures_Vector/Fig1_overview_schematic.svg",
-        ),
-        (
-            repo_root / "outputs/figures/fig1_wellsafe_stage2_cross_arch_performance.pdf",
-            "03_Figures_Vector/Fig2_cross_arch_performance.pdf",
-        ),
-        (
-            repo_root / "outputs/figures/fig1_wellsafe_stage2_cross_arch_performance.svg",
-            "03_Figures_Vector/Fig2_cross_arch_performance.svg",
-        ),
-        (
-            repo_root / "outputs/figures/fig2_wellsafe_stage2_arc_cell_eval2_ci.pdf",
-            "03_Figures_Vector/Fig3_arc_cell_eval2_ci.pdf",
-        ),
-        (
-            repo_root / "outputs/figures/fig2_wellsafe_stage2_arc_cell_eval2_ci.svg",
-            "03_Figures_Vector/Fig3_arc_cell_eval2_ci.svg",
-        ),
-        (
-            repo_root / "outputs/figures/fig4_wellsafe_v5_a1_and_wcrc_invariance.pdf",
-            "03_Figures_Vector/Fig4_a1_and_wcrc_invariance.pdf",
-        ),
-        (
-            repo_root / "outputs/figures/fig4_wellsafe_v5_a1_and_wcrc_invariance.svg",
-            "03_Figures_Vector/Fig4_a1_and_wcrc_invariance.svg",
-        ),
-        (
-            repo_root / "outputs/figures/fig5_wellsafe_v6_native_state_and_cawcrc.pdf",
-            "03_Figures_Vector/Fig5_native_state_and_cawcrc.pdf",
-        ),
-        (
-            repo_root / "outputs/figures/fig5_wellsafe_v6_native_state_and_cawcrc.svg",
-            "03_Figures_Vector/Fig5_native_state_and_cawcrc.svg",
-        ),
-        (
-            repo_root / "outputs/figures/ed_fig1_wellsafe_v5_multiseed_stability.pdf",
-            "03_Figures_Vector/ED_Fig1_multiseed_stability.pdf",
-        ),
-        (
-            repo_root / "outputs/figures/ed_fig1_wellsafe_v5_multiseed_stability.svg",
-            "03_Figures_Vector/ED_Fig1_multiseed_stability.svg",
-        ),
-        (
-            repo_root / "outputs/figures/ed_fig2_wellsafe_v5_paired_and_prop1d.pdf",
-            "03_Figures_Vector/ED_Fig2_paired_and_prop1d.pdf",
-        ),
-        (
-            repo_root / "outputs/figures/ed_fig2_wellsafe_v5_paired_and_prop1d.svg",
-            "03_Figures_Vector/ED_Fig2_paired_and_prop1d.svg",
-        ),
-        (
-            repo_root / "outputs/figures/ed_fig3_wellsafe_v6_multisplit_and_kelly_mc.pdf",
-            "03_Figures_Vector/ED_Fig3_multisplit_and_kelly_mc.pdf",
-        ),
-        (
-            repo_root / "outputs/figures/ed_fig3_wellsafe_v6_multisplit_and_kelly_mc.svg",
-            "03_Figures_Vector/ED_Fig3_multisplit_and_kelly_mc.svg",
-        ),
-        (pkg_dir / "source_data_index_v6.csv", "04_Source_Data/source_data_index_v6.csv"),
-        (pkg_dir / "source_data_index_v6.md", "04_Source_Data/source_data_index_v6.md"),
-        (pkg_dir / "reviewer2_pre_rebuttal_faq_v6.md", "05_Reviewer_PreRebuttal/reviewer2_pre_rebuttal_faq_v6.md"),
+    extras = [
+        (REPO_ROOT / "data_manifests/wellsafe_v6_croissant.jsonld", "99_Code_Metadata/wellsafe_v6_croissant.jsonld"),
+        (REPO_ROOT / "environments/wellsafe_v6_pinned_requirements.txt", "99_Code_Metadata/wellsafe_v6_pinned_requirements.txt"),
+        (REPO_ROOT / "scripts/audit_submission_readiness.py", "99_Code_Metadata/audit_submission_readiness.py"),
+        (REPO_ROOT / "scripts/verify_submission_bibliography.py", "99_Code_Metadata/verify_submission_bibliography.py"),
     ]
+    existing_arcnames = {arcname for _, arcname in files}
+    for path, arcname in extras:
+        if not path.exists():
+            raise FileNotFoundError(path)
+        if arcname not in existing_arcnames:
+            files.append((path, arcname))
 
-    for csv_path in sorted((repo_root / "manuscripts/v6_nature_tables").glob("*.csv")):
-        file_mapping.append((csv_path, f"04_Source_Data/v6_nature_tables/{csv_path.name}"))
-    for csv_path in sorted((repo_root / "manuscripts/v5_nature_tables").glob("*.csv")):
-        file_mapping.append((csv_path, f"04_Source_Data/v5_nature_tables/{csv_path.name}"))
-    for csv_path in sorted((repo_root / "manuscripts/v4_stage2_wellsafe_tables").glob("*.csv")):
-        file_mapping.append((csv_path, f"04_Source_Data/v4_stage2_wellsafe_tables/{csv_path.name}"))
-    for json_path in sorted((repo_root / "outputs/stage2").glob("*.json")):
-        file_mapping.append((json_path, f"04_Source_Data/stage2_json/{json_path.name}"))
+    readme = PKG / "99_Code_Metadata/README.md"
+    readme.parent.mkdir(parents=True, exist_ok=True)
+    readme.write_text(
+        "# Code metadata\n\nComplete source code and deterministic renderers: https://github.com/0G-Bhqc/wellsafe-cell (v1.0.3).\n"
+        "Archived release: https://doi.org/10.5281/zenodo.25148874.\n",
+        encoding="utf-8",
+    )
+    if "99_Code_Metadata/README.md" not in {arcname for _, arcname in files}:
+        files.append((readme, "99_Code_Metadata/README.md"))
+    files.sort(key=lambda item: item[1])
 
-    file_mapping.sort(key=lambda pair: pair[1])
+    entries: list[str] = []
+    with zipfile.ZipFile(ZIP_PATH, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for path, arcname in files:
+            raw = path.read_bytes()
+            info = zipfile.ZipInfo(arcname, date_time=(2026, 12, 13, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            zf.writestr(info, raw)
+            entries.append(f"{len(raw):10d}  {sha256(raw)}  {arcname}")
 
-    entries_log: list[str] = []
-    with zipfile.ZipFile(zip_path, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        for src, arcname in file_mapping:
-            if not src.exists():
-                raise FileNotFoundError(f"Missing bundle source file: {src}")
-            if src.suffix.lower() in FORBIDDEN_SUFFIXES:
-                raise RuntimeError(f"Forbidden large-cache/checkpoint suffix in bundle: {src}")
-            raw = src.read_bytes()
-            zi = zipfile.ZipInfo(filename=arcname, date_time=(2026, 12, 11, 0, 0, 0))
-            zi.compress_type = zipfile.ZIP_DEFLATED
-            zi.external_attr = 0o644 << 16
-            zf.writestr(zi, raw)
-            entries_log.append(f"{len(raw):10d}  {_sha256_bytes(raw)}  {arcname}")
-
-    with zipfile.ZipFile(zip_path, mode="r") as zf:
+    with zipfile.ZipFile(ZIP_PATH) as zf:
         bad = zf.testzip()
-        if bad is not None:
-            raise RuntimeError(f"Corrupt entry inside generated zip: {bad}")
+        if bad:
+            raise RuntimeError(f"Corrupt zip entry: {bad}")
 
-    zip_bytes = zip_path.read_bytes()
-    zip_sha256 = _sha256_bytes(zip_bytes)
-    manifest_lines = [
-        "# WellSafe-Cell V6.0 — Nature Methods Submission Bundle Manifest",
-        f"Archive: {zip_path.name}",
-        f"Archive Size (bytes): {len(zip_bytes)}",
-        f"Archive SHA256: {zip_sha256}",
-        f"Total Files: {len(file_mapping)}",
+    raw_zip = ZIP_PATH.read_bytes()
+    manifest = "\n".join([
+        "# WellSafe-Cell V6.1 — Nature Methods Submission Bundle Manifest",
+        f"Archive: {ZIP_PATH.name}",
+        f"Archive bytes: {len(raw_zip)}",
+        f"Archive SHA256: {sha256(raw_zip)}",
+        f"Files: {len(files)}",
         "",
         "     Bytes  SHA256                                                            Archive Path",
         "----------  ----------------------------------------------------------------  ------------------------------------------------------------",
-        *entries_log,
+        *entries,
         "",
-    ]
-    manifest_path.write_text("\n".join(manifest_lines), encoding="utf-8")
-
-    return {
-        "passed": True,
-        "zip_path": str(zip_path),
-        "zip_size_bytes": len(zip_bytes),
-        "zip_sha256": zip_sha256,
-        "n_files": len(file_mapping),
-        "manifest_path": str(manifest_path),
-    }
-
-
-def main() -> int:
-    res = build_nature_submission_bundle_v6(REPO_ROOT)
-    print(json.dumps(res, indent=2))
+    ])
+    MANIFEST_PATH.write_text(manifest, encoding="utf-8")
+    print(json.dumps({"passed": True, "zip_path": str(ZIP_PATH), "zip_sha256": sha256(raw_zip), "n_files": len(files), "manifest_path": str(MANIFEST_PATH)}, indent=2))
     return 0
 
 

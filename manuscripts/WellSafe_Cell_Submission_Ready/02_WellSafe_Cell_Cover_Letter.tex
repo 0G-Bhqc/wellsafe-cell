@@ -1,0 +1,41 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=15.5mm]{geometry}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\definecolor{primary}{RGB}{0,90,156}
+\hypersetup{colorlinks=true,urlcolor=primary,pdftitle={Cover Letter - WellSafe-Cell - Nature Methods}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{2.5em}
+\pagestyle{empty}
+
+\begin{document}
+{\large\bfseries\color{primary} Cover Letter --- \emph{Nature Methods} (Analysis)}\\[2pt]
+\rule{\textwidth}{0.6pt}\\[4pt]
+{\small
+\textbf{Date:} 13 December 2026 \quad$\cdot$\quad \textbf{To:} Senior Editor, \emph{Nature Methods} \quad$\cdot$\quad \textbf{Type:} Analysis\\
+\textbf{Title:} \emph{Physical Support Projection, Model-Dependent Transfer Boundaries, and Conditional Active-Call Conformal Auditing in Virtual-Cell Modeling}\\
+\textbf{Author:} Jihui Guo$^{*}$ (School of Mathematics and Statistics, Nanjing University of Information Science and Technology, Nanjing 210044, China; \href{mailto:202563420028@nuist.edu.cn}{202563420028@nuist.edu.cn})
+}
+
+\vspace{2pt}
+Dear Senior Editor,
+
+We submit our Analysis manuscript, \textbf{WellSafe-Cell}, for consideration in \emph{Nature Methods}. The manuscript contains five main figures, one main table, three Extended Data figures and four Extended Data tables. Recent evaluations (Ahlmann-Eltze \emph{et al.}, \emph{Nature Methods} 2025; Adduri \emph{et al.}, \emph{Cell} 2026; Miller \emph{et al.}, \emph{Nature Biotechnology} 2026) show that conclusions about virtual-cell predictors depend strongly on baseline definition, metric calibration and evaluation design. Our study addresses three unresolved needs: auditing released single-cell checkpoints against controlled target-fit baselines, enforcing biological non-negativity across model families, and separating marginal from conditional active-call discovery risk.
+
+Under a four-way cluster-disjoint split (\texttt{fit/tune/cal/test}, zero calibration reuse), we audit \textbf{14 pseudobulk architectures across five panels} alongside \textbf{Arc Institute's official native single-cell \texttt{State} checkpoints} (\texttt{ST-SE-Replogle}, \texttt{ST-HVG-Replogle}; \textbf{2,914} pipeline-held-out checkpoint$\times$target test evaluations across \textbf{11,518} records in \texttt{K562}, \texttt{RPE1}, \texttt{HepG2}, and \texttt{Jurkat}), with three-seed training stability and three-split robustness (\texttt{3501--3503}; Arc official validation holdout fixed). Key contributions include:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+\item \textbf{Dual-regime transfer boundaries:} On \texttt{Arc VCC 2025 H1} (\texttt{cell-eval2 v0.22.0}, 44 targets; raw predictions), \texttt{RBF SE-600M} exceeds \texttt{Linear SE-600M} in paired DE Jaccard (Wilcoxon $q_{\mathrm{BH}}=0.0301$) yet does not reach significance over \texttt{Mean-Delta} ($q_{\mathrm{BH}}=0.1389$), while all five parameterized SCNet neural models underperform both. Official native \texttt{ST-SE} exceeds target-fit \texttt{Mean-Delta} in per-target Pearson on 3/4 cell lines yet trails on \texttt{RPE1} ($q_{\mathrm{BH}}=3.36\times 10^{-5}$); \texttt{ST-HVG} trails significantly on three lines.
+\item \textbf{Theorem~1B (\texttt{A1}) convex physical support projection:} Unconstrained additive decoders emit up to \textbf{2,575,982} (\texttt{GEARS}) and \textbf{967,627} (\texttt{State-PB}) negative-expression violations on silent genes. Zero-parameter projection $\mathcal{P}_{\ge -b_{\mathrm{tgt}}}$ eliminates all violations in the primary 14-model audit and in the 11-model, 165-run multi-split matrix, with $\ell_2^2$ contraction.
+\item \textbf{Theorem~1D (\texttt{CA-WCRC}) zero-dilution conditional DE auditing:} The two-stage activity-gated predictable Kelly fixed-sequence E-process has exact finite-sample FWER control under perturbation-level conditional i.i.d.\ calibration. In cluster-disjoint audits, which do not satisfy that assumption, it empirically certifies \textbf{5/10} architectures on \texttt{Replogle K$\to$R} ($\alpha=0.20, \delta=0.05$; pooled FDP $0.0867$--$0.1229$, $3{,}488$--$13{,}485$ proxy-true DEGs) and reports no active certifications on $40/40$ remaining pairs. These cluster-split results are presented as empirical calibrations, not exact guarantees.
+\end{enumerate}
+
+\textbf{Open-science and transparency:} The repository (\url{https://github.com/0G-Bhqc/wellsafe-cell}, release \texttt{v1.0.3}) and Zenodo archive (\url{https://doi.org/10.5281/zenodo.25148874}) include complete Source Data with full SHA256 indexing, a version hierarchy for V4/V5/V6 analyses, Croissant~1.1 metadata, a pinned environment, and deterministic verification scripts. A completed \emph{Nature Portfolio} Reporting Summary is supplied separately. AI-assisted coding and editing tools are disclosed in Methods; the sole human author assumes full responsibility for all claims and declares no competing interests. This manuscript is original, has not been published elsewhere, and is not under consideration by another journal. Appropriate referees span perturbation benchmarking, foundation models, and conformal risk control.
+
+Thank you for your consideration.\\[4pt]
+Sincerely, \textbf{Jihui Guo}, School of Mathematics and Statistics, NUIST, Nanjing 210044, China (\href{mailto:202563420028@nuist.edu.cn}{202563420028@nuist.edu.cn})
+\end{document}

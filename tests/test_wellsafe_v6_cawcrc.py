@@ -8,11 +8,14 @@ import sympy as sp
 from projects.regulon_rank_cp.src.wellsafe_cawcrc import (
     build_activity_features,
     ca_wcrc_calibrate_and_eval,
+    clopper_pearson_lower_bound,
+    compute_weight_diagnostics,
     fit_kelly_betting_fraction_tune,
     fit_zero_activity_gate_tune,
     mixture_betting_log_wealth,
     predictable_kelly_log_wealth,
 )
+from projects.regulon_rank_cp.src.operators import floor_project
 
 
 def test_theorem1d_sympy_identities() -> None:
@@ -179,3 +182,69 @@ def test_prpl_kelly_moderate_n_power_and_null_fwer() -> None:
         if float(np.exp(-log_k)) <= 0.05:
             false_pos += 1
     assert false_pos / 200 <= 0.05, f"PrPl-Kelly H0 FWER violation: {false_pos}/200"
+
+
+def test_theorem1b_rank_counterexample_and_contraction() -> None:
+    """Verify withdrawn rank bound counterexample and valid convex floor contraction."""
+    # Counterexample: identical baseline b and scaling alpha across K=3 lines -> centered Gamma == 0 (rank 0 < K-1=2)
+    b_vec = np.array([0.2, 0.0, 0.5], dtype=np.float64)
+    delta_raw = np.array([-0.4, -0.1, 0.3], dtype=np.float64)
+    row = np.maximum(-b_vec, 0.5 * delta_raw)
+    delta_mat = np.vstack([row, row, row])
+    k_lines = delta_mat.shape[0]
+    gamma = delta_mat - delta_mat.mean(axis=0, keepdims=True)
+    assert np.linalg.matrix_rank(gamma, tol=1e-12) == 0 < (k_lines - 1)
+
+    # Valid Theorem 1B: floor projection contracts L2^2 error when truth satisfies truth >= -b_tgt
+    truth = np.array([-0.15, 0.05, 0.30], dtype=np.float64)
+    assert np.all(truth >= -b_vec - 1e-12)
+    pred_bad = np.array([-0.60, -0.25, 0.10], dtype=np.float64)
+    pred_proj = floor_project(pred_bad, b_vec)
+    assert np.all(pred_proj + b_vec >= -1e-12)
+    err_before = float(np.sum((pred_bad - truth) ** 2))
+    err_after = float(np.sum((pred_proj - truth) ** 2))
+    expected_drop = float(np.sum((-b_vec[pred_bad < -b_vec] - pred_bad[pred_bad < -b_vec]) ** 2))
+    assert err_before - err_after >= expected_drop - 1e-12
+
+
+def test_cawcrc_full_abstention_returns_na_for_conditional_and_pooled_fdp() -> None:
+    """Verify cond_active_fdp and pooled_fdp are None (NA) rather than 0.0 under full abstention."""
+    rng = np.random.default_rng(1234)
+    s_tu, d_tu, f_tu = _simulate_panel(rng, 80, 100, p0=0.95, signal_mean=0.20)
+    s_ca, d_ca, f_ca = _simulate_panel(rng, 80, 100, p0=0.95, signal_mean=0.20)
+    s_te, d_te, f_te = _simulate_panel(rng, 60, 100, p0=0.95, signal_mean=0.20)
+    res = ca_wcrc_calibrate_and_eval(
+        s_tu, d_tu, f_tu, s_ca, d_ca, f_ca, s_te, d_te, f_te,
+        alpha=0.10, delta=0.05, k_min=5, max_weight=1.0, use_shift_weights=False,
+    )
+    assert not res["certified_active"]
+    assert res["n_active_test"] == 0
+    assert res["cond_active_fdp"] is None
+    assert res["pooled_fdp"] is None
+    assert res["mean_per_perturbation_fdp"] == 0.0
+    assert res["abstention_rate"] == 1.0
+
+
+def test_clopper_pearson_lower_bound_and_monotone() -> None:
+    """Verify exact Clopper-Pearson lower bound edge cases and monotonicity."""
+    assert clopper_pearson_lower_bound(0, 100, 0.05) == 0.0
+    assert clopper_pearson_lower_bound(10, 0, 0.05) == 0.0
+    lo_50 = clopper_pearson_lower_bound(248, 502, 0.05)
+    lo_hi = clopper_pearson_lower_bound(356, 502, 0.05)
+    assert 0.44 < lo_50 < (248 / 502)
+    assert lo_50 < lo_hi < (356 / 502)
+    assert abs(clopper_pearson_lower_bound(100, 100, 0.05) - (0.05 ** 0.01)) < 1e-12
+
+
+def test_weight_diagnostics_uniform_vs_clipped() -> None:
+    """Verify ESS ratio, clipping fraction, and mean drift for uniform vs clipped weights."""
+    d_uni = compute_weight_diagnostics(np.ones(50), w_min=0.05, m_max=1.0)
+    assert d_uni["weight_ess_ratio"] == 1.0
+    assert d_uni["weight_clip_frac"] == 0.0
+    assert d_uni["weight_mean_abs_err"] == 0.0
+
+    w_clip = np.array([0.05, 1.5, 1.0, 0.8, 1.5], dtype=np.float64)
+    d_clip = compute_weight_diagnostics(w_clip, w_min=0.05, m_max=1.5)
+    assert 0.5 < d_clip["weight_ess_ratio"] < 1.0
+    assert abs(d_clip["weight_clip_frac"] - 0.6) < 1e-12
+    assert abs(d_clip["weight_mean_abs_err"] - abs(np.mean(w_clip) - 1.0)) < 1e-12

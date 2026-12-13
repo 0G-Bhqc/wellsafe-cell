@@ -36,12 +36,20 @@ from projects.regulon_rank_cp.scripts.stage2.run_nonlinear_heads_scnet import (
     fit_predict_rbf_kernel_tune,
     fit_predict_residual_mlp_tune,
 )
-from projects.regulon_rank_cp.src.operators import floor_project
+from projects.regulon_rank_cp.src.operators import (
+    fit_univariate_density_ratio_weights,
+    floor_project,
+    predict_univariate_density_ratio_weights,
+    univariate_weighted_crc_select_and_eval,
+)
 from projects.regulon_rank_cp.src.wellsafe_cawcrc import (
     build_activity_features,
     ca_wcrc_calibrate_and_eval,
 )
-from projects.regulon_rank_cp.src.wellsafe_stage2_eval import evaluate_model_predictions_v36
+from projects.regulon_rank_cp.src.wellsafe_stage2_eval import (
+    evaluate_model_predictions_v36,
+    select_univariate_wcrc_hyperparams_tune_cv,
+)
 
 
 def _set_seed(seed: int) -> None:
@@ -135,8 +143,59 @@ def _eval_with_cawcrc(
     wcrc_far = res["rows"]["Full_WCRC"]["far_shift_eval"]
     raw_pred = res["rows"]["Raw"]["prediction"]
     sil = res["silent_gene_audit"]
-    n_act_wcrc = wcrc_far["n_test"] - wcrc_far.get("n_abstained", int(round(wcrc_far["abstention_rate"] * wcrc_far["n_test"])))
-    cond_wcrc = wcrc_far["mean_per_perturbation_fdp"] / max(1.0 - wcrc_far["abstention_rate"], 1e-12) if wcrc_far["abstention_rate"] < 0.9999 else 0.0
+
+    def _summarize_wcrc(s_tu_m: np.ndarray, s_ca_m: np.ndarray, s_te_m: np.ndarray, alpha_val: float) -> dict[str, Any]:
+        w_f_tu = f_tu[:, :3]
+        w_f_ca = f_ca[:, :3]
+        w_f_te = f_te[:, :3]
+        hp = select_univariate_wcrc_hyperparams_tune_cv(
+            s_tu_m, pan["deg_tune"], w_f_tu, w_f_te, alpha=alpha_val, seed=seed, n_grid=256
+        )
+        w_m = fit_univariate_density_ratio_weights(w_f_tu, w_f_te, l2_reg=hp["l2_reg"], max_weight=hp["max_weight"])
+        w_c = predict_univariate_density_ratio_weights(w_m, w_f_ca, clip=False)
+        w_t = predict_univariate_density_ratio_weights(w_m, w_f_te, clip=False)
+        out_w = univariate_weighted_crc_select_and_eval(
+            s_ca_m, pan["deg_cal"], w_c,
+            s_te_m, pan["deg_te"][far_mask], w_t,
+            alpha=alpha_val, max_weight=hp["max_weight"], min_selected_genes=hp["min_selected_genes"], n_grid=2048
+        )
+        abst = np.asarray(out_w.pop("per_pert_abstained"), dtype=bool)
+        p_fdp = np.asarray(out_w.pop("per_pert_fdp"), dtype=np.float64)
+        p_nsel = np.asarray(out_w.pop("per_pert_n_sel"), dtype=np.int64)
+        out_w.pop("per_pert_n_fp", None)
+        act_m = ~abst
+        n_act = int(np.sum(act_m))
+        tot_sel = int(out_w.get("total_selected", 0))
+        tot_fp = int(out_w.get("total_false", 0))
+        tot_tp = int(tot_sel - tot_fp)
+        if n_act > 0 and tot_sel > 0:
+            cond_fdp: float | None = float(np.mean(p_fdp[act_m]))
+            pl_fdp: float | None = float(tot_fp / tot_sel)
+            act_calls = p_nsel[act_m].astype(np.float64)
+            c_med: float | None = float(np.median(act_calls))
+            c_iqr: list[float] | None = [float(np.quantile(act_calls, 0.25)), float(np.quantile(act_calls, 0.75))]
+        else:
+            cond_fdp = None
+            pl_fdp = None
+            c_med = None
+            c_iqr = None
+        return {
+            "alpha": float(alpha_val),
+            "n_test": int(len(s_te_m)),
+            "n_active": n_act,
+            "mean_per_perturbation_fdp": float(out_w["mean_per_perturbation_fdp"]),
+            "cond_active_fdp": cond_fdp,
+            "pooled_fdp": pl_fdp,
+            "abstention_rate": float(out_w["abstention_rate"]),
+            "total_selected": tot_sel,
+            "total_true_positives": tot_tp,
+            "total_false": tot_fp,
+            "active_calls_median": c_med,
+            "active_calls_iqr": c_iqr,
+        }
+
+    full_wcrc_a10 = _summarize_wcrc(s_tu, s_ca, s_te, float(alpha))
+    full_wcrc_a20 = _summarize_wcrc(s_tu, s_ca, s_te, 0.20)
 
     return {
         "raw_pooled_pearson": float(raw_pred["pooled_pearson"]),
@@ -144,11 +203,13 @@ def _eval_with_cawcrc(
         "silent_viol_raw": int(sil["all_support_violations_raw"]),
         "silent_viol_a1": int(sil["all_support_violations_a1"]),
         "raw_topk_pooled_fdp": float(res["rows"]["Raw"]["far_shift_eval"]["pooled_fdp"]),
-        "full_wcrc_mean_fdp": float(wcrc_far["mean_per_perturbation_fdp"]),
-        "full_wcrc_cond_active_fdp": float(min(1.0, cond_wcrc)),
-        "full_wcrc_pooled_fdp": float(wcrc_far["pooled_fdp"]),
-        "full_wcrc_abstention": float(wcrc_far["abstention_rate"]),
-        "full_wcrc_n_active": int(max(0, n_act_wcrc)),
+        "full_wcrc_mean_fdp": float(full_wcrc_a10["mean_per_perturbation_fdp"]),
+        "full_wcrc_cond_active_fdp": full_wcrc_a10["cond_active_fdp"],
+        "full_wcrc_pooled_fdp": full_wcrc_a10["pooled_fdp"],
+        "full_wcrc_abstention": float(full_wcrc_a10["abstention_rate"]),
+        "full_wcrc_n_active": int(full_wcrc_a10["n_active"]),
+        "full_wcrc_a10": full_wcrc_a10,
+        "full_wcrc_a20": full_wcrc_a20,
         "ca_wcrc_far": cawcrc_far,
         "ca_wcrc_far_a20": cawcrc_far_a20,
     }
@@ -479,9 +540,14 @@ PART_A_MODELS = [
 
 PART_B_MODELS = [
     "mean_delta", "linear_pca_hvg", "linear_scgpt", "linear_se600m",
-    "rbf_kernel_pca_hvg", "rbf_kernel_se600m", "residual_mlp_se600m",
+    "rbf_kernel_pca_hvg", "rbf_kernel_scgpt", "rbf_kernel_se600m",
+    "residual_mlp_scgpt", "residual_mlp_se600m",
     "cpa_esm2", "state_pseudobulk",
 ]
+
+
+def _fmt_opt(val: float | None) -> str:
+    return "NA" if val is None else f"{val:.4f}"
 
 
 def _atomic_write_json(path: Path, obj: dict[str, Any]) -> None:
@@ -498,21 +564,33 @@ def _aggregate_multisplit(part_a: dict[str, dict[str, Any]], part_b_raw: dict[st
             recs = [part_b_raw[str(s)][p_name][m] for s in (3501, 3502, 3503)]
             rs = [r["raw_pooled_pearson"] for r in recs]
             viols = [r["silent_viol_raw"] for r in recs]
-            wcrc_pls = [r["full_wcrc_pooled_fdp"] for r in recs]
-            ca_pls = [r["ca_wcrc_far"]["pooled_fdp"] for r in recs if r["ca_wcrc_far"]["certified_active"]]
+            wcrc_pls = [r["full_wcrc_pooled_fdp"] for r in recs if r["full_wcrc_pooled_fdp"] is not None]
+            wcrc20_pls = [r["full_wcrc_a20"]["pooled_fdp"] for r in recs if r.get("full_wcrc_a20", {}).get("pooled_fdp") is not None]
+            ca_pls = [r["ca_wcrc_far"]["pooled_fdp"] for r in recs if r["ca_wcrc_far"]["certified_active"] and r["ca_wcrc_far"]["pooled_fdp"] is not None]
             ca_certs = [1 if r["ca_wcrc_far"]["certified_active"] else 0 for r in recs]
-            ca20_pls = [r["ca_wcrc_far_a20"]["pooled_fdp"] for r in recs if r["ca_wcrc_far_a20"]["certified_active"]]
+            ca20_pls = [r["ca_wcrc_far_a20"]["pooled_fdp"] for r in recs if r["ca_wcrc_far_a20"]["certified_active"] and r["ca_wcrc_far_a20"]["pooled_fdp"] is not None]
             ca20_certs = [1 if r["ca_wcrc_far_a20"]["certified_active"] else 0 for r in recs]
             multisplit_summary[p_name][m] = {
                 "n_splits": 3,
                 "raw_pooled_pearson": {"mean": float(np.mean(rs)), "sd": float(np.std(rs, ddof=1)), "values": rs},
                 "silent_viol_raw": {"mean": float(np.mean(viols)), "sd": float(np.std(viols, ddof=1)), "values": viols},
                 "silent_viol_a1_max": int(max(r["silent_viol_a1"] for r in recs)),
-                "wcrc_pooled_fdp": {"mean": float(np.mean(wcrc_pls)), "sd": float(np.std(wcrc_pls, ddof=1)), "values": wcrc_pls},
+                "wcrc_pooled_fdp": {
+                    "mean": float(np.mean(wcrc_pls)) if wcrc_pls else None,
+                    "sd": float(np.std(wcrc_pls, ddof=1)) if len(wcrc_pls) > 1 else None,
+                    "n_active_splits": len(wcrc_pls),
+                    "values": [r["full_wcrc_pooled_fdp"] for r in recs],
+                },
+                "wcrc_a20_pooled_fdp": {
+                    "mean": float(np.mean(wcrc20_pls)) if wcrc20_pls else None,
+                    "sd": float(np.std(wcrc20_pls, ddof=1)) if len(wcrc20_pls) > 1 else None,
+                    "n_active_splits": len(wcrc20_pls),
+                    "values": [r.get("full_wcrc_a20", {}).get("pooled_fdp") for r in recs],
+                },
                 "ca_wcrc_n_certified": int(sum(ca_certs)),
-                "ca_wcrc_certified_pooled_fdp_mean": float(np.mean(ca_pls)) if ca_pls else 0.0,
+                "ca_wcrc_certified_pooled_fdp_mean": float(np.mean(ca_pls)) if ca_pls else None,
                 "ca_wcrc_a20_n_certified": int(sum(ca20_certs)),
-                "ca_wcrc_a20_certified_pooled_fdp_mean": float(np.mean(ca20_pls)) if ca20_pls else 0.0,
+                "ca_wcrc_a20_certified_pooled_fdp_mean": float(np.mean(ca20_pls)) if ca20_pls else None,
             }
     return multisplit_summary
 
@@ -607,8 +685,8 @@ def main() -> int:
                 cw20 = rec["ca_wcrc_far_a20"]
                 print(
                     f"[s={sp_seed}] {p_name} | {m:18s} | r={rec['raw_pooled_pearson']:.4f} | "
-                    f"WCRC Pl={rec['full_wcrc_pooled_fdp']:.4f} | "
-                    f"CA10={cw['certified_active']} | CA20={cw20['certified_active']} Pl={cw20['pooled_fdp']:.4f} TP={cw20['total_true_positives']}",
+                    f"WCRC Pl={_fmt_opt(rec['full_wcrc_pooled_fdp'])} | "
+                    f"CA10={cw['certified_active']} | CA20={cw20['certified_active']} Pl={_fmt_opt(cw20['pooled_fdp'])} TP={cw20['total_true_positives']}",
                     flush=True,
                 )
             wall_s = float(time.monotonic() - t0)
@@ -648,9 +726,9 @@ def main() -> int:
             cw = rec["ca_wcrc_far"]
             cw20 = rec["ca_wcrc_far_a20"]
             print(
-                f"[PartA s=3501] {p_name} | {m:18s} | WCRC Pl={rec['full_wcrc_pooled_fdp']:.4f} (abs={rec['full_wcrc_abstention']:.2%}) "
-                f"| CA10 cert={cw['certified_active']} Pl={cw['pooled_fdp']:.4f} (abs={cw['abstention_rate']:.2%}) "
-                f"| CA20 cert={cw20['certified_active']} Pl={cw20['pooled_fdp']:.4f} (abs={cw20['abstention_rate']:.2%}, TP={cw20['total_true_positives']})",
+                f"[PartA s=3501] {p_name} | {m:18s} | WCRC Pl={_fmt_opt(rec['full_wcrc_pooled_fdp'])} (abs={rec['full_wcrc_abstention']:.2%}) "
+                f"| CA10 cert={cw['certified_active']} Pl={_fmt_opt(cw['pooled_fdp'])} (abs={cw['abstention_rate']:.2%}) "
+                f"| CA20 cert={cw20['certified_active']} Pl={_fmt_opt(cw20['pooled_fdp'])} (abs={cw20['abstention_rate']:.2%}, TP={cw20['total_true_positives']})",
                 flush=True,
             )
 
@@ -684,7 +762,7 @@ def main() -> int:
                 print(
                     f"[PartB s={sp_seed}] {p_name} | {m:18s} | r={rec['raw_pooled_pearson']:.4f} | "
                     f"viol={rec['silent_viol_raw']}->{rec['silent_viol_a1']} | "
-                    f"CA cert={rec['ca_wcrc_far']['certified_active']} Pl={rec['ca_wcrc_far']['pooled_fdp']:.4f}",
+                    f"CA cert={rec['ca_wcrc_far']['certified_active']} Pl={_fmt_opt(rec['ca_wcrc_far']['pooled_fdp'])}",
                     flush=True,
                 )
 

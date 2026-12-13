@@ -18,11 +18,47 @@ from typing import Any
 import numpy as np
 from scipy.optimize import minimize, minimize_scalar
 from scipy.special import logsumexp
+from scipy.stats import beta as beta_dist
 
 from projects.regulon_rank_cp.src.operators import (
     fit_univariate_density_ratio_weights,
     predict_univariate_density_ratio_weights,
 )
+
+
+def clopper_pearson_lower_bound(k: int, n: int, delta: float = 0.05) -> float:
+    """Exact one-sided Clopper-Pearson (1 - delta) lower confidence bound for Binomial(n, p)."""
+    if n <= 0 or k <= 0:
+        return 0.0
+    if k >= n:
+        return float(delta ** (1.0 / n))
+    return float(beta_dist.ppf(float(delta), float(k), float(n - k + 1)))
+
+
+def compute_weight_diagnostics(
+    w: np.ndarray,
+    *,
+    w_min: float = 0.05,
+    m_max: float = 1.5,
+) -> dict[str, float]:
+    """Summarize OOF density-ratio weight effective sample size (ESS), clipping, and normalization drift."""
+    w_arr = np.asarray(w, dtype=np.float64)
+    n = len(w_arr)
+    if n == 0:
+        return {"weight_ess_ratio": 1.0, "weight_clip_frac": 0.0, "weight_mean_abs_err": 0.0}
+    sum_w = float(np.sum(w_arr))
+    sum_w2 = float(np.sum(w_arr ** 2))
+    ess_ratio = float((sum_w ** 2) / (n * sum_w2)) if sum_w2 > 1e-18 else 0.0
+    if m_max <= 1.0 + 1e-12 and float(np.allclose(w_arr, 1.0)):
+        clip_frac = 0.0
+    else:
+        clip_frac = float(np.mean((w_arr <= float(w_min) + 1e-12) | (w_arr >= float(m_max) - 1e-12)))
+    mean_err = float(abs(float(np.mean(w_arr)) - 1.0))
+    return {
+        "weight_ess_ratio": ess_ratio,
+        "weight_clip_frac": clip_frac,
+        "weight_mean_abs_err": mean_err,
+    }
 
 
 def build_activity_features(a1_preds: np.ndarray, dcos: np.ndarray) -> np.ndarray:
@@ -307,12 +343,14 @@ def ca_wcrc_calibrate_and_eval(
             "n_test": 0,
             "n_active_test": 0,
             "mean_per_perturbation_fdp": 0.0,
-            "cond_active_fdp": 0.0,
-            "pooled_fdp": 0.0,
+            "cond_active_fdp": None,
+            "pooled_fdp": None,
             "abstention_rate": 1.0,
             "total_selected": 0,
             "total_true_positives": 0,
             "total_false": 0,
+            "active_calls_median": None,
+            "active_calls_iqr": None,
             "certified_active": False,
             "selected_tau": 0.0,
             "selected_tau_quantile": 0.0,
@@ -323,6 +361,8 @@ def ca_wcrc_calibrate_and_eval(
             "gate_tune_auc": 0.5,
             "fst_steps_tested": 0,
             "fst_steps_certified": 0,
+            "fst_stop_step": None,
+            "ladder_length": 0,
         }
 
     # 1. Stage 1 zero-activity gate fitted strictly on tune (with adaptive density k_gate)
@@ -347,6 +387,8 @@ def ca_wcrc_calibrate_and_eval(
         tune_mean_w = max(float(np.mean(w_tu_raw)), 1e-6)
         w_tu = np.clip(w_tu_raw / tune_mean_w, 0.05, eff_max_weight)
         w_ca = np.clip(predict_univariate_density_ratio_weights(w_mod, f_ca, clip=False) / tune_mean_w, 0.05, eff_max_weight)
+    w_diag = compute_weight_diagnostics(w_ca, w_min=0.05, m_max=eff_max_weight)
+    n_cal_total = int(len(s_ca))
 
     # 3. Descending lambda candidates derived strictly from tune geometric upper-tail score distribution
     q_grid = 1.0 - np.geomspace(5e-4, 0.15, int(n_lambda_grid))
@@ -412,6 +454,8 @@ def ca_wcrc_calibrate_and_eval(
     best_cal_act = 0
     fst_steps_tested = 0
     fst_steps_certified = 0
+    fst_stop_step: int | None = None
+    ladder_length = 0
 
     if candidates:
         # Build strictly tune-only Pareto-frontier Fixed-Sequence ladder (max 16 steps)
@@ -424,9 +468,10 @@ def ca_wcrc_calibrate_and_eval(
                 break
             nxt = max(higher, key=lambda c: (c["log_k_tu"], -c["w_cond_fdp_tu"]))
             seq.append(nxt)
+        ladder_length = len(seq)
 
         # 5. Single-use Fixed-Sequence Testing on calibration fold (exact FWER <= delta via PrPl-Kelly)
-        for cand in seq:
+        for step_idx, cand in enumerate(seq, start=1):
             fst_steps_tested += 1
             elig_ca = pi_ca >= cand["tau_val"] - 1e-12
             act_ca, fdp_ca, _, _ = _score_threshold_array(s_ca, t_ca, elig_ca, cand["lam"], k_min)
@@ -454,6 +499,7 @@ def ca_wcrc_calibrate_and_eval(
                 }
             else:
                 # Fixed-Sequence Testing stops immediately at first failure to preserve exact FWER <= delta
+                fst_stop_step = step_idx
                 break
 
     # 6. Blind evaluation on test fold
@@ -468,12 +514,14 @@ def ca_wcrc_calibrate_and_eval(
             "n_test": int(len(s_te)),
             "n_active_test": 0,
             "mean_per_perturbation_fdp": 0.0,
-            "cond_active_fdp": 0.0,
-            "pooled_fdp": 0.0,
+            "cond_active_fdp": None,
+            "pooled_fdp": None,
             "abstention_rate": 1.0,
             "total_selected": 0,
             "total_true_positives": 0,
             "total_false": 0,
+            "active_calls_median": None,
+            "active_calls_iqr": None,
             "certified_active": False,
             "selected_tau": 0.0,
             "selected_tau_quantile": 0.0,
@@ -481,9 +529,17 @@ def ca_wcrc_calibrate_and_eval(
             "selected_p_bet": float(best_p_bet),
             "selected_beta": 0.0,
             "n_cal_active_at_selected": int(best_cal_act),
+            "n_cal_total": n_cal_total,
+            "p_a_hat": float(best_cal_act / n_cal_total) if n_cal_total > 0 else 0.0,
+            "p_a_lower_95": clopper_pearson_lower_bound(int(best_cal_act), n_cal_total, 0.05),
+            "weight_ess_ratio": float(w_diag["weight_ess_ratio"]),
+            "weight_clip_frac": float(w_diag["weight_clip_frac"]),
+            "weight_mean_abs_err": float(w_diag["weight_mean_abs_err"]),
             "gate_tune_auc": float(gate["tune_auc"]),
             "fst_steps_tested": int(fst_steps_tested),
             "fst_steps_certified": int(fst_steps_certified),
+            "fst_stop_step": fst_stop_step,
+            "ladder_length": int(ladder_length),
         }
 
     elig_te = pi_te >= certified_cand["tau_val"] - 1e-12
@@ -492,6 +548,17 @@ def ca_wcrc_calibrate_and_eval(
     tot_sel = int(np.sum(n_sel_te))
     tot_fp = int(np.sum(n_fp_te))
     tot_tp = int(tot_sel - tot_fp)
+    if n_act_te > 0:
+        act_calls = n_sel_te[act_te].astype(np.float64)
+        calls_med: float | None = float(np.median(act_calls))
+        calls_iqr: list[float] | None = [float(np.quantile(act_calls, 0.25)), float(np.quantile(act_calls, 0.75))]
+        cond_active_fdp: float | None = float(np.mean(fdp_te[act_te]))
+        pooled_fdp: float | None = float(tot_fp / tot_sel) if tot_sel > 0 else None
+    else:
+        calls_med = None
+        calls_iqr = None
+        cond_active_fdp = None
+        pooled_fdp = None
 
     return {
         "alpha": float(alpha),
@@ -503,12 +570,14 @@ def ca_wcrc_calibrate_and_eval(
         "n_test": int(len(s_te)),
         "n_active_test": n_act_te,
         "mean_per_perturbation_fdp": float(np.mean(fdp_te)),
-        "cond_active_fdp": float(np.mean(fdp_te[act_te])) if n_act_te > 0 else 0.0,
-        "pooled_fdp": float(tot_fp / tot_sel) if tot_sel > 0 else 0.0,
+        "cond_active_fdp": cond_active_fdp,
+        "pooled_fdp": pooled_fdp,
         "abstention_rate": float(1.0 - n_act_te / len(s_te)),
         "total_selected": tot_sel,
         "total_true_positives": tot_tp,
         "total_false": tot_fp,
+        "active_calls_median": calls_med,
+        "active_calls_iqr": calls_iqr,
         "certified_active": True,
         "selected_tau": float(certified_cand["tau_val"]),
         "selected_tau_quantile": float(certified_cand["tau_q"]),
@@ -516,7 +585,15 @@ def ca_wcrc_calibrate_and_eval(
         "selected_p_bet": float(certified_cand["p_bet"]),
         "selected_beta": float(certified_cand["beta"]),
         "n_cal_active_at_selected": int(certified_cand["n_cal_active"]),
+        "n_cal_total": n_cal_total,
+        "p_a_hat": float(certified_cand["n_cal_active"] / n_cal_total) if n_cal_total > 0 else 0.0,
+        "p_a_lower_95": clopper_pearson_lower_bound(int(certified_cand["n_cal_active"]), n_cal_total, 0.05),
+        "weight_ess_ratio": float(w_diag["weight_ess_ratio"]),
+        "weight_clip_frac": float(w_diag["weight_clip_frac"]),
+        "weight_mean_abs_err": float(w_diag["weight_mean_abs_err"]),
         "gate_tune_auc": float(gate["tune_auc"]),
         "fst_steps_tested": int(fst_steps_tested),
         "fst_steps_certified": int(fst_steps_certified),
+        "fst_stop_step": fst_stop_step,
+        "ladder_length": int(ladder_length),
     }

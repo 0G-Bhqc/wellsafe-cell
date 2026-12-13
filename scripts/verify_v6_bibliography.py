@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Verify 51/51 scholarly references for WellSafe-Cell V6.0 (+ waudbysmith2024 via CrossRef/OpenAlex)."""
+"""Verify all 50 references in the WellSafe-Cell V6.1 manuscript."""
 
 from __future__ import annotations
 
 import json
+import re
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -12,40 +14,55 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from scripts.verify_v5_bibliography import _fetch_crossref, _fetch_openalex_doi
+from scripts.verify_v5_bibliography import REFERENCE_SPECS, _fetch_arxiv, _fetch_crossref, _fetch_openalex_doi
 
 
-V6_EXTRA_SPECS = [
-    ("waudbysmith2024", "doi", "10.1093/jrsssb/qkad009", 2024, "waudby-smith"),
-    ("rosen2023", "doi", "10.1038/s41586-026-10689-z", 2026, "rosen"),
-]
+def build_specs() -> list[tuple[str, str, str, int | None, str]]:
+    removed = {"bunne2024", "hetzel2022", "bereket2023"}
+    specs = [s for s in REFERENCE_SPECS if s[0] not in removed]
+    overrides = {
+        "adduri2025": ("adduri2025", "doi", "10.1016/j.cell.2026.07.052", 2026, "adduri"),
+        "rosen2023": ("rosen2023", "doi", "10.1038/s41586-026-10689-z", 2026, "rosen"),
+        "angelopoulos2026": ("angelopoulos2026", "doi", "10.1098/rsta.2025.0068", 2026, "angelopoulos"),
+    }
+    specs = [overrides.get(s[0], s) for s in specs]
+    specs.extend([
+        ("waudbysmith2024", "doi", "10.1093/jrsssb/qkad009", 2024, "waudby-smith"),
+        ("wu2024", "doi", "10.52202/085713-3225", 2025, "wu"),
+        ("miller2026", "doi", "10.1038/s41587-026-03307-w", 2026, "miller"),
+    ])
+    return specs
 
 
 def main() -> int:
-    v5_path = REPO_ROOT / "outputs/stage2/v5_verified_references.json"
-    v5_data = json.loads(v5_path.read_text(encoding="utf-8"))
-    verified: dict[str, Any] = dict(v5_data["references"])
-    failed: list[str] = list(v5_data.get("failed", []))
+    main_tex = (REPO_ROOT / "manuscripts/WellSafe_Cell_Submission_Ready/01_WellSafe_Cell_Manuscript.tex").read_text(encoding="utf-8")
+    bibkeys = re.findall(r"\\bibitem\{([^}]+)\}", main_tex)
+    specs = build_specs()
+    spec_keys = [s[0] for s in specs]
+    if len(specs) != 50 or set(spec_keys) != set(bibkeys):
+        raise RuntimeError(f"Spec/manuscript mismatch: specs={len(specs)}, bib={len(bibkeys)}, missing={set(bibkeys)-set(spec_keys)}, extra={set(spec_keys)-set(bibkeys)}")
 
-    for key, _kind, doi, _yr, exp_sur in V6_EXTRA_SPECS:
-        rec = _fetch_crossref(doi) or _fetch_openalex_doi(doi)
+    verified: dict[str, Any] = {}
+    failed: list[str] = []
+    for key, kind, ident, _year, expected_surname in specs:
+        rec = _fetch_crossref(ident) or _fetch_openalex_doi(ident) if kind == "doi" else _fetch_arxiv(ident)
         if rec is None:
-            failed.append(f"{key} ({doi}): lookup failed")
+            failed.append(f"{key} ({ident}): lookup failed")
+            print(f"[MISS] {key} ({ident})", flush=True)
             continue
-        all_auth_low = " ".join(rec["authors"]).lower()
-        if exp_sur not in all_auth_low:
-            failed.append(f"{key} ({doi}): surname {exp_sur} missing")
+        authors_lower = " ".join(rec.get("authors", [])).lower()
+        if expected_surname.lower() not in authors_lower:
+            failed.append(f"{key} ({ident}): expected surname {expected_surname}, got {rec.get('authors', [])}")
+            print(f"[MISMATCH] {key}: {rec.get('title')}", flush=True)
             continue
         verified[key] = rec
-        print(f"[OK] {key:16s} | {rec['year']} | {rec['first_author']} | {rec['venue']} | {rec['title']}")
+        print(f"[OK] {key:18s} | {rec.get('year')} | {rec.get('venue')} | {rec.get('title')}", flush=True)
+        time.sleep(0.12)
 
-    out_path = REPO_ROOT / "outputs/stage2/v6_verified_references.json"
-    out_path.write_text(
-        json.dumps({"n_verified": len(verified), "n_failed": len(failed), "failed": failed, "references": verified}, indent=2),
-        encoding="utf-8",
-    )
-    print(f"Verified {len(verified)}/51 references -> {out_path}")
-    return 0 if len(failed) == 0 and len(verified) == 51 else 1
+    out = REPO_ROOT / "outputs/stage2/v6_verified_references.json"
+    out.write_text(json.dumps({"n_verified": len(verified), "n_failed": len(failed), "failed": failed, "references": verified}, indent=2), encoding="utf-8")
+    print(f"Verified {len(verified)}/50 -> {out}")
+    return 0 if len(verified) == 50 and not failed else 1
 
 
 if __name__ == "__main__":

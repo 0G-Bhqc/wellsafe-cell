@@ -1,0 +1,71 @@
+# WellSafe-Cell V6.1 — Nature Methods Submission Bundle Manifest
+Archive: WellSafe_Cell_V6_1_Nature_Methods_Submission.zip
+Archive bytes: 2666123
+Archive SHA256: e7b6f1d0862ed5a7994a108971c31e49d082b48fc75a9a24851a849620517dff
+Files: 63
+
+     Bytes  SHA256                                                            Archive Path
+----------  ----------------------------------------------------------------  ------------------------------------------------------------
+      2473  66d7170fa90326e9df0acf6903aca56347610ba976460c0efbe419812a6e6893  00_README_UPLOAD_GUIDE.md
+   1027103  c1faa1c2c2621d43e19e9418391cca52fc1aa5e5b0b43a31a049250ba8c21263  01_WellSafe_Cell_Manuscript.pdf
+     65032  d657bce476d96a57a34167d811dfa5513fcbcf523b36e6b9a56b7fddf3967a72  01_WellSafe_Cell_Manuscript.tex
+    173304  1df59f6add820b4bc5fe92c71a40d1fae1f0164d0ade7ee9df25beb94e4bdf1a  02_WellSafe_Cell_Cover_Letter.pdf
+      5555  d85512f0e00037674fcc4c33a62e2584143a14a61c8d7452c60541b4e477969a  02_WellSafe_Cell_Cover_Letter.tex
+    441308  ce34aaae64ae6bd9a61fe3aedf578213266b0a848e50a8e4c03e903f44dfdbb9  03_WellSafe_Cell_Supplementary_Information.pdf
+     33811  c814937d523a7898946e09fce269e54d824ae3b9794b1f3705079e9af0f8a8a1  03_WellSafe_Cell_Supplementary_Information.tex
+     58235  decf82ee9827a194defd6941e7fdb786f9ec34b18dfac9d6276326090fc6eee8  04_Figures/ED_Fig1_Multiseed_Stability.pdf
+     41915  9cf99fdd7a9b17e1675e5d44347867aa9a818d0d3561884d52924c3aa7bcaa06  04_Figures/ED_Fig1_Multiseed_Stability.svg
+     91568  fcb4e1837728a3309340bcae7bc00b9c438fa46d9c9b06e4875cfceb323c9a00  04_Figures/ED_Fig2_Paired_Prop1D.pdf
+     67503  47d4ad75e540351f7b51ab0492798838bbeb4ca251e366bb162d5474e2f92b3a  04_Figures/ED_Fig2_Paired_Prop1D.svg
+     92310  e5bbaf155c740619fe989cf7ed11524e4dad7e57eb96e53bb0ea7cca359588e8  04_Figures/ED_Fig3_Multisplit_Simulation.pdf
+     91512  dc7901251c3a2281f50399a96ee399a70c6a6daf0f51df6d93bd0312471ccb24  04_Figures/ED_Fig3_Multisplit_Simulation.svg
+     98525  025efb0ba2f506dc4ac066f7f5d8dfb3dd7a6466cadb6c6fc7004365a0e23665  04_Figures/Fig1_Overview.pdf
+     56591  ed6c0b065e84836e184661122a026787f83772e80413c5fa3c6e52b510b7ceb3  04_Figures/Fig1_Overview.svg
+     45949  3fbd49513383887241e0430ddc4b0016794c19ef71623a6460b907a0f807a78d  04_Figures/Fig2_Cross_Arch_Performance.pdf
+    171869  a839a6c6cfab397d63259265238b029898241b5e72ac8575d686a12287e569f0  04_Figures/Fig2_Cross_Arch_Performance.svg
+     40437  44d541aaf3951a1e604d459da3239a14ff474e9de9a93eff335c1192b1808a9e  04_Figures/Fig3_Arc_CellEval2.pdf
+    123615  b5d69ef8206c633c5322c002866c2e7111f7cf4f689b2a82a7aa6c43f3b83ce4  04_Figures/Fig3_Arc_CellEval2.svg
+     74398  b6e1d793afbb69a9484216dad13560a6fce8a513aee14aec589e226390835e65  04_Figures/Fig4_Physical_Projection_WCRC.pdf
+     54591  31108111b95d55de1a03d4a3826e4abec19981c057e4b77ef1543001f70da623  04_Figures/Fig4_Physical_Projection_WCRC.svg
+     84726  0b35f4533abd04c6ab0c6005ca1b04fee7d5908fe9593ceef9cf0d945a2c3fb8  04_Figures/Fig5_Native_State_CAWCRC.pdf
+     76231  f01d3b8cf6bcf019e2cc64e4690138946cfa907592e64fe48ea4a05f1d211157  04_Figures/Fig5_Native_State_CAWCRC.svg
+      1037  e922bf66841dd19e65f6c1b1b2dbf7723a5fcab4e6e78a3b0bf880bef67a3e9b  05_Source_Data/DATA_VERSION_HIERARCHY.md
+      6266  8f4f1dd36e44bbdcfdd6f88776f253f9f168ed8d790792259aeec89b23567512  05_Source_Data/Source_Data_Index.csv
+      5861  a5d3967a2bc65c23a382f0556115d47ac44ca3d336baa7c416558746e5cbd58a  05_Source_Data/Source_Data_Index.md
+     77230  1f0cb2e257e60c97b83718657dc40fc5c499c4c3bbfc379a53022052d2ed5ff8  05_Source_Data/stage2_arc_cell_eval2.json
+    128326  44f40a836cd4ed50d9d7a131507fcf431b35d76870da5ac8c97f2fb7d4e6e4d3  05_Source_Data/stage2_colab_trackb_metrics.json
+    127737  b0c60a13a547f81b51a54b8ad24e02822f4bb45f86566db6bdd9d8a746222ef4  05_Source_Data/stage2_cpa_state_pb_metrics.json
+     34948  dd8375d5a6206e3b29a2d9f263f59d8fa3c758fd66c9141e14d7712dd4943070  05_Source_Data/stage2_multiseed_stability.json
+    320845  77113fcb8ef40d4ff93ee73382064eba265a97975f7eac3b3f1689dc29f2aa17  05_Source_Data/stage2_nonlinear_heads_metrics.json
+     64055  830e06c17ccb49f738fe92338689b9b2a3d7aac5ab5782cc83047b44fad8ec78  05_Source_Data/stage2_scgpt_ft_metrics.json
+     96171  74b95baa60eb8249e7c8519cd39fc39cb11aac43c302c57beed9080a4aea705d  05_Source_Data/stage2_v5_paired_and_multiseed.json
+    892714  70c2f2741ea9c4614137b3beeb47213ef9b0cc367ef7d7e086aad4a8a7d56171  05_Source_Data/stage2_v6_cawcrc_and_multisplit.json
+    355739  a3f7dcad4c075b97cb6dc0bcb4baa982a77439c8f43164ab23cc655b12a31379  05_Source_Data/stage2_v6_official_native_state_audit.json
+    201950  f5d2dd3a177793a3c8f1d0d4849589fc19c32ee74d4175d5b5fb357e8f00327f  05_Source_Data/stage2_v6_split_3501.json
+    200599  33c097a16086e6465d479121e8f24735ca32659c2e13446800722163678523aa  05_Source_Data/stage2_v6_split_3502.json
+    199505  f891dfeb03c2e186a1de180bc40dbff6f0ce04379c39cb644eeca785339ac21d  05_Source_Data/stage2_v6_split_3503.json
+     20832  14e40f7f584a4d91d8e39ce01c90f0672b5800f5809562288af2520aa586ed12  05_Source_Data/table1_stage2_5panel_cross_arch_leaderboard.csv
+      5488  bb3314f875b8c28ac8df90b680182a9078fa1baf2b50a9d46f5c966978e5a2fc  05_Source_Data/table2_stage2_arc_vcc_cell_eval2_vs_meandelta.csv
+     10553  3c24c7a63e422575a1b37f547ac524fa57091d8e84b97e6e5caff1c5e26f3ded  05_Source_Data/table3_stage2_theorem1b_a1_cross_arch_invariance.csv
+     62753  ca7add8aeff4399bda397a5efb88efa635cc2534b4eaee8e344b1fe2be7605ed  05_Source_Data/table4_stage2_theorem1c_wcrc_cross_arch_audit.csv
+       954  82c6c9d8848bb491ceec6e30250479b4d7891f8ec54675a1531683b051ddf15a  05_Source_Data/table5_stage2_compute_and_zero_cache_ledger.csv
+      2954  63b77edd5b8a4f156d80d5a4109d22d18c8245d034fab32892c0b50c32859853  05_Source_Data/table_v5_arc_paired_wilcoxon.csv
+      1168  305478fb2ca18bab3b4bdbd0fc15e978df22fb9be6b2203f5b08f99374ef9d60  05_Source_Data/table_v5_compute_ledger.csv
+      3269  69bfdc8edb9b9d8d426633d955a9398db38f0e1fc195774a72efdbbb610d450a  05_Source_Data/table_v5_multiseed_stability.csv
+     13375  d4434af5ebff39020b634deba33d106f933f7d103406d65e6abfc8ffcd9aa071  05_Source_Data/table_v5_prop1d_zero_deg_audit.csv
+     13886  1f8a623a2896d9283d130ebc03e0bd2db99d09e67cec9db1a7114c4c86bb0132  05_Source_Data/table_v6_cawcrc_vs_wcrc_5panels.csv
+      1650  0e87b9970f2120689d7964192495f3874804a3d0c465c7a2d52ec625c379726c  05_Source_Data/table_v6_compute_ledger.csv
+       277  7ca8f842fd54f64c51309344887f33ffd119fffabd445af96b14d24ff6c1eadf  05_Source_Data/table_v6_cpu_compute_ledger.csv
+      6729  1d772e92ee8c6ddc3426fae0687799e52970d2f3b665879cd13016f3add82ebc  05_Source_Data/table_v6_multisplit_robustness.csv
+      5462  560187812825527a3b9abcf0eaf2fdd7f7e08c9300040c8d106d797db7ce6f52  05_Source_Data/table_v6_official_native_state_audit.csv
+     26502  d1ae8486af796c45acf80cdc42000b5b8bbb1ff5dfebce94a16c171554d14afd  05_Source_Data/table_v7_cawcrc_multisplit_matrix.csv
+      3344  6fba7aacd7d14b22f00e51e06b7415091c4396b5bc63c15f75eaadc9f87300ee  05_Source_Data/table_v7_split_and_usage_audit.csv
+     30775  4205048b47f0bbb708448735597f062839bc7d611446c9b6dd1ba24e18a4acc5  05_Source_Data/v6_verified_references.json
+      6643  527afa6980a987105ca8256bee1ba281e690d687027182fe13fde4336671572b  05_Source_Data/wellsafe_stage2_multimodel_summary.json
+    107300  7c568d49a98742162e62fcc84288b7912544b632687ed621e22ce02c6b3931c6  06_WellSafe_Cell_Reporting_Summary.pdf
+      6472  fa31da37810df017f446a9fdefb509b354c779fee309136c743cc4260f40897b  06_WellSafe_Cell_Reporting_Summary.tex
+       181  bd24326e38d96fda00c4778876f35abfd197fc182542304d1cf4e27fa0384e22  99_Code_Metadata/README.md
+     11849  2b19d903c068dc718446e5cd9e97c43bc3220ad07e5cc6f16e3c04e128c2714f  99_Code_Metadata/audit_submission_readiness.py
+      3057  591d33a1c9e690a2dc8d592297bba83c273e09f970f3bf4925410fcae11e7039  99_Code_Metadata/verify_submission_bibliography.py
+     56310  d4bf08caa068259c4de2e808ab93e45bdbd6359dc5b987f69e552271ce5a20ad  99_Code_Metadata/wellsafe_v6_croissant.jsonld
+      3961  f88b8a6cc7b2221a46c5ba664dab7664372079223ece10f944bab38b9041e53e  99_Code_Metadata/wellsafe_v6_pinned_requirements.txt

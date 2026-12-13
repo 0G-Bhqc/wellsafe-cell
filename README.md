@@ -1,3 +1,23 @@
+# WellSafe-Cell V6.1 — Nature Methods Analysis submission package
+
+**Current status (2026-12-13): submission-ready local package, release `v1.0.3` prepared.**  
+The package is located at [`manuscripts/WellSafe_Cell_Submission_Ready`](manuscripts/WellSafe_Cell_Submission_Ready/) and contains the main manuscript, Supplementary Information, cover letter, completed Reporting Summary, eight vector figures (PDF/SVG), Source Data with full SHA256 indexing, and the Croissant 1.1 manifest. Public release has not yet been confirmed by the author; do not publish a GitHub release or Zenodo record without authorization.
+
+## Reproduction and verification
+
+```sh
+python scripts/render_wellsafe_stage2_tables_and_figures.py
+python scripts/render_wellsafe_v5_nature_assets.py --mode full
+python scripts/render_wellsafe_v6_nature_assets.py --mode full
+python scripts/audit_v6_manuscript_integrity.py
+python scripts/verify_v6_bibliography.py
+python -m pytest -q
+```
+
+The authoritative data hierarchy is documented in [`05_Source_Data/DATA_VERSION_HIERARCHY.md`](manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/DATA_VERSION_HIERARCHY.md): V4 governs pseudobulk leaderboard/support/standard WCRC; V5 governs Arc paired and multi-seed analyses; V6 governs native State and CA-WCRC.
+
+---
+
 # AI4S_LifeSci_2027 — V3.5 双论文止损定稿与容器化验证（Phase E 收口）
 
 **当前状态（2026-12-05，tag: `v3.5-phase-e-complete`）**：依据 [`docs/22`](docs/22_V3.5_双论文后续推进与止损执行方案_20261202.md) 执行选项 A 硬止损后，**Paper 1 (`WellSafe-Cell`)** 与 **Paper 2 (`Cascade-CRC`)** 的 V3.5 定稿手稿、补充材料、确定性导出 CSV 表、出版级矢量图、门禁评估与 SCNet 超算溯源均已收口。两篇工作稿均严格锁定已证实范围与失败边界，**不将 `PIVOT`、`FIX` 或 `HOLD` 改写为 `GO`**。

@@ -1,0 +1,88 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=17mm]{geometry}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,enumitem,xcolor,hyperref,fancyhdr}
+\definecolor{primary}{RGB}{0,90,156}
+\hypersetup{colorlinks=true,urlcolor=primary,citecolor=primary}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray}WellSafe-Cell $\cdot$ Reporting Summary}
+\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+\sloppy
+{\Large\bfseries\color{primary}Nature Portfolio Reporting Summary}\\[4pt]
+\rule{\textwidth}{0.6pt}\\[6pt]
+\textbf{Corresponding author(s):} Jihui Guo, Nanjing University of Information Science and Technology, China\\
+\textbf{Last updated by author(s):} 2026-12-13
+
+\section*{Statistics}
+For all statistical analyses, the following items are present in the figure legends, table legends, main text, or Methods.
+
+\begin{tabularx}{\textwidth}{X c c}
+\toprule
+Item & n/a & Confirmed\\
+\midrule
+Exact sample size for each group/condition, with unit & & $\checkmark$\\
+Distinct samples versus repeated measurements & & $\checkmark$\\
+Statistical tests and whether one- or two-sided & & $\checkmark$\\
+Covariates tested & $\checkmark$ & \\
+Assumptions and corrections, including multiple comparisons & & $\checkmark$\\
+Statistical parameters, central tendency, variation and uncertainty & & $\checkmark$\\
+Null-hypothesis test statistics, confidence intervals, effect sizes, degrees of freedom and exact $P$ values where suitable & & $\checkmark$\\
+Bayesian priors and Markov chain Monte Carlo settings & $\checkmark$ & \\
+Hierarchical/complex design level of testing and full outcomes & & $\checkmark$\\
+Effect-size estimates and how they were calculated & & $\checkmark$\\
+\bottomrule
+\end{tabularx}
+
+\section*{Software and code}
+\textbf{Data collection.} This study is a computational reanalysis of public single-cell perturbation datasets and released model outputs; no new experimental data were collected.
+
+\textbf{Data analysis.} Python 3.12/3.13, NumPy, SciPy, pandas, Polars, SymPy, pytest, Matplotlib, scikit-learn, PyTorch, \texttt{cell-eval2 v0.22.0}, \texttt{arc-state 0.9.0}, and \texttt{cell-gears 0.1.2}. Custom code, pinned environment, Source Data and verification scripts are available at \url{https://github.com/0G-Bhqc/wellsafe-cell} (release v1.0.3) and archived at \url{https://doi.org/10.5281/zenodo.25148874}.
+
+\section*{Data}
+All Source Data underlying the main and Extended Data figures and tables are supplied in the submission package with full SHA256 digests in \path{Source_Data_Index.csv}. Public upstream resources include Replogle GWPS Perturb-seq (K562/RPE1), X-Atlas/Orion PIE, Arc Virtual Cell Challenge 2025 H1, Tahoe-100M, and the released HuggingFace checkpoints \texttt{arcinstitute/ST-SE-Replogle} and \texttt{arcinstitute/ST-HVG-Replogle}. Upstream licenses are unchanged: Replogle CC BY 4.0; X-Atlas CC BY-NC-SA 4.0; Arc VCC H1 and Tahoe-100M CC0 1.0; State checkpoints use the Arc Institute model license. No new clinical or restricted dataset was generated.
+
+\section*{Field-specific reporting}
+$\boxtimes$ Life sciences \qquad $\square$ Behavioural \& social sciences \qquad $\square$ Ecological, evolutionary \& environmental sciences
+
+\section*{Life sciences study design}
+\textbf{Sample size.} No prospective statistical sample-size calculation was performed because this is a computational reanalysis. All public perturbation targets meeting the prespecified split and quality criteria were included. The pseudobulk test sets contain 475, 515, 548, 535 and 44 targets for Replogle K562$\to$RPE1, Replogle RPE1$\to$K562, X-Atlas HCT116$\to$HEK293T, X-Atlas HEK293T$\to$HCT116 and Arc VCC H1, respectively. The native State audit contains 352, 375, 332 and 398 test targets per checkpoint for K562, RPE1, HepG2 and Jurkat, totaling 2,914 checkpoint$\times$target test evaluations from 11,518 records.
+
+\textbf{Data exclusions.} No perturbations were excluded after the public-data and split criteria were applied. Co-cultured Tahoe-100M and Batch72 screens were quarantined from the main pseudobulk benchmark and analyzed only within their designated boundary audit.
+
+\textbf{Replication.} Neural stability uses three random seeds (3501--3503) on a frozen split for four stochastic models. Three-split robustness uses split seeds 3501--3503 for 11 models across five panels; the Arc official validation holdout is fixed across these training-split hashes. Native State checkpoints are evaluated as two independently released bundles, and differences between them are treated as observational.
+
+\textbf{Randomization.} No experimental randomization was performed. Computational fold assignment uses deterministic SHA256 target/cluster hashing under the released manifests.
+
+\textbf{Blinding.} Model identities were not concealed during analysis. The test fold was not used for fitting, tuning or calibration. Released checkpoints may overlap pretraining data, and the Arc validation set is public; accordingly, the manuscript uses ``pipeline-held-out'' rather than ``blind'' terminology.
+
+\section*{Reporting for specific materials, systems and methods}
+\begin{tabularx}{\textwidth}{X c c}
+\toprule
+Material/system/method & n/a & Involved\\
+\midrule
+Antibodies & $\checkmark$ & \\
+Eukaryotic cell lines & & $\checkmark$\\
+Palaeontology and archaeology & $\checkmark$ & \\
+Animals and other organisms & $\checkmark$ & \\
+Human research participants & $\checkmark$ & \\
+Clinical data & $\checkmark$ & \\
+Dual-use research of concern & $\checkmark$ & \\
+ChIP-seq & $\checkmark$ & \\
+Flow cytometry & $\checkmark$ & \\
+MRI-based neuroimaging & $\checkmark$ & \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Eukaryotic cell lines.} The computational reanalysis uses public data for K562, RPE1, HepG2, Jurkat, HCT116 and HEK293T. No new cell-line experiments, authentication tests or mycoplasma tests were performed; these aspects are inherited from the upstream datasets and are not independently verified here.
+
+\textbf{Antibodies, animals, human participants, clinical data, ChIP-seq, flow cytometry and MRI.} Not applicable to this computational study.
+
+\end{document}

@@ -171,7 +171,7 @@ def render_fig0_overview_schematic(fig_dir: Path, preview_dir: Path | None = Non
         "• fit: Train heads & nets\n"
         "• tune: Select HPs & Top-K\n"
         "• cal: One-shot WCRC ONLY\n"
-        "• test: Blind eval (B=1,000)",
+        "• test: Held-out eval (B=1,000)",
         fc=C_BG_BLUE, ec=C_BLUE, title_color=C_BLUE,
     )
     _draw_box(
@@ -429,8 +429,8 @@ def render_ed_figures_and_tables(
     fig1, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.5))
     plt.subplots_adjust(left=0.06, right=0.98, top=0.84, bottom=0.18, wspace=0.22)
     fig1.suptitle(
-        "Extended Data Fig. 1 | Multi-Seed Neural Training Stability (3 Seeds on Frozen Cluster-Disjoint Split)",
-        fontsize=10.2,
+        "Extended Data Fig. 1 | Multi-Seed Neural Training Stability (4 Stochastic Models; 3 Seeds on Frozen Split 3501)",
+        fontsize=10.0,
         fontweight="bold",
         color=C_DARK,
         y=0.96,
@@ -461,7 +461,7 @@ def render_ed_figures_and_tables(
     ax2.set_xticks(xs)
     ax2.set_xticklabels(sil_short)
     ax2.set_ylabel("Silent-gene violations before A1 (log10, n=3)")
-    ax2.set_title("b   Pre-A1 violation persistence (100% -> 0 post-A1)", loc="left", fontweight="bold")
+    ax2.set_title("b   Pre-A1 violations on 3 silent-gene panels (0 post-A1)", loc="left", fontweight="bold")
     ax2.spines[["top", "right"]].set_visible(False)
 
     for ext in ("pdf", "svg"):
@@ -502,7 +502,7 @@ def render_ed_figures_and_tables(
     axp.set_yticks(y_pos)
     axp.set_yticklabels([labels[m] for m in comp_keys_rev])
     axp.set_xlim(-0.070, 0.090)
-    axp.set_xlabel("Paired Jaccard Delta vs. Mean-Delta (95% cluster-pair CI)")
+    axp.set_xlabel("Paired Jaccard Delta vs. Mean-Delta (95% target-pair bootstrap CI)")
     axp.set_title("a   Arc VCC H1 (44 targets): Paired Wilcoxon & BH-q", loc="left", fontweight="bold")
     axp.scatter([], [], color=C_MUTED, s=36, label="NS vs. Mean-Delta (q >= 0.05)")
     axp.scatter([], [], color=C_VERM, s=36, label="Worse vs. Mean-Delta (q < 0.05)")
@@ -515,6 +515,7 @@ def render_ed_figures_and_tables(
     axd.plot(ag, u_line, color=C_DARK, lw=1.7, label=r"Prop. 1D zero-shift ceiling $U(0.10, a)$")
     axd.axvline(0.90, color=C_MUTED, ls=":", lw=1.2, label=r"Saturation threshold $a^* = 0.90$")
 
+    n_omitted_abst = sum(1 for r in prop_rows if r["abstention_rate"] >= 0.9999)
     for r in prop_rows:
         if r["abstention_rate"] >= 0.9999:
             continue
@@ -522,6 +523,11 @@ def render_ed_figures_and_tables(
         marker = "^" if is_xatlas else "o"
         color = C_VERM if is_xatlas else C_BLUE
         axd.scatter(r["abstention_rate"], r["cond_active_fdp"], marker=marker, color=color, alpha=0.82, s=34, edgecolors="white", linewidths=0.5)
+    axd.text(
+        0.27, -0.02,
+        f"Note: {n_omitted_abst} full-abstention pairs (a = 1.0, R = 0) are NA (not plotted as 0).",
+        fontsize=6.5, color=C_MUTED, va="bottom", ha="left",
+    )
     axd.annotate(
         r"Residual shift ($d_{\mathrm{TV}}>0$) + $p_0=$ 38–49%",
         xy=(0.76, 0.97),
@@ -629,7 +635,7 @@ def render_fig4_v5_a1_and_wcrc(
             ha="center",
             va="bottom",
             fontsize=6.6,
-            rotation=32 if val >= 1000 else 0,
+            rotation=32,
             color=C_DARK,
         )
     ax_a.set_xticks(xa)

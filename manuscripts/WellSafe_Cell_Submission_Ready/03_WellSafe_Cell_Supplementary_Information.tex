@@ -1,0 +1,239 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=19mm]{geometry}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,graphicx,xcolor,caption,fancyhdr,enumitem}
+\usepackage{hyperref}
+\definecolor{primary}{RGB}{0,90,156}
+\definecolor{calloutbg}{RGB}{242,247,252}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary,
+pdftitle={Supplementary Information: WellSafe-Cell},
+pdfauthor={Jihui Guo}}
+\setlength{\parskip}{4.5pt plus 1.5pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\theequation}{S\arabic{equation}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray}Supplementary Information $\cdot$ WellSafe-Cell}\fancyhead[R]{}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{stheorem}{Theorem}[section]\newtheorem{sproposition}[stheorem]{Proposition}\newtheorem{slemma}[stheorem]{Lemma}\theoremstyle{remark}\newtheorem{sremark}[stheorem]{Remark}
+\newcommand{\hash}[1]{\texttt{\scriptsize #1}}
+
+\title{\vspace{-8mm}\textbf{Supplementary Information: Physical Support Projection, Model-Dependent Transfer Boundaries, and Conditional Active-Call Conformal Auditing in Virtual-Cell Modeling}}
+\author{Jihui Guo$^{*}$\\\small School of Mathematics and Statistics, Nanjing University of Information Science and Technology, Nanjing 210044, China\\\small $^{*}$Correspondence: \href{mailto:202563420028@nuist.edu.cn}{202563420028@nuist.edu.cn}}
+\date{\vspace{-4mm}}
+
+\begin{document}\maketitle
+\noindent\colorbox{calloutbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{Supplementary Information Overview.} Covers proofs of Theorems~1A--1D and Proposition~1D, with SymPy verification for Theorem~1D and Proposition~1D and numerical checks for Theorems~1A--1C (explicit filtration and conditional drift conditions for Theorem~1D and $1/p_A$-amplified conditional transfer bound), hyperparameters across all 5 pseudobulk panels (Table~S1), three-seed neural training stability (\texttt{3501}--\texttt{3503}, Table~S2), three-split robustness across \texttt{split\_seed} \texttt{3501--3503} (Table~S3; Arc official validation holdout fixed), full 8-pair official native single-cell \texttt{State} evaluation ($2{,}914$ pipeline-held-out test / $11{,}518$ total checkpoint$\times$target records, Table~S4), co-culture and seen-target baseline boundaries (Table~S5), computational resource summary (Table~S6), dataset/model licenses and Croissant~1.1 provenance (Table~S7; the completed Reporting Summary is supplied separately), and CRediT/AI disclosure (13 applicable roles).}}
+
+\section{Complete Mathematical Proofs for Theorems 1A--1D and Proposition 1D}
+\label{sec:s1}
+
+\subsection{Product Hilbert Space and Regularity Conditions (R1.1--R1.4)}
+\label{sec:s1_1}
+Let $(\Omega, \mathcal{F}, \mathbb{P})$ be a complete probability space and $\mathcal{G} = \{1, \dots, G\}$ be the finite gene set equipped with uniform counting measure $\nu_G(\{g\}) = 1/G$. Define $\mathcal{H} \triangleq L^2(\Omega \times \mathcal{G}, \mathbb{P} \otimes \nu_G)$ with $\langle X, Z \rangle_{\mathcal{H}} \triangleq \frac{1}{G}\sum_{g=1}^{G} \mathbb{E}[X_g Z_g]$ and $\|X\|_{\mathcal{H}} \triangleq \sqrt{\langle X, X \rangle_{\mathcal{H}}}$. For co-cultured cell lines $\mathcal{C} = \{1, \dots, M\}$ ($M \ge 2$, $\eta_M \triangleq \frac{1}{M-1}$) across replicate wells $w \in \{1, \dots, W\}$ ($W \ge 2$), $Y_{c,w} = \mu_p + \gamma_{c,p} + u_w + e_{c,w}$ satisfies: \textbf{(R1.1)} $\mathbb{E}[u_w \mid \mathcal{G}_{\mathrm{bio}}] = \mathbb{E}[e_{c,w} \mid \mathcal{G}_{\mathrm{bio}}] = 0$ for $\mathcal{G}_{\mathrm{bio}} = \sigma(\mu_p, \{\gamma_{c,p}\}_{c=1}^M)$; \textbf{(R1.2)} mutual orthogonality across components and wells; \textbf{(R1.3)} variances $(\sigma_\mu^2, \sigma_\gamma^2, \sigma_u^2, \sigma_{e,\mathrm{eff}}^2)$ with $\sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2 > 0$ ($\sigma_Y^2 > 0$); and \textbf{(R1.4)} Regime~I ($\langle \gamma_{c,p}, \gamma_{c',p}\rangle_{\mathcal{H}} = 0$ for $c\neq c'$) vs.\ Regime~II ($\sum_{c=1}^M \gamma_{c,p} \equiv 0$ pointwise).
+
+\subsection{Zero-Sketch Proof of Theorem 1A and Corrected Moment Identities}
+\label{sec:s1_2}
+
+\begin{slemma}[Oracle Correlation Ceiling]
+\label{lem:oracle}
+Under (R1.1)--(R1.3), let $\mathcal{F}_{\mathrm{bio}} \triangleq \{\hat{f} \in \mathcal{H} : \hat{f}\text{ is }\mathcal{G}_{\mathrm{bio}}\text{-measurable}\}$. Then for every $c \in \mathcal{C}$ and $w \neq w'$, $C_{\mathrm{oracle}} \triangleq \sup_{\hat{f} \in \mathcal{F}_{\mathrm{bio}}} \rho_{\mathcal{H}}(\hat{f}, Y_{c,w}) = \sqrt{(\sigma_\mu^2 + \sigma_\gamma^2)/\sigma_Y^2} = \sqrt{\rho_{\mathcal{H}}(Y_{c,w}, Y_{c,w'})}$.
+\end{slemma}
+
+\begin{proof}[Proof of Theorem 1A: Both Regimes and Tight Disjoint-Well Bound]
+Expand $\bar{Y}_{-c,w} = \mu_p + \bar{\gamma}_{-c,p} + u_w + \bar{e}_{-c,w}$, where $\|\bar{e}_{-c,w}\|_{\mathcal{H}}^2 = \eta_M\sigma_{e,\mathrm{eff}}^2$ and $\langle \bar{e}_{-c,w}, e_{c,w} \rangle_{\mathcal{H}} = 0$.
+\emph{Regime I (Random Effects)}: $\|\bar{\gamma}_{-c,p}\|_{\mathcal{H}}^2 = \eta_M\sigma_\gamma^2$, $D_1 \triangleq \sigma_\mu^2 + \eta_M\sigma_\gamma^2 + \sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2 > 0$, $\rho_{\mathrm{same}}^{\mathrm{RE}} = (\sigma_\mu^2 + \sigma_u^2)/\sqrt{\sigma_Y^2 D_1}$, so $\rho_{\mathrm{same}}^{\mathrm{RE}} > C_{\mathrm{oracle}} \iff (\sigma_\mu^2 + \sigma_u^2)^2 / D_1 > \sigma_\mu^2 + \sigma_\gamma^2$. For $\bar{Y}_{-c,-w} = \frac{1}{W-1}\sum_{w' \neq w} \bar{Y}_{-c,w'}$, cross-well independence yields $\langle \bar{Y}_{-c,-w}, Y_{c,w} \rangle_{\mathcal{H}} = \sigma_\mu^2$ and $\rho_{\mathrm{disjoint}}^{\mathrm{RE}} = \sigma_\mu^2 / \sqrt{\sigma_Y^2 [\sigma_\mu^2 + \eta_M\sigma_\gamma^2 + (\sigma_u^2 + \eta_M\sigma_{e,\mathrm{eff}}^2)/(W-1)]} \le \sqrt{\sigma_\mu^2/\sigma_Y^2} \le C_{\mathrm{oracle}}$.
+\emph{Regime II (Zero-Sum ANOVA)}: $\bar{\gamma}_{-c,p} = -\eta_M\gamma_{c,p}$ yields $D_2 \triangleq \sigma_\mu^2 + \sigma_u^2 + \eta_M^2\sigma_\gamma^2 + \eta_M\sigma_{e,\mathrm{eff}}^2 > 0$, so $D_2 \to \sigma_\mu^2 + \sigma_u^2$ as $M \to \infty$. In the same limit, the same-well correlation exceeds the oracle ceiling iff $\sigma_u^2 > \sigma_\gamma^2$.
+\end{proof}
+
+\subsection{Theorem 1B, Theorem 1C, Proposition 1D, and Theorem 1D (\texttt{CA-WCRC})}
+\label{sec:s1_3}
+
+\begin{stheorem}[Theorem 1B: Convex Physical Support Projection]
+\label{thm:s1b}
+Let $b_{c^*,g}\ge 0$ denote the target-line baseline control expression in $\log1\mathrm{p}$ space estimated strictly from target control cells. For any predicted delta $\hat{z}\in\mathbb{R}^G$, $(\mathcal{P}_{\ge -b_{c^*}}(\hat{z}))_g \triangleq \max(-b_{c^*,g}, \hat{z}_g)$ satisfies $b_{c^*,g} + (\mathcal{P}_{\ge -b_{c^*}}(\hat{z}))_g \ge 0$ by construction. Whenever the true delta $\Delta_{c^*,p}$ satisfies $\Delta_{c^*,p,g}\ge -b_{c^*,g}$, projection onto the closed convex cone $\{z:z_g\ge -b_{c^*,g}\}$ contracts Euclidean error: $\|\hat{z}-\Delta_{c^*,p}\|_2^2 - \|\mathcal{P}_{\ge -b_{c^*}}(\hat{z})-\Delta_{c^*,p}\|_2^2 \ge \sum_{g:\,\hat{z}_g < -b_{c^*,g}} (-b_{c^*,g}-\hat{z}_g)^2$. (Note: an earlier rank lower bound on row-centered $\Gamma^{(p)}$ was withdrawn because identical $b_{c,g}$ and $\alpha_c(p)$ across lines yield $\Gamma^{(p)}=0$.)
+\end{stheorem}
+
+\begin{sproposition}[Closed-Interval and \texttt{gCRC} Breakdown]
+Under $\{s_g \ge \lambda\}$ ($G=1, n=10, \alpha=0.20$), $\overline{\mathrm{FDP}}^{\mathrm{closed}}$ yields test $\mathrm{FDP}=1.00$. On the three-well strict-open counterexample ($G=100, n+1=3, \alpha=0.685$), empirical-risk monotonized \texttt{gCRC} yields $\mathbb{E}[\mathrm{FDP}_{\mathrm{test}}(\hat{\lambda}_+)] = 0.980 \gg 0.685$, whereas sample-envelope CRC yields $1/3 = 0.333 \le 0.685$.
+\end{sproposition}
+
+\begin{proof}[Five-Step Tie-Free Proof of $k_{\min}$-Guarded Univariate Theorem 1C on $\overline{\mathbb{R}} = \lbrack -\infty, +\infty \rbrack$]
+Fix $k_{\min}\ge 1$. On $\overline{\mathbb{R}}$, the raw guarded $\mathrm{FDP}_i^{(k_{\min})}(\lambda)$ is not necessarily monotone in $\lambda$, whereas its upper envelope $L_i^{(k_{\min})}(\lambda) = \sup_{\lambda' \in [\lambda, +\infty]} \mathrm{FDP}_i^{(k_{\min})}(\lambda')$ is non-increasing, right-continuous, and bounded by $B(\lambda) = \mathbf{1}\{\lambda < +\infty\}$.
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Infimum Attainability \& $+\infty$ Abstention}: $G_n(\lambda) = \sum_{i=1}^n \hat{w}(X_i)L_i^{(k_{\min})}(\lambda) + \hat{w}(x)B(\lambda)$ is right-continuous with $G_n(+\infty) = 0$, attaining $\hat{\lambda} \in \overline{\mathbb{R}}$ and outputting $+\infty$ whenever $\hat{w}(x)/W_n(x) > \alpha$.
+  \item \textbf{Scale Invariance}: $\hat{\lambda}$ is invariant under $\tilde{w}(x) = \hat{w}(x)/\mathbb{E}_{P_{\mathrm{cal}}}[\hat{w}(X)]$.
+  Define the normalized augmented weights $\tilde{w}_i=\hat w(X_i)/\sum_{\ell=1}^{n+1}\hat w(X_\ell)$ and the symmetric oracle $\lambda^*(Z_{1:n+1})=\inf\{\lambda:\sum_{i=1}^{n+1}\tilde w_iL_i^{(k_{\min})}(\lambda)+\tilde w_{n+1}B(\lambda)\le\alpha\}$. The weighted rank identity is $\mathbb E[\tilde w_{n+1}L_{n+1}^{(k_{\min})}(\lambda^*)]\le\alpha$, obtained by averaging $\sum_i\tilde w_iL_i^{(k_{\min})}(\lambda^*)+\tilde w_{n+1}B(\lambda^*)\le\alpha$ over the $n+1$ exchangeable coordinates; the omitted terms are nonnegative. Because $dQ_{\mathrm{test}}/dP_{\mathrm{cal}}=\hat w/\mathbb E_{P_{\mathrm{cal}}}[\hat w]$, this gives $\mathbb E_{Q_{\mathrm{test}}}[L_{n+1}^{(k_{\min})}(\lambda^*)]\le\alpha$.
+  \item \textbf{Symmetric Oracle Dominance}: $\lambda^*(z_{1:n+1}) \le \hat{\lambda}(z_{1:n}; x_{n+1})$ gives $\tilde{w}(x_{n+1})L_{n+1}^{(k_{\min})}(\hat{\lambda}) \le \tilde{w}(x_{n+1})L_{n+1}^{(k_{\min})}(\lambda^*)$.
+  \item \textbf{Fubini Coordinate Transposition}: Under i.i.d.\ calibration samples $Z_{1:n}\sim P_{\mathrm{cal}}^n$ independent of $\hat{w}$, coordinate transpositions swapping $k$ and $n+1$ preserve $P_{\mathrm{cal}}^{n+1}$ and $\lambda^*(Z_{1:n+1})$, yielding $\mathbb{E}_{P_{\mathrm{cal}}^n \otimes Q_{\mathrm{test}}}[L_{n+1}^{(k_{\min})}(\hat{\lambda})] \le \alpha$ under the $\hat{w}$-tilted measure $dQ_{\mathrm{test}}/dP_{\mathrm{cal}}\propto\hat{w}$.
+  \item \textbf{Total-Variation Coupling}: $\mathrm{FDP}_{n+1}^{(k_{\min})} \le L_{n+1}^{(k_{\min})}$ yields $\mathbb{E}_{P_{\mathrm{cal}}^n \otimes P_{\mathrm{test}}}[\mathrm{FDP}_{n+1}^{(k_{\min})}(\hat{\lambda})] \le \alpha + d_{\mathrm{TV}}(P_{\mathrm{test}}, Q_{\mathrm{test}})$, where $d_{\mathrm{TV}}$ is unquantified empirically.
+\end{enumerate}
+\end{proof}
+
+\begin{sproposition}[Proof of Proposition 1D (SymPy-Verified)]
+\label{prop:s1d}
+Let $R_i = |\widehat{S}_{\hat{\lambda}_i}(i)|$ and $V_i = |\widehat{S}_{\hat{\lambda}_i}(i) \cap \mathcal{H}_{0,i}|$ with abstention probability $a = \mathbb{P}(R_i = 0) < 1$ and $\mathrm{FDP}_i = 0$ on $\{R_i = 0\}$. Conditioning on $\{R_i = 0, R_i > 0\}$ gives
+\begin{equation}
+\mathbb{E}[\mathrm{FDP}_i] = a \cdot 0 + (1-a)\,\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0] = (1-a)\,\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0],
+\end{equation}
+so marginal $\alpha$-control imposes only $\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0] \le \min(1, \alpha/(1-a)) \triangleq U(\alpha, a)$, saturating at $1$ for all $a \ge a^* \triangleq 1-\alpha$. In general, $\mathrm{PooledFDP} = \mathbb{E}[R_i \mathrm{FDP}_i \mid R_i > 0] / \mathbb{E}[R_i \mid R_i > 0]$, which coincides with $\mathbb{E}[\mathrm{FDP}_i \mid R_i > 0]$ whenever $R_i \equiv r > 0$ (or whenever $R_i$ and $\mathrm{FDP}_i$ are uncorrelated given $R_i > 0$).
+\end{sproposition}
+
+\begin{stheorem}[Theorem 1D: Two-Stage Activity-Gated \texttt{PrPl-Kelly} Fixed-Sequence WCRC (\texttt{CA-WCRC})]
+\label{thm:s1d}
+Fix target active FDP level $\alpha \in (0, 1)$, family-wise error bound $\delta \in (0, 1)$, minimum call size $k_{\min}\ge 1$, weight cap $M_{\max} \ge 1$ ($M_{\max}=1.0$ under uniform i.i.d.\ splits; $M_{\max}=1.5$ under covariate shift), betting cap $c_{\max} = 0.85$, and variance floor $v_0 = 0.005$. Using strictly the \texttt{tune} fold:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Stage~1 Adaptive Activity Gate:} Fit $L_2$-regularized logistic classifier $\hat{\pi}(X)$ predicting $\{|\mathcal{H}_1| \ge k_{\mathrm{gate}}\}$ ($k_{\mathrm{gate}}=k_{\min}$ if both classes hold $\ge 10$ perturbations on \texttt{tune}, else $\max(k_{\min}, \mathrm{median}(|\mathcal{H}_1|))$), inducing active eligibility regions $E_\tau = \{X : \hat{\pi}(X) \ge q_\tau\}$.
+  \item \textbf{Zero-Dilution Betting Increment:} Normalize $\hat{w}(X)\in[w_{\min}, M_{\max}]$ by its \texttt{tune} mean (or set $\hat{w}\equiv 1$ when \texttt{use\_shift\_weights=False}; under far-shift covariate adaptation, $\hat{w}$ is fitted on unlabeled $(\texttt{tune}, X_{\mathrm{test}})$ without any $Y_{\mathrm{test}}$ label access). Along any strictly \texttt{tune}-ordered Pareto ladder $\{(\tau_j, \lambda_j)\}_{j=1}^J$ ($J\le 16$, anchor selected by max regularized Kelly growth with support floor $\max(15, 0.08 n_{\mathrm{tune}})$), define on \texttt{cal}
+  \begin{equation}
+  Z_i^{(j)} \triangleq \mathbf{1}\{X_i \in E_{\tau_j},\; R_i(\lambda_j)\ge k_{\min}\} \cdot \hat{w}(X_i)\bigl(\mathrm{FDP}_i(\lambda_j) - \alpha\bigr).
+  \end{equation}
+  \item \textbf{Predictable Supermartingale E-Process:} Initialize running moments $(s_1^{(0)}, s_2^{(0)}, n_0)$ strictly from active \texttt{tune} perturbations ($Z_{\mathrm{tune}}$), and sequentially update across \texttt{cal} perturbations $i=1,\dots,n_{\mathrm{cal}}$ BEFORE observing $Z_i^{(j)}$:
+  \begin{equation}
+  \lambda_i^{(j)} = \mathrm{clip}\!\left(0,\; \frac{-\hat{\mu}_{i-1}}{\hat{\sigma}_{i-1}^2 + \hat{\mu}_{i-1}^2 + v_0},\; \frac{c_{\max}}{M_{\max}(1-\alpha)}\right),\quad K_n^{(j)} = \prod_{i=1}^{n_{\mathrm{cal}}} \bigl(1 - \lambda_i^{(j)} Z_i^{(j)}\bigr).
+  \end{equation}
+\end{enumerate}
+\end{stheorem}
+
+\begin{proof}[Proof of Theorem 1D]\sloppy
+Define $\mathcal{F}_0 = \sigma(\texttt{fit}, \texttt{tune}, X_{\mathrm{test}})$ and $\mathcal{F}_i = \mathcal{F}_0 \vee \sigma(Z_1, \dots, Z_i)$; all Stage~1 quantities $(\hat{\pi}, \{(\tau_j, \lambda_j)\}_{j=1}^J, \hat{w})$ are $\mathcal{F}_0$-measurable and $(X_i, Y_i)_{i=1}^{n_{\mathrm{cal}}}$ are conditionally i.i.d.\ given $\mathcal{F}_0$. Let $A_i^{(j)} \triangleq \{X_i \in E_{\tau_j},\, R_i(\lambda_j)\ge k_{\min}\}$ denote the active event.
+(1) \emph{Zero abstention dilution}: Whenever perturbation $i$ is abstained ($A_i^{(j)c}$), $Z_i^{(j)} = 0$, so $1 - \lambda_i^{(j)} Z_i^{(j)} = 1$ identically; inactive perturbations neither dilute the log-wealth numerator nor perturb $(\hat{\mu}_{i-1}, \hat{\sigma}_{i-1}^2)$.
+(2) \emph{Strict positivity}: For every active perturbation, $\mathrm{FDP}_i \le 1$ and $\hat{w}(X_i) \le M_{\max}$ imply $Z_i^{(j)} \le M_{\max}(1-\alpha)$, whence $1 - \lambda_i^{(j)} Z_i^{(j)} \ge 1 - c_{\max} = 0.15 > 0$ uniformly.
+(3) \emph{Supermartingale, Density-Ratio Coupling \& Per-Ladder Ville FWER}: Under any step conditional-drift null $H_{0,j} : \mathbb{E}[Z_i^{(j)} \mid \mathcal{F}_{i-1}] \ge 0$, $\mathcal{F}_{i-1}$-measurability of $\lambda_i^{(j)} \ge 0$ yields $\mathbb{E}[1 - \lambda_i^{(j)} Z_i^{(j)} \mid \mathcal{F}_{i-1}] = 1 - \lambda_i^{(j)} \mathbb{E}[Z_i^{(j)} \mid \mathcal{F}_{i-1}] \le 1$. Thus $\{K_m^{(j)}\}_{m=0}^{n_{\mathrm{cal}}}$ is a nonnegative supermartingale with $K_0^{(j)} = 1$, satisfying $\mathbb{P}_{H_{0,j}}(p_{\mathrm{bet}}^{(j)} \le \delta \mid \mathcal{F}_0) = \mathbb{P}_{H_{0,j}}(K_{n_{\mathrm{cal}}}^{(j)} \ge 1/\delta \mid \mathcal{F}_0) \le \delta$ by Ville's inequality. Halting fixed-sequence testing at the first failure $j_{\mathrm{fail}} = \min\{j : p_{\mathrm{bet}}^{(j)} > \delta\}$ and certifying $j^* = j_{\mathrm{fail}} - 1$ (abstaining if $j^* = 0$) controls per-ladder $\mathrm{FWER} \le \delta$ by event inclusion: letting $j_0 = \min\{j : H_{0,j}\text{ is true}\}$ denote the first true-null index on the ladder (if any), rejecting any true null implies $H_{0,j_0}$ must be rejected first, so $\mathbb{P}(\exists j \in \mathcal{H}_0 : \text{reject } H_{0,j} \mid \mathcal{F}_0) \le \mathbb{P}_{H_{0,j_0}}(p_{\mathrm{bet}}^{(j_0)} \le \delta \mid \mathcal{F}_0) \le \delta$. Under uniform i.i.d.\ splits ($\hat{w}\equiv 1, M_{\max}=1.0$), $d_{\mathrm{TV}}=0, \epsilon_{\mathrm{clip}}=0$, so conditional active risk on $P_{\mathrm{test}}$ is bounded by $\alpha$ with probability $\ge 1-\delta$. Under covariate shift with estimated clipped weights ($M_{\max}=1.5$) and active probability lower bound $p_A = \mathbb{P}_{P_{\mathrm{test}}}(A^{(j^*)}) > 0$, transferring the $\hat{w}$-weighted bound $\mathbb{E}_{Q_{\mathrm{test}}}[\mathbf{1}_{A^{(j^*)}}(\mathrm{FDP}-\alpha)] \le 0$ to $\mathbb{E}_{P_{\mathrm{test}}}[\mathrm{FDP}-\alpha \mid A^{(j^*)}]$ divides the density-ratio and clipping discrepancy by $p_A$, yielding $\mathbb{E}_{P_{\mathrm{test}}}[\mathrm{FDP} \mid A^{(j^*)}] \le \alpha + (d_{\mathrm{TV}}(P_{\mathrm{test}}, \hat{Q}_{\mathrm{test}}) + \epsilon_{\hat{w},\mathrm{clip}})/p_A$ with probability at least $1-\delta$. Verified symbolically and via Monte Carlo in \texttt{tests/test\_wellsafe\_v6\_cawcrc.py}.
+The proof assumes perturbation-level conditional i.i.d.\ calibration given $\mathcal F_0$. Cluster-disjoint splits prevent leakage but do not satisfy this assumption; accordingly, cluster-split \texttt{CA-WCRC} certifications in the main manuscript are empirical calibrations rather than exact finite-sample guarantees.
+\end{proof}
+
+\clearpage
+\section{Hyperparameters, Multi-Seed Stability, and 3-Split Robustness}
+\label{sec:s2}
+All Source Data CSVs/JSONs are provided in \path{05_Source_Data/} with full SHA256 digests in \path{Source_Data_Index.csv}. The authoritative version hierarchy is: V4 for the pseudobulk leaderboard, support and standard \texttt{WCRC} audits; V5 for Arc paired and multi-seed analyses; V6 for native \texttt{State} and \texttt{CA-WCRC}. Table~\ref{tab:s1} lists \texttt{tune}-selected hyperparameters, Table~\ref{tab:s2} documents three-seed neural training stability (\texttt{split\_seed=3501}, seeds \texttt{3501--3503}), and Table~\ref{tab:s3} documents three-split robustness across \texttt{split\_seed} \texttt{3501--3503} (Arc official validation holdout fixed).
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Exact \texttt{tune}-selected hyperparameters across all 5 pseudobulk panels (zero \texttt{cal} reuse).}}
+\label{tab:s1}
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l l l l l l}\toprule
+Panel (\texttt{fit/tune/cal/test}) & \texttt{RBF PCA / scGPT / SE} & \texttt{MLP scGPT / SE} & \texttt{CPA+ESM2} & \texttt{State-PB} & \texttt{scGPT-FT} & Track~B (\texttt{ST} / \texttt{GEARS})\\\midrule
+\texttt{Rep.\ K}$\to$\texttt{R} (915/291/502/475) & (1,.1)/(.25,.1)/(.5,.1) & (512,.3,.01)/(512,.3,.01) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=4$ & (256,4,.01)/\texttt{1e-3}\\
+\texttt{Rep.\ R}$\to$\texttt{K} (939/281/448/515) & (1,1)/(.25,1)/(1,1) & (512,.3,.01)/(512,.3,.01) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (256,4,.01)/\texttt{1e-3}\\
+\texttt{X-At.\ H}$\to$\texttt{K} (1721/374/634/548) & (.25,1)/(.25,10)/(.5,10) & (512,.3,.01)/(256,.2,1e-4) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001)/\texttt{1e-3}\\
+\texttt{X-At.\ K}$\to$\texttt{H} (1667/440/635/535) & (.25,10)/(.25,100)/(.25,10) & (512,.3,.01)/(512,.3,.01) & (512,0.3,0.1,0.01) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001)/\texttt{5e-4}\\
+\texttt{Arc H1} (89/26/31/44) & (.25,100)/(2,100)/(.25,1) & (512,.3,.01)/(512,.3,.01) & (384,0.2,0.05,0.001) & (384,4,0.3,0.01) & $n_{\mathrm{unf}}=2$ & (192,4,.001)/\texttt{5e-4}\\\bottomrule
+\end{tabular*}\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Three-seed (\texttt{3501}--\texttt{3503}) neural stability summary ($\text{mean}\pm\text{SD}$) on frozen \texttt{split\_seed=3501}.}}
+\label{tab:s2}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l r r r r}\toprule
+Panel & Model & Raw Pearson $r$ & Raw Silent Viol.\ ($\to 0$ post-\texttt{A1}) & \texttt{WCRC} Abstention & \texttt{Arc} \texttt{cell-eval2} Jaccard\\\midrule
+\texttt{Rep.\ K}$\to$\texttt{R} & \texttt{MLP scGPT / MLP SE} & $.6138\!\pm\!.002$ / $.6585\!\pm\!.003$ & 0 / 0 & $.482\!\pm\!.015$ / $.453\!\pm\!.008$ & ---\\
+\texttt{Rep.\ K}$\to$\texttt{R} & \texttt{CPA+ESM2 / State-PB} & $.5540\!\pm\!.002$ / $.5585\!\pm\!.002$ & 0 / 0 & $.877\!\pm\!.033$ / $.725\!\pm\!.057$ & ---\\
+\texttt{Rep.\ R}$\to$\texttt{K} & \texttt{MLP scGPT / MLP SE} & $.3517\!\pm\!.002$ / $.4034\!\pm\!.003$ & 0 / 0 & $.902\!\pm\!.003$ / $.863\!\pm\!.004$ & ---\\
+\texttt{Rep.\ R}$\to$\texttt{K} & \texttt{CPA+ESM2 / State-PB} & $.2453\!\pm\!.004$ / $.2119\!\pm\!.004$ & 0 / 0 & $.914\!\pm\!.069$ / $.956\!\pm\!.068$ & ---\\
+\texttt{X-At.\ H}$\to$\texttt{K} & \texttt{MLP scGPT / MLP SE} & $.1715\!\pm\!.002$ / $.1375\!\pm\!.003$ & $502{,}367\!\pm\!16{,}534$ / $857{,}867\!\pm\!21{,}326$ & $.877\!\pm\!.003$ / $.864\!\pm\!.011$ & ---\\
+\texttt{X-At.\ H}$\to$\texttt{K} & \texttt{CPA+ESM2 / State-PB} & $.1640\!\pm\!.001$ / $.1468\!\pm\!.001$ & $310{,}589\!\pm\!19{,}071$ / $670{,}284\!\pm\!2{,}914$ & $1.000\!\pm\!.000$ / $1.000\!\pm\!.000$ & ---\\
+\texttt{X-At.\ K}$\to$\texttt{H} & \texttt{MLP scGPT / MLP SE} & $.0618\!\pm\!.001$ / $.0521\!\pm\!.001$ & $653{,}781\!\pm\!10{,}010$ / $913{,}548\!\pm\!4{,}040$ & $.801\!\pm\!.008$ / $.832\!\pm\!.006$ & ---\\
+\texttt{X-At.\ K}$\to$\texttt{H} & \texttt{CPA+ESM2 / State-PB} & $.0400\!\pm\!.000$ / $.0256\!\pm\!.000$ & $490{,}010\!\pm\!6{,}672$ / $993{,}021\!\pm\!23{,}720$ & $1.000\!\pm\!.000$ / $1.000\!\pm\!.000$ & ---\\
+\texttt{Arc H1} & \texttt{MLP scGPT / MLP SE} & $.1002\!\pm\!.016$ / $.1079\!\pm\!.005$ & $11{,}107\!\pm\!1{,}229$ / $14{,}144\!\pm\!354$ & $.899\!\pm\!.063$ / $1.000\!\pm\!.000$ & $.1184\!\pm\!.002$ / $.1193\!\pm\!.001$\\
+\texttt{Arc H1} & \texttt{CPA+ESM2 / State-PB} & $.1501\!\pm\!.005$ / $.1456\!\pm\!.001$ & $2{,}149\!\pm\!297$ / $3{,}108\!\pm\!143$ & $1.000\!\pm\!.000$ / $1.000\!\pm\!.000$ & $.1350\!\pm\!.001$ / $.1306\!\pm\!.001$\\\bottomrule
+\end{tabular*}\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Three-split robustness (\texttt{split\_seed} \texttt{3501--3503}) across key representative models; the Arc official validation holdout is fixed across splits.}}
+\label{tab:s3}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l r r r r}\toprule
+Panel & Model & Raw $r$ ($\text{mean}\pm\text{SD}$) & Raw Silent Viol.\ ($\to 0$ post-\texttt{A1}) & \texttt{WCRC} Pl FDP & \texttt{CA20} Cert.\ (Cert.\ Pl FDP)\\\midrule
+\texttt{Rep.\ K}$\to$\texttt{R} & \texttt{Mean-Delta} / \texttt{RBF PCA} & $.5205\!\pm\!.051$ / $.6696\!\pm\!.054$ & $0$ / $0$ & $.2182$ / $.1851$ & $0/3$ / $1/3$ (.1229)\\
+\texttt{Rep.\ K}$\to$\texttt{R} & \texttt{Lin.\ SE} / \texttt{MLP SE} & $.6423\!\pm\!.074$ / $.6347\!\pm\!.078$ & $3\!\pm\!6$ / $5\!\pm\!9$ ($\to 0$) & $.1910$ / $.1949$ & \textbf{2/3} (.1224) / \textbf{2/3} (.1253)\\
+\texttt{Rep.\ K}$\to$\texttt{R} & \texttt{CPA+ESM2} / \texttt{State-PB} & $.5167\!\pm\!.045$ / $.5212\!\pm\!.047$ & $0$ / $0$ & $.2137$ / $.1937$ & $0/3$ / $1/3$ (.1983)\\
+\texttt{Rep.\ R}$\to$\texttt{K} & \texttt{Lin.\ SE} / \texttt{RBF SE} & $.4324\!\pm\!.085$ / $.4369\!\pm\!.087$ & $0$ / $0$ & $.5737$ / $.4316$ & $0/3$ / $0/3$ (no cert.)\\
+\texttt{Rep.\ R}$\to$\texttt{K} & \texttt{MLP SE} / \texttt{State-PB} & $.3621\!\pm\!.069$ / $.2162\!\pm\!.069$ & $0$ / $0$ & $.5835$ / $.8558$ & $0/3$ / $0/3$ (no cert.)\\
+\texttt{X-At.\ H}$\to$\texttt{K} & \texttt{RBF SE} / \texttt{MLP SE} & $.2135\!\pm\!.014$ / $.1675\!\pm\!.028$ & $111\!\pm\!82$ / $738{,}644\!\pm\!165{,}125$ & $.9796$ / $.9752$ & $0/3$ / $0/3$ (no cert.)\\
+\texttt{X-At.\ H}$\to$\texttt{K} & \texttt{CPA+ESM2} / \texttt{State-PB} & $.1563\!\pm\!.008$ / $.1335\!\pm\!.010$ & $252{,}505\!\pm\!58{,}182$ / $595{,}505\!\pm\!108{,}289$ & $.9840$ / \texttt{NA} & $0/3$ / $0/3$ (no cert.)\\
+\texttt{X-At.\ K}$\to$\texttt{H} & \texttt{RBF SE} / \texttt{MLP SE} & $.0838\!\pm\!.015$ / $.0513\!\pm\!.018$ & $1{,}015\!\pm\!857$ / $778{,}404\!\pm\!130{,}694$ & $.9972$ / $.9989$ & $0/3$ / $0/3$ (no cert.)\\
+\texttt{X-At.\ K}$\to$\texttt{H} & \texttt{CPA+ESM2} / \texttt{State-PB} & $.0412\!\pm\!.001$ / $.0258\!\pm\!.004$ & $380{,}505\!\pm\!86{,}476$ / $828{,}808\!\pm\!265{,}250$ & $.9964$ / \texttt{NA} & $0/3$ / $0/3$ (no cert.)\\
+\texttt{Arc H1} & \texttt{RBF SE} / \texttt{MLP SE} & $.1763\!\pm\!.015$ / $.1055\!\pm\!.037$ & $150\!\pm\!170$ / $13{,}268\!\pm\!1{,}310$ & $.3461$ / $.3473$ & $0/3$ / $0/3$ (no cert.)\\
+\texttt{Arc H1} & \texttt{CPA+ESM2} / \texttt{State-PB} & $.1490\!\pm\!.004$ / $.1403\!\pm\!.002$ & $2{,}163\!\pm\!651$ / $3{,}306\!\pm\!203$ & $.3606$ / $.3333$ & $0/3$ / $0/3$ (no cert.)\\\bottomrule
+\end{tabular*}\end{table}
+
+\section{Extended Native Single-Cell State Evaluation, Baseline Boundaries, Compute Summary \& Reporting Summary}
+\label{sec:s4}
+Table~\ref{tab:s4_native} completes all far-shift metrics from \path{table_v6_official_native_state_audit.csv}. Table~\ref{tab:s5_seg} summarizes co-culture and seen-target baseline boundaries. Table~\ref{tab:s6_ledger} summarizes computational resources across all completed experiments, and Table~\ref{tab:s7_rep} provides the \emph{Nature Portfolio} Reporting Summary Checklist.
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Extended far-shift \& gate metrics for the official native single-cell \texttt{State} audit ($40/15/20/25$ splits).}}
+\label{tab:s4_native}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l r r r r r r r}\toprule
+Model & Cell ($n_{\mathrm{fit}}/n_{\mathrm{tu}}/n_{\mathrm{ca}}/n_{\mathrm{te}}$) & Native DE Jacc. & \texttt{WCRC} All Cond. & \texttt{WCRC} Far Cond. / Pl & \texttt{WCRC} Far Abs. & $k_{\mathrm{gate}}$ & \texttt{CA10} All $p_{\mathrm{bet}}$ & \texttt{CA20} Far $p_{\mathrm{bet}}$\\\midrule
+% BEGIN AUTO-GENERATED TABLE S4
+\texttt{ST-SE} & \texttt{K562} (561/212/258/352) & 0.1243 & 0.3073 & 0.3030 / 0.2808 & 69.9\% & 316 & 1.0000 & 0.7801\\
+\texttt{ST-SE} & \texttt{RPE1} (603/240/281/375) & 0.0775 & 0.2571 & 0.2738 / 0.2917 & 73.9\% & 574 & 0.7044 & 0.5110\\
+\texttt{ST-SE} & \texttt{HepG2} (548/203/257/332) & 0.1523 & 0.1948 & 0.2760 / 0.2674 & 69.9\% & 342 & 1.0000 & 0.5803\\
+\texttt{ST-SE} & \texttt{Jurkat} (606/250/283/398) & 0.1081 & 0.3246 & 0.3054 / 0.3530 & 71.4\% & 314 & 1.0000 & 0.9395\\\midrule
+\texttt{ST-HVG} & \texttt{K562} (561/212/258/352) & 0.1787 & 0.3795 & 0.5246 / 0.3675 & 83.5\% & 316 & 1.0000 & 1.0000\\
+\texttt{ST-HVG} & \texttt{RPE1} (603/240/281/375) & 0.1999 & 0.3135 & 0.3887 / 0.3861 & 80.9\% & 574 & 1.0000 & 1.0000\\
+\texttt{ST-HVG} & \texttt{HepG2} (548/203/257/332) & 0.1842 & 0.4114 & 0.5559 / 0.5204 & 78.9\% & 342 & 1.0000 & 1.0000\\
+\texttt{ST-HVG} & \texttt{Jurkat} (606/250/283/398) & 0.1800 & 0.5360 & 0.5571 / 0.4652 & 82.4\% & 314 & 1.0000 & 1.0000\\
+% END AUTO-GENERATED TABLE S4
+\bottomrule
+\end{tabular*}\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Co-culture and seen-target baseline boundaries.}}
+\label{tab:s5_seg}
+\begin{tabularx}{\textwidth}{X r r l}\toprule
+Evaluation Boundary & Observed & Context & Scope\\\midrule
+Co-culture screens: \texttt{Tahoe-100M} ($97$ drugs) \& \texttt{Batch72} ($36$ panels) & $0/97$ $C_{\mathrm{oracle}}$ viol.; $R^2 \ge .9986$ & Pooled FDP $0.7500$ & Quarantined co-culture\\
+\texttt{Replogle} seen-target baseline ($426$ test targets) & $r_{\mathrm{pool}}=0.5985$ (\texttt{K}$\to$\texttt{R}), $0.4598$ & Descriptive seen-target only & Seen-target baseline\\
+Linear ridge + \texttt{A1} floor projection preconditions & $0$ post-\texttt{A1} viol. & \texttt{A3} slope $-17.2\%$--$+10.5\%<25\%$ & Linear baseline\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Computational resource summary across completed experiments.}}
+\label{tab:s6_ledger}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l l r r r}\toprule
+Component & Hardware & Scope & Wall (s) & GPUh & Retained Cache\\\midrule
+Linear Ridge + \texttt{Mean-Delta} & Cloud DCU (+ CPU) & 4 baseline models (5 panels) & 2821.931 & 0.783870 & 0 B\\
+RBF Kernel + Residual MLP & Cloud DCU & 3 RBF Kernel + 2 Residual MLP & 1314.551 & 0.365153 & 0 B\\
+\texttt{CPA+ESM2} + \texttt{State-PB} & Cloud DCU & 2 end-to-end pseudobulk models & 621.954 & 0.172765 & 0 B\\
+\texttt{scGPT-FT} (full fine-tuning) & Cloud DCU & Full transformer fine-tuning (5 panels) & 11685.337 & 3.245927 & 0 B\\
+Pseudobulk-adapted Track~B & Colab Tesla T4 & \texttt{Arc State ST}, \texttt{GEARS} (PB) & 2279.797 & 0.633277 & 0 B\\
+Three-seed neural stability & Cloud DCU & 4 stoch.\ models $\times$ 2 additional seeds & 2078.250 & 0.577292 & 0 B\\
+Three-split \texttt{CA-WCRC} (DCU) & Cloud DCU & 3 splits (\texttt{3501--3503}, 5 panels) & 8537.936 & 2.371649 & 0 B\\
+Native \texttt{State} streaming audit & CPU & $2{,}914$ pipeline-held-out test / $11{,}518$ total profiles & 311.920 & 0.000000 & 0 B\\
+Multi-split matched-$\alpha$ verification & CPU & 11 models $\times$ 5 panels $\times$ 3 splits & 51036.328 & 0.000000 & 0 B\\\midrule
+\textbf{Completed Cloud DCU/GPU Total} & \textbf{DCU + Colab T4} & \textbf{14 PB + Native SC + 3-Split} & \textbf{29339.756} & \textbf{8.149933} & \textbf{0 B}\\\bottomrule
+\end{tabular*}
+\vspace{2pt}
+\begin{minipage}{\textwidth}\scriptsize\emph{Notes:} Cloud DCU/GPU runtime totals 29,339.756~s (8.149933~GPUh across completed DCU/GPU runs); native \texttt{State} streaming (311.92~s) and full 11-model matched-$\alpha$ multi-split verification (51,036.328~s) executed on CPU ($0.000000\text{ GPUh}$, $0\text{ B}$ retained raw cache); CPU timings are provided separately in \path{table_v6_cpu_compute_ledger.csv}.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{\textbf{Reporting Summary companion disclosures. The completed \emph{Nature Portfolio} Reporting Summary is supplied as a separate PDF.}}
+\label{tab:s7_rep}
+\begin{tabularx}{\textwidth}{l l X}\toprule
+Section & Item & Exact Disclosure / Evidence Pointer\\\midrule
+Statistics & Sample sizes & 5 PB panels (\texttt{n\_test}: 475, 515, 548, 535, 44) + 4 native \texttt{State} lines (\texttt{n\_test}: 352, 375, 332, 398 $\times 2 = 2{,}914$ pipeline-held-out test / $11{,}518$ total).\\
+ & Statistical tests & Two-sided paired Wilcoxon + Benjamini--Hochberg $q_{\mathrm{BH}}$; $B=1{,}000$ cluster CIs; Ville per-ladder FWER $\le \delta=0.05$ + global Bonferroni ($\delta/50, \delta/150$) and Clopper--Pearson $\underline{p}_A$ in \texttt{table\_v7\_cawcrc\_multisplit\_matrix.csv}.\\
+ & Reproducibility & 3-seed stability + 3-split cluster robustness (\texttt{3501--3503}); SymPy proofs (\texttt{tests/\allowbreak test\_\allowbreak wellsafe\_\allowbreak v6\_\allowbreak cawcrc.py}); pinned env (\texttt{environments/\allowbreak wellsafe\_\allowbreak v6\_\allowbreak pinned\_\allowbreak requirements.txt}).\\
+Design & Exclusions \& blinding & Zero perturbations excluded; SHA256 4-way splits; pipeline-held-out \texttt{test} fold; zero \texttt{cal} reuse; unlabeled $X_{\mathrm{test}}$ only for OOF shift weights.\\
+Software & Code & \url{https://github.com/0G-Bhqc/wellsafe-cell} (\texttt{v1.0.3}); Zenodo Concept DOI: \url{https://doi.org/10.5281/zenodo.25148874}; \texttt{projects/\allowbreak regulon\_\allowbreak rank\_\allowbreak cp/}; \texttt{cell-eval2 v0.22.0}; \texttt{arc-state 0.9.0}; \texttt{cell-gears 0.1.2}.\\
+Data & Checkpoints \& pins & \texttt{ST-SE-Replogle} (\texttt{0fa8874b6e3bdf909b09c53c97ad5dc58b18a08f}) \& \texttt{ST-HVG-Replogle} (\texttt{60c3810286eb3ac36387b6eeb0b5b921cc3576e0}), Arc Model License; deterministic \texttt{revision=} pinning and per-CSV SHA256 verification.\\
+ & Dataset licenses & \texttt{Replogle} (CC~BY~4.0); \texttt{X-Atlas/Orion} (CC~BY-NC-SA~4.0); \texttt{Arc VCC H1} (CC0~1.0); \texttt{Tahoe-100M} (CC0~1.0).\\
+ & Croissant \& Source Data & MLCommons Croissant~1.1 (\texttt{data\_\allowbreak manifests/\allowbreak wellsafe\_\allowbreak v6\_\allowbreak croissant.jsonld}); Source Data CSVs (\texttt{manuscripts/\allowbreak v6\_\allowbreak nature\_\allowbreak tables/}).\\\bottomrule
+\end{tabularx}\end{table}
+
+\clearpage
+\section*{Acknowledgements, CRediT Authorship, AI Usage Disclosure \& Competing Interests}
+\textbf{Acknowledgements \& AI Usage Disclosure.} Compute resources were provided by SCNet and ephemeral Colab Tesla~T4 runtime. In accordance with COPE and \emph{Nature Methods} policies, AI-assisted coding and editing tools were used for script formatting, bibliography metadata checks, and \LaTeX\ typesetting, and are not listed as authors. Jihui Guo independently reviewed, verified (via SymPy/SciPy/\texttt{pytest}), and assumes full scientific responsibility for all mathematical proofs, splits, empirical outputs, figures, and manuscript claims.
+
+\textbf{CRediT Author Contributions.} Jihui Guo: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing -- original draft, and Writing -- review \& editing; Funding acquisition: Not applicable (institutional compute allocation).
+
+\textbf{Competing Interests.} The author declares no competing interests.
+\end{document}

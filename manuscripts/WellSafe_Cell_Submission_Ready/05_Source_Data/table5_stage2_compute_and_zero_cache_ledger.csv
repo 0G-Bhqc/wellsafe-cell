@@ -1,0 +1,6 @@
+stage,source_file,slurm_job_id,device,wall_seconds,gpu_hours_used,cumulative_stage2_gpuh,budget_cap_50_gpuh,local_large_cache_bytes,n_models,models
+stage1_v36_baseline,wellsafe_gate1_confirmation_v3_6.json,"scgpt:130149296,se600m:130149007",scnet_dcu_kshdtest01,3014.192,0.78387,0.0,50.0,0,4,linear_pca_hvg;linear_scgpt;linear_se600m;mean_delta
+stage2_job_a1_nonlinear_heads,stage2_nonlinear_heads_metrics.json,local,cuda,1314.551,0.365153,0.365153,50.0,0,5,rbf_kernel_pca_hvg;rbf_kernel_scgpt;rbf_kernel_se600m;residual_mlp_scgpt;residual_mlp_se600m
+stage2_job_a2_cpa_and_state_pb,stage2_cpa_state_pb_metrics.json,local,cuda,621.954,0.172765,0.537918,50.0,0,2,cpa_esm2;state_pseudobulk
+stage2_job_a3_scgpt_ft_full,stage2_scgpt_ft_metrics.json,local,cuda,11685.337,3.245927,3.783845,50.0,0,1,scgpt_ft
+stage2_colab_trackb_state_st_and_gears,stage2_colab_trackb_metrics.json,colab_Tesla_T4,cuda,2279.797,0.633277,4.417122,50.0,0,2,arc_state_st;gears
