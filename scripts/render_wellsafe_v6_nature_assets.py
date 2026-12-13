@@ -152,7 +152,7 @@ def render_fig0_v6_overview(fig_dir: Path, preview_dir: Path | None = None) -> N
     fig, axes = plt.subplots(2, 2, figsize=(11.6, 7.0))
     plt.subplots_adjust(left=0.03, right=0.98, top=0.92, bottom=0.05, wspace=0.12, hspace=0.22)
     fig.suptitle(
-        "WellSafe-Cell V6.0: Split-Plot Hygiene, Physical Projection, Conformal Risk Control & PrPl-Kelly Active-Call Certification",
+        "WellSafe-Cell: Split-Plot Hygiene, Physical Projection, Conformal Risk Control & Active-Call Auditing",
         fontsize=10.3,
         fontweight="bold",
         color=C_DARK,
@@ -173,7 +173,7 @@ def render_fig0_v6_overview(fig_dir: Path, preview_dir: Path | None = None) -> N
         "Tahoe-100M shared well u_w (Thm 1A):\n"
         "• Conditional RE mechanism:\n"
         "  rho(Y_{-c,w}, Y_{c,w}) > C_oracle\n"
-        "• Quarantined strictly to Stage 0/S4",
+        "• Quarantined co-culture screens (Supp. S4)",
         fc=C_BG_AMBER, ec=C_ORANGE, title_color="#9A3412",
     )
     _draw_box(
@@ -747,7 +747,7 @@ def render_scnet_tables_and_figures(
             ax_c.text(idx_m, -0.014, "NA", ha="center", va="bottom", fontsize=5.9, color=C_MUTED)
     ax_c.scatter([], [], marker="s", s=44, color=C_ORANGE, label=r"Full_WCRC CondActive FDP ($\alpha=0.20$)")
     ax_c.scatter([], [], marker="^", s=54, color=C_GREEN, edgecolors=C_DARK, linewidths=0.5, label=r"CA-WCRC certified ($\alpha=0.20$, 5/10)")
-    ax_c.scatter([], [], marker="v", s=42, facecolors="none", edgecolors=C_MUTED, linewidths=1.1, label="NA (full abstention, 4/10)")
+    ax_c.scatter([], [], marker="v", s=42, facecolors="none", edgecolors=C_MUTED, linewidths=1.1, label="NA (full abstention, 5/10)")
     ax_c.set_xticks(xm)
     ax_c.set_xticklabels([SHORT_MODEL[m] for m in m_order], rotation=34, ha="right", fontsize=7.0)
     ax_c.set_ylim(-0.055, 0.285)

@@ -91,9 +91,9 @@ SOURCE_DATA_MANIFEST_V6: list[dict[str, str]] = [
     {
         "manuscript_item": "Extended Data Fig. 3 & Table S3 (3-Split Cluster Robustness & Kelly MC)",
         "section": "Extended Data & Supplement",
-        "primary_source_files": "manuscripts/v6_nature_tables/table_v6_multisplit_robustness.csv;outputs/stage2/stage2_v6_cawcrc_and_multisplit.json",
+        "primary_source_files": "manuscripts/v6_nature_tables/table_v6_multisplit_robustness.csv;manuscripts/v6_nature_tables/table_v7_cawcrc_multisplit_matrix.csv;outputs/stage2/stage2_v6_cawcrc_and_multisplit.json",
         "generator_or_verifier": "projects/regulon_rank_cp/scripts/stage2/run_v6_cawcrc_and_multisplit_scnet.py;scripts/render_wellsafe_v6_nature_assets.py",
-        "notes": "135 cluster-disjoint evaluations (split_seed 3501-3503; 0 post-A1 violations) + PrPl-Kelly Monte Carlo power & Ville FWER verification.",
+        "notes": "165 cluster-disjoint evaluations (11 models x 5 panels x 3 splits; 0 post-A1 violations) + PrPl-Kelly Monte Carlo power & Ville FWER verification.",
     },
     {
         "manuscript_item": "Supplement S1 & Table S1 (Proofs Theorems 1A-1D / Prop 1D & Tune HPs)",
@@ -105,9 +105,9 @@ SOURCE_DATA_MANIFEST_V6: list[dict[str, str]] = [
     {
         "manuscript_item": "Tables S4-S7 (Extended Native State, Segregated Gates, Compute Ledger, Reporting)",
         "section": "Supplementary Info",
-        "primary_source_files": "manuscripts/v6_nature_tables/table_v6_official_native_state_audit.csv;manuscripts/v6_nature_tables/table_v6_compute_ledger.csv;outputs/stage2/v6_verified_references.json",
+        "primary_source_files": "manuscripts/v6_nature_tables/table_v6_official_native_state_audit.csv;manuscripts/v6_nature_tables/table_v7_split_and_usage_audit.csv;manuscripts/v6_nature_tables/table_v6_compute_ledger.csv;outputs/stage2/v6_verified_references.json",
         "generator_or_verifier": "scripts/audit_v6_manuscript_integrity.py;scripts/verify_v6_bibliography.py",
-        "notes": "All 8 native State far-shift metrics, 9.473563 cumulative GPUh (<=50 GPUh, including failed/timed-out attempts), 0 B cache retention, 51/51 verified refs.",
+        "notes": "All 8 native State far-shift metrics, split/usage audit, 8.149933 completed cloud GPUh (7.366063 Stage-2), 0 B cache retention, 52/52 verified refs.",
     },
 ]
 

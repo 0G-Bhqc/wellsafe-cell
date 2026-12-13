@@ -48,17 +48,17 @@
   },
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.1",
-  "name": "WellSafe-Cell V6.0 Benchmark & Conformal Risk Control Release",
-  "description": "Zero-leakage 4-way cluster-disjoint audit tables, native single-cell Arc State zero-shot evaluation outputs (11,518 evaluations across K562, RPE1, HepG2, and Jurkat under pinned HuggingFace commits arcinstitute/ST-SE-Replogle@0fa8874b6e3bdf909b09c53c97ad5dc58b18a08f and arcinstitute/ST-HVG-Replogle@60c3810286eb3ac36387b6eeb0b5b921cc3576e0), Theorem 1B physical support audits, Theorem 1D CA-WCRC certification tables, and compute provenance ledgers. Upstream wet-lab sources retain their original licenses: Replogle GWPS (CC BY 4.0), X-Atlas/Orion PIE (CC BY-NC-SA 4.0), Arc VCC 2025 H1 (CC0 1.0), Tahoe-100M (CC0 1.0), and Arc Institute State checkpoints (arc-institute-model-license).",
-  "version": "6.1.0",
+  "name": "WellSafe-Cell Benchmark & Conformal Auditing Release",
+  "description": "4-way cluster-disjoint perturbation benchmark tables, native single-cell Arc State evaluation outputs (2,914 blind test / 11,518 total checkpoint x target evaluation records across K562, RPE1, HepG2, and Jurkat under pinned HuggingFace commits arcinstitute/ST-SE-Replogle@0fa8874b6e3bdf909b09c53c97ad5dc58b18a08f and arcinstitute/ST-HVG-Replogle@60c3810286eb3ac36387b6eeb0b5b921cc3576e0), Theorem 1B physical support audits, Theorem 1D CA-WCRC tables, and compute summaries. Upstream wet-lab sources retain their original licenses: Replogle GWPS (CC BY 4.0), X-Atlas/Orion PIE (CC BY-NC-SA 4.0), Arc VCC 2025 H1 (CC0 1.0), Tahoe-100M (CC0 1.0), and Arc Institute State checkpoints (arc-institute-model-license).",
+  "version": "1.0.2",
   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-  "url": "https://huggingface.co/arcinstitute/ST-SE-Replogle",
-  "citeAs": "@article{guo2026wellsafe, title={Cross-Architecture Physical Support Invariance, the Mean-Delta Ceiling, and Conditional Active-Call Conformal Certification in Virtual-Cell Modeling}, author={Guo, Jihui}, journal={Nature Methods (Submitted Analysis, v6.1-wellsafe-nature-methods)}, year={2026}}",
-  "datePublished": "2026-12-11",
+  "url": "https://github.com/0G-Bhqc/wellsafe-cell",
+  "citeAs": "@article{guo2026wellsafe, title={Physical Support Projection, Model-Dependent Transfer Boundaries, and Conditional Active-Call Conformal Auditing in Virtual-Cell Modeling}, author={Guo, Jihui}, journal={Nature Methods (Prepared Analysis)}, year={2026}}",
+  "datePublished": "2026-12-13",
   "creator": {
     "@type": "sc:Person",
     "name": "Jihui Guo",
-    "affiliation": "School of Computer Science, Nanjing University of Information Science & Technology"
+    "affiliation": "School of Mathematics and Statistics, Nanjing University of Information Science and Technology, Nanjing 210044, China"
   },
   "keywords": [
     "single-cell perturb-seq",
@@ -75,10 +75,10 @@
       "@type": "cr:FileObject",
       "@id": "v6_native_state_csv",
       "name": "table_v6_official_native_state_audit.csv",
-      "description": "Official native single-cell State audit (ST-SE & ST-HVG across K562, RPE1, HepG2, Jurkat; 11,518 zero-shot evaluations).",
+      "description": "Official native single-cell State audit (ST-SE & ST-HVG across K562, RPE1, HepG2, Jurkat; 2,914 blind test / 11,518 total evaluation records).",
       "contentUrl": "manuscripts/v6_nature_tables/table_v6_official_native_state_audit.csv",
       "encodingFormat": "text/csv",
-      "sha256": "b67f511f896f3d6cc63edfa43f90fdcf0cb95b1b0d2dde98e0937a0d81d6542e",
+      "sha256": "560187812825527a3b9abcf0eaf2fdd7f7e08c9300040c8d106d797db7ce6f52",
       "contentSize": "3593 B"
     },
     {
@@ -88,7 +88,7 @@
       "description": "50 model-panel Theorem 1C Full_WCRC vs Theorem 1D CA-WCRC audit.",
       "contentUrl": "manuscripts/v6_nature_tables/table_v6_cawcrc_vs_wcrc_5panels.csv",
       "encodingFormat": "text/csv",
-      "sha256": "be107e0dd4209adc13df41bfc9828fb7058a0d934b1439930f71ddda5e8c9982",
+      "sha256": "1f8a623a2896d9283d130ebc03e0bd2db99d09e67cec9db1a7114c4c86bb0132",
       "contentSize": "10216 B"
     },
     {
@@ -98,7 +98,7 @@
       "description": "Three-split cluster-disjoint robustness summary (split_seed 3501-3503; 135 evaluations).",
       "contentUrl": "manuscripts/v6_nature_tables/table_v6_multisplit_robustness.csv",
       "encodingFormat": "text/csv",
-      "sha256": "75be81e56deeec9ecb11d704839601b01d85011161fbe329ad1129f2e8fdd128",
+      "sha256": "1d772e92ee8c6ddc3426fae0687799e52970d2f3b665879cd13016f3add82ebc",
       "contentSize": "5381 B"
     },
     {
@@ -108,7 +108,7 @@
       "description": "Complete Stage 2-V6.0 SCNet and ephemeral Colab compute ledger (9.473563 GPUh Stage 2-V6.0; 0 B retained large caches).",
       "contentUrl": "manuscripts/v6_nature_tables/table_v6_compute_ledger.csv",
       "encodingFormat": "text/csv",
-      "sha256": "d61407970cf0f1883d1d1f46371abfe20154cc8de74beb60485ea807672fdf7a",
+      "sha256": "0e87b9970f2120689d7964192495f3874804a3d0c465c7a2d52ec625c379726c",
       "contentSize": "1966 B"
     },
     {
@@ -118,7 +118,7 @@
       "description": "Full native State audit payload generated by audit_official_native_state_v6.py.",
       "contentUrl": "outputs/stage2/stage2_v6_official_native_state_audit.json",
       "encodingFormat": "application/json",
-      "sha256": "9729391141e7be9eaa0b2ef298d5138f76355cf53b7f2dae9ac77ee37ea1b0e2",
+      "sha256": "a3f7dcad4c075b97cb6dc0bcb4baa982a77439c8f43164ab23cc655b12a31379",
       "contentSize": "55835 B"
     },
     {
@@ -128,7 +128,7 @@
       "description": "Full CA-WCRC and 3-split robustness payload from SCNet Jobs 130500083, 130500104, 130500121.",
       "contentUrl": "outputs/stage2/stage2_v6_cawcrc_and_multisplit.json",
       "encodingFormat": "application/json",
-      "sha256": "2e497a11684c070f04eac16082ad7f73f9a7738eb5b832288c54f18c2b8dafad",
+      "sha256": "70c2f2741ea9c4614137b3beeb47213ef9b0cc367ef7d7e086aad4a8a7d56171",
       "contentSize": "480140 B"
     },
     {
