@@ -3,7 +3,7 @@
 **Physical Support Projection, Model-Dependent Transfer Boundaries, and Conditional Active-Call Conformal Auditing in Virtual-Cell Modeling**
 
 Author: **Jihui Guo** (School of Mathematics and Statistics, Nanjing University of Information Science and Technology, Nanjing 210044, China; `202563420028@nuist.edu.cn`)  
-Release: `v1.0.2` · Zenodo Concept DOI: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25148874.svg)](https://doi.org/10.5281/zenodo.25148874)
+Release: `v1.0.3` · Zenodo Concept DOI: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25148874.svg)](https://doi.org/10.5281/zenodo.25148874)
 
 ## Repository Contents
 - `projects/regulon_rank_cp/`: Core Theorem 1B/1C/1D implementation (`wellsafe_cawcrc.py`, `operators.py`) and pseudobulk / native single-cell `State` evaluation scripts (`audit_official_native_state_v6.py`, `run_v6_cawcrc_and_multisplit_scnet.py`).

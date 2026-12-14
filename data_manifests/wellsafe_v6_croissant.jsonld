@@ -49,8 +49,8 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.1",
   "name": "WellSafe-Cell Benchmark & Conformal Auditing Release",
-  "description": "4-way cluster-disjoint perturbation benchmark tables, native single-cell Arc State evaluation outputs (2,914 blind test / 11,518 total checkpoint x target evaluation records across K562, RPE1, HepG2, and Jurkat under pinned HuggingFace commits arcinstitute/ST-SE-Replogle@0fa8874b6e3bdf909b09c53c97ad5dc58b18a08f and arcinstitute/ST-HVG-Replogle@60c3810286eb3ac36387b6eeb0b5b921cc3576e0), Theorem 1B physical support audits, Theorem 1D CA-WCRC tables, and compute summaries. Upstream wet-lab sources retain their original licenses: Replogle GWPS (CC BY 4.0), X-Atlas/Orion PIE (CC BY-NC-SA 4.0), Arc VCC 2025 H1 (CC0 1.0), Tahoe-100M (CC0 1.0), and Arc Institute State checkpoints (arc-institute-model-license).",
-  "version": "1.0.2",
+  "description": "4-way cluster-disjoint perturbation benchmark tables, native single-cell Arc State evaluation outputs (2,914 pipeline-held-out checkpoint x target test evaluations / 11,518 total checkpoint x target evaluation records across K562, RPE1, HepG2, and Jurkat under pinned HuggingFace commits arcinstitute/ST-SE-Replogle@0fa8874b6e3bdf909b09c53c97ad5dc58b18a08f and arcinstitute/ST-HVG-Replogle@60c3810286eb3ac36387b6eeb0b5b921cc3576e0), Theorem 1B physical support audits, Theorem 1D CA-WCRC tables, and compute summaries. Upstream wet-lab sources retain their original licenses: Replogle GWPS (CC BY 4.0), X-Atlas/Orion PIE (CC BY-NC-SA 4.0), Arc VCC 2025 H1 (CC0 1.0), Tahoe-100M (CC0 1.0), and Arc Institute State checkpoints (arc-institute-model-license).",
+  "version": "1.0.3",
   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
   "url": "https://github.com/0G-Bhqc/wellsafe-cell",
   "citeAs": "@article{guo2026wellsafe, title={Physical Support Projection, Model-Dependent Transfer Boundaries, and Conditional Active-Call Conformal Auditing in Virtual-Cell Modeling}, author={Guo, Jihui}, journal={Nature Methods (Prepared Analysis)}, year={2026}}",
@@ -79,7 +79,7 @@
       "contentUrl": "manuscripts/v6_nature_tables/table_v6_official_native_state_audit.csv",
       "encodingFormat": "text/csv",
       "sha256": "560187812825527a3b9abcf0eaf2fdd7f7e08c9300040c8d106d797db7ce6f52",
-      "contentSize": "3593 B"
+      "contentSize": "5462 B"
     },
     {
       "@type": "cr:FileObject",
@@ -89,7 +89,7 @@
       "contentUrl": "manuscripts/v6_nature_tables/table_v6_cawcrc_vs_wcrc_5panels.csv",
       "encodingFormat": "text/csv",
       "sha256": "1f8a623a2896d9283d130ebc03e0bd2db99d09e67cec9db1a7114c4c86bb0132",
-      "contentSize": "10216 B"
+      "contentSize": "13886 B"
     },
     {
       "@type": "cr:FileObject",
@@ -99,7 +99,7 @@
       "contentUrl": "manuscripts/v6_nature_tables/table_v6_multisplit_robustness.csv",
       "encodingFormat": "text/csv",
       "sha256": "1d772e92ee8c6ddc3426fae0687799e52970d2f3b665879cd13016f3add82ebc",
-      "contentSize": "5381 B"
+      "contentSize": "6729 B"
     },
     {
       "@type": "cr:FileObject",
@@ -109,7 +109,7 @@
       "contentUrl": "manuscripts/v6_nature_tables/table_v6_compute_ledger.csv",
       "encodingFormat": "text/csv",
       "sha256": "0e87b9970f2120689d7964192495f3874804a3d0c465c7a2d52ec625c379726c",
-      "contentSize": "1966 B"
+      "contentSize": "1650 B"
     },
     {
       "@type": "cr:FileObject",
@@ -119,7 +119,7 @@
       "contentUrl": "outputs/stage2/stage2_v6_official_native_state_audit.json",
       "encodingFormat": "application/json",
       "sha256": "a3f7dcad4c075b97cb6dc0bcb4baa982a77439c8f43164ab23cc655b12a31379",
-      "contentSize": "55835 B"
+      "contentSize": "355739 B"
     },
     {
       "@type": "cr:FileObject",
@@ -129,7 +129,7 @@
       "contentUrl": "outputs/stage2/stage2_v6_cawcrc_and_multisplit.json",
       "encodingFormat": "application/json",
       "sha256": "70c2f2741ea9c4614137b3beeb47213ef9b0cc367ef7d7e086aad4a8a7d56171",
-      "contentSize": "480140 B"
+      "contentSize": "892714 B"
     },
     {
       "@type": "cr:FileObject",
@@ -180,6 +180,306 @@
       "encodingFormat": "text/plain",
       "sha256": "f88b8a6cc7b2221a46c5ba664dab7664372079223ece10f944bab38b9041e53e",
       "contentSize": "3961 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_stage2_arc_cell_eval2",
+      "name": "stage2_arc_cell_eval2",
+      "description": "WellSafe-Cell submission source data: stage2_arc_cell_eval2",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/stage2_arc_cell_eval2.json",
+      "encodingFormat": "application/json",
+      "sha256": "1f0cb2e257e60c97b83718657dc40fc5c499c4c3bbfc379a53022052d2ed5ff8",
+      "contentSize": "77230 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_stage2_colab_trackb_metrics",
+      "name": "stage2_colab_trackb_metrics",
+      "description": "WellSafe-Cell submission source data: stage2_colab_trackb_metrics",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/stage2_colab_trackb_metrics.json",
+      "encodingFormat": "application/json",
+      "sha256": "44f40a836cd4ed50d9d7a131507fcf431b35d76870da5ac8c97f2fb7d4e6e4d3",
+      "contentSize": "128326 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_stage2_cpa_state_pb_metrics",
+      "name": "stage2_cpa_state_pb_metrics",
+      "description": "WellSafe-Cell submission source data: stage2_cpa_state_pb_metrics",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/stage2_cpa_state_pb_metrics.json",
+      "encodingFormat": "application/json",
+      "sha256": "b0c60a13a547f81b51a54b8ad24e02822f4bb45f86566db6bdd9d8a746222ef4",
+      "contentSize": "127737 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_stage2_multiseed_stability",
+      "name": "stage2_multiseed_stability",
+      "description": "WellSafe-Cell submission source data: stage2_multiseed_stability",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/stage2_multiseed_stability.json",
+      "encodingFormat": "application/json",
+      "sha256": "dd8375d5a6206e3b29a2d9f263f59d8fa3c758fd66c9141e14d7712dd4943070",
+      "contentSize": "34948 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_stage2_nonlinear_heads_metrics",
+      "name": "stage2_nonlinear_heads_metrics",
+      "description": "WellSafe-Cell submission source data: stage2_nonlinear_heads_metrics",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/stage2_nonlinear_heads_metrics.json",
+      "encodingFormat": "application/json",
+      "sha256": "77113fcb8ef40d4ff93ee73382064eba265a97975f7eac3b3f1689dc29f2aa17",
+      "contentSize": "320845 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_stage2_scgpt_ft_metrics",
+      "name": "stage2_scgpt_ft_metrics",
+      "description": "WellSafe-Cell submission source data: stage2_scgpt_ft_metrics",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/stage2_scgpt_ft_metrics.json",
+      "encodingFormat": "application/json",
+      "sha256": "830e06c17ccb49f738fe92338689b9b2a3d7aac5ab5782cc83047b44fad8ec78",
+      "contentSize": "64055 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_stage2_v5_paired_and_multiseed",
+      "name": "stage2_v5_paired_and_multiseed",
+      "description": "WellSafe-Cell submission source data: stage2_v5_paired_and_multiseed",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/stage2_v5_paired_and_multiseed.json",
+      "encodingFormat": "application/json",
+      "sha256": "74b95baa60eb8249e7c8519cd39fc39cb11aac43c302c57beed9080a4aea705d",
+      "contentSize": "96171 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_stage2_v6_cawcrc_and_multisplit",
+      "name": "stage2_v6_cawcrc_and_multisplit",
+      "description": "WellSafe-Cell submission source data: stage2_v6_cawcrc_and_multisplit",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/stage2_v6_cawcrc_and_multisplit.json",
+      "encodingFormat": "application/json",
+      "sha256": "70c2f2741ea9c4614137b3beeb47213ef9b0cc367ef7d7e086aad4a8a7d56171",
+      "contentSize": "892714 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_stage2_v6_official_native_state_audit",
+      "name": "stage2_v6_official_native_state_audit",
+      "description": "WellSafe-Cell submission source data: stage2_v6_official_native_state_audit",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/stage2_v6_official_native_state_audit.json",
+      "encodingFormat": "application/json",
+      "sha256": "a3f7dcad4c075b97cb6dc0bcb4baa982a77439c8f43164ab23cc655b12a31379",
+      "contentSize": "355739 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_stage2_v6_split_3501",
+      "name": "stage2_v6_split_3501",
+      "description": "WellSafe-Cell submission source data: stage2_v6_split_3501",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/stage2_v6_split_3501.json",
+      "encodingFormat": "application/json",
+      "sha256": "f5d2dd3a177793a3c8f1d0d4849589fc19c32ee74d4175d5b5fb357e8f00327f",
+      "contentSize": "201950 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_stage2_v6_split_3502",
+      "name": "stage2_v6_split_3502",
+      "description": "WellSafe-Cell submission source data: stage2_v6_split_3502",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/stage2_v6_split_3502.json",
+      "encodingFormat": "application/json",
+      "sha256": "33c097a16086e6465d479121e8f24735ca32659c2e13446800722163678523aa",
+      "contentSize": "200599 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_stage2_v6_split_3503",
+      "name": "stage2_v6_split_3503",
+      "description": "WellSafe-Cell submission source data: stage2_v6_split_3503",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/stage2_v6_split_3503.json",
+      "encodingFormat": "application/json",
+      "sha256": "f891dfeb03c2e186a1de180bc40dbff6f0ce04379c39cb644eeca785339ac21d",
+      "contentSize": "199505 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table1_stage2_5panel_cross_arch_leaderboard",
+      "name": "table1_stage2_5panel_cross_arch_leaderboard",
+      "description": "WellSafe-Cell submission source data: table1_stage2_5panel_cross_arch_leaderboard",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table1_stage2_5panel_cross_arch_leaderboard.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "14e40f7f584a4d91d8e39ce01c90f0672b5800f5809562288af2520aa586ed12",
+      "contentSize": "20832 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table2_stage2_arc_vcc_cell_eval2_vs_meandelta",
+      "name": "table2_stage2_arc_vcc_cell_eval2_vs_meandelta",
+      "description": "WellSafe-Cell submission source data: table2_stage2_arc_vcc_cell_eval2_vs_meandelta",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table2_stage2_arc_vcc_cell_eval2_vs_meandelta.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "bb3314f875b8c28ac8df90b680182a9078fa1baf2b50a9d46f5c966978e5a2fc",
+      "contentSize": "5488 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table3_stage2_theorem1b_a1_cross_arch_invariance",
+      "name": "table3_stage2_theorem1b_a1_cross_arch_invariance",
+      "description": "WellSafe-Cell submission source data: table3_stage2_theorem1b_a1_cross_arch_invariance",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table3_stage2_theorem1b_a1_cross_arch_invariance.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "3c24c7a63e422575a1b37f547ac524fa57091d8e84b97e6e5caff1c5e26f3ded",
+      "contentSize": "10553 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table4_stage2_theorem1c_wcrc_cross_arch_audit",
+      "name": "table4_stage2_theorem1c_wcrc_cross_arch_audit",
+      "description": "WellSafe-Cell submission source data: table4_stage2_theorem1c_wcrc_cross_arch_audit",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table4_stage2_theorem1c_wcrc_cross_arch_audit.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "ca7add8aeff4399bda397a5efb88efa635cc2534b4eaee8e344b1fe2be7605ed",
+      "contentSize": "62753 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table5_stage2_compute_and_zero_cache_ledger",
+      "name": "table5_stage2_compute_and_zero_cache_ledger",
+      "description": "WellSafe-Cell submission source data: table5_stage2_compute_and_zero_cache_ledger",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table5_stage2_compute_and_zero_cache_ledger.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "82c6c9d8848bb491ceec6e30250479b4d7891f8ec54675a1531683b051ddf15a",
+      "contentSize": "954 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table_v5_arc_paired_wilcoxon",
+      "name": "table_v5_arc_paired_wilcoxon",
+      "description": "WellSafe-Cell submission source data: table_v5_arc_paired_wilcoxon",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table_v5_arc_paired_wilcoxon.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "63b77edd5b8a4f156d80d5a4109d22d18c8245d034fab32892c0b50c32859853",
+      "contentSize": "2954 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table_v5_compute_ledger",
+      "name": "table_v5_compute_ledger",
+      "description": "WellSafe-Cell submission source data: table_v5_compute_ledger",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table_v5_compute_ledger.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "305478fb2ca18bab3b4bdbd0fc15e978df22fb9be6b2203f5b08f99374ef9d60",
+      "contentSize": "1168 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table_v5_multiseed_stability",
+      "name": "table_v5_multiseed_stability",
+      "description": "WellSafe-Cell submission source data: table_v5_multiseed_stability",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table_v5_multiseed_stability.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "69bfdc8edb9b9d8d426633d955a9398db38f0e1fc195774a72efdbbb610d450a",
+      "contentSize": "3269 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table_v5_prop1d_zero_deg_audit",
+      "name": "table_v5_prop1d_zero_deg_audit",
+      "description": "WellSafe-Cell submission source data: table_v5_prop1d_zero_deg_audit",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table_v5_prop1d_zero_deg_audit.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "d4434af5ebff39020b634deba33d106f933f7d103406d65e6abfc8ffcd9aa071",
+      "contentSize": "13375 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table_v6_cawcrc_vs_wcrc_5panels",
+      "name": "table_v6_cawcrc_vs_wcrc_5panels",
+      "description": "WellSafe-Cell submission source data: table_v6_cawcrc_vs_wcrc_5panels",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table_v6_cawcrc_vs_wcrc_5panels.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "1f8a623a2896d9283d130ebc03e0bd2db99d09e67cec9db1a7114c4c86bb0132",
+      "contentSize": "13886 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table_v6_compute_ledger",
+      "name": "table_v6_compute_ledger",
+      "description": "WellSafe-Cell submission source data: table_v6_compute_ledger",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table_v6_compute_ledger.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "0e87b9970f2120689d7964192495f3874804a3d0c465c7a2d52ec625c379726c",
+      "contentSize": "1650 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table_v6_cpu_compute_ledger",
+      "name": "table_v6_cpu_compute_ledger",
+      "description": "WellSafe-Cell submission source data: table_v6_cpu_compute_ledger",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table_v6_cpu_compute_ledger.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "7ca8f842fd54f64c51309344887f33ffd119fffabd445af96b14d24ff6c1eadf",
+      "contentSize": "277 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table_v6_multisplit_robustness",
+      "name": "table_v6_multisplit_robustness",
+      "description": "WellSafe-Cell submission source data: table_v6_multisplit_robustness",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table_v6_multisplit_robustness.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "1d772e92ee8c6ddc3426fae0687799e52970d2f3b665879cd13016f3add82ebc",
+      "contentSize": "6729 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table_v6_official_native_state_audit",
+      "name": "table_v6_official_native_state_audit",
+      "description": "WellSafe-Cell submission source data: table_v6_official_native_state_audit",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table_v6_official_native_state_audit.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "560187812825527a3b9abcf0eaf2fdd7f7e08c9300040c8d106d797db7ce6f52",
+      "contentSize": "5462 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table_v7_cawcrc_multisplit_matrix",
+      "name": "table_v7_cawcrc_multisplit_matrix",
+      "description": "WellSafe-Cell submission source data: table_v7_cawcrc_multisplit_matrix",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table_v7_cawcrc_multisplit_matrix.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "d1ae8486af796c45acf80cdc42000b5b8bbb1ff5dfebce94a16c171554d14afd",
+      "contentSize": "26502 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_table_v7_split_and_usage_audit",
+      "name": "table_v7_split_and_usage_audit",
+      "description": "WellSafe-Cell submission source data: table_v7_split_and_usage_audit",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/table_v7_split_and_usage_audit.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "6fba7aacd7d14b22f00e51e06b7415091c4396b5bc63c15f75eaadc9f87300ee",
+      "contentSize": "3344 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_v6_verified_references",
+      "name": "v6_verified_references",
+      "description": "WellSafe-Cell submission source data: v6_verified_references",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/v6_verified_references.json",
+      "encodingFormat": "application/json",
+      "sha256": "4205048b47f0bbb708448735597f062839bc7d611446c9b6dd1ba24e18a4acc5",
+      "contentSize": "30775 B"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "@id": "submission_source_wellsafe_stage2_multimodel_summary",
+      "name": "wellsafe_stage2_multimodel_summary",
+      "description": "WellSafe-Cell submission source data: wellsafe_stage2_multimodel_summary",
+      "contentUrl": "manuscripts/WellSafe_Cell_Submission_Ready/05_Source_Data/wellsafe_stage2_multimodel_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "527afa6980a987105ca8256bee1ba281e690d687027182fe13fde4336671572b",
+      "contentSize": "6643 B"
     }
   ],
   "recordSet": [
